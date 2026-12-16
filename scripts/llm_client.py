@@ -392,7 +392,7 @@ class GeminiFallbackClient:
         tts_model: str = "gemini-3.8-flash-tts",
         style_instruction: Optional[str] = None,
     ) -> Path:
-        """Direct Voice API TTS with emotion/pacing style direction, 503/RPM retry & key rotation."""
+        """Direct Voice API TTS (v1beta) with model fallback, style direction, retry & key rotation."""
         from google import genai
         from google.genai import types
 
@@ -400,78 +400,106 @@ class GeminiFallbackClient:
         output_wav_path.parent.mkdir(parents=True, exist_ok=True)
         last_error: Optional[Exception] = None
 
-        tts_payload = narration_text.strip()
+        raw_text = narration_text.strip()
+        styled_payload = raw_text
         if style_instruction and style_instruction.strip():
-            tts_payload = (
+            styled_payload = (
                 f"Read the narration below with this delivery style, emotion, and natural pacing "
                 f"(do NOT speak these instructions aloud — only speak the narration text):\n"
                 f"Style: {style_instruction.strip()}\n\n"
-                f"{tts_payload}"
+                f"{raw_text}"
             )
 
-        for key_idx, api_key in enumerate(self.api_keys):
-            if self.quota.is_exhausted(tts_model, key_idx):
-                continue
-            for attempt in range(2):
-                try:
-                    client = genai.Client(api_key=api_key)
-                    response = client.models.generate_content(
-                        model=tts_model,
-                        contents=tts_payload,
-                        config=types.GenerateContentConfig(
-                            response_modalities=["AUDIO"],
-                            speech_config=types.SpeechConfig(
-                                voice_config=types.VoiceConfig(
-                                    prebuilt_voice_config=types.PrebuiltVoiceConfig(
-                                        voice_name=voice_name
+        tts_models: list[str] = []
+        for candidate in (
+            tts_model,
+            "gemini-2.5-flash-preview-tts",
+            "gemini-2.5-pro-preview-tts",
+        ):
+            if candidate and candidate not in tts_models:
+                tts_models.append(candidate)
+
+        for cur_model in tts_models:
+            model_unsupported = False
+            for key_idx, api_key in enumerate(self.api_keys):
+                if self.quota.is_exhausted(cur_model, key_idx):
+                    continue
+                payload = styled_payload
+                for attempt in range(2):
+                    try:
+                        # speech_config is only supported on v1beta in Gemini API
+                        client = genai.Client(
+                            api_key=api_key,
+                            http_options=types.HttpOptions(api_version="v1beta"),
+                        )
+                        response = client.models.generate_content(
+                            model=cur_model,
+                            contents=payload,
+                            config=types.GenerateContentConfig(
+                                response_modalities=["AUDIO"],
+                                speech_config=types.SpeechConfig(
+                                    voice_config=types.VoiceConfig(
+                                        prebuilt_voice_config=types.PrebuiltVoiceConfig(
+                                            voice_name=voice_name
+                                        )
                                     )
-                                )
+                                ),
                             ),
-                        ),
-                    )
-                    raw_audio = None
-                    candidates = getattr(response, "candidates", None) or []
-                    if candidates:
-                        content = getattr(candidates[0], "content", None)
-                        parts = getattr(content, "parts", None) or []
-                        for part in parts:
-                            inline = getattr(part, "inline_data", None)
-                            if inline and getattr(inline, "data", None):
-                                raw_audio = inline.data
-                                break
-                    if raw_audio is None:
-                        raise RuntimeError(f"503 Empty audio payload returned by {tts_model}")
+                        )
+                        raw_audio = None
+                        candidates = getattr(response, "candidates", None) or []
+                        if candidates:
+                            content = getattr(candidates[0], "content", None)
+                            parts = getattr(content, "parts", None) or []
+                            for part in parts:
+                                inline = getattr(part, "inline_data", None)
+                                if inline and getattr(inline, "data", None):
+                                    raw_audio = inline.data
+                                    break
+                        if raw_audio is None:
+                            raise RuntimeError(f"503 Empty audio payload returned by {cur_model}")
 
-                    audio_bytes = base64.b64decode(raw_audio) if isinstance(raw_audio, str) else bytes(raw_audio)
-                    if audio_bytes[:4] == b"RIFF":
-                        output_wav_path.write_bytes(audio_bytes)
-                    else:
-                        with wave.open(str(output_wav_path), "wb") as wf:
-                            wf.setnchannels(1)
-                            wf.setsampwidth(2)
-                            wf.setframerate(24000)
-                            wf.writeframes(audio_bytes)
-                    self.quota.record_call(tts_model, key_idx, status="ok")
-                    return output_wav_path
-                except Exception as exc:
-                    last_error = exc
-                    if is_transient_server_error(exc) and attempt == 0:
-                        if self.server_backoff_seconds > 0:
-                            time.sleep(self.server_backoff_seconds)
-                        continue
-                    if is_quota_or_rate_error(exc):
-                        if is_transient_rpm_error(exc) and attempt == 0:
-                            if self.rpm_backoff_seconds > 0:
-                                time.sleep(self.rpm_backoff_seconds)
+                        audio_bytes = base64.b64decode(raw_audio) if isinstance(raw_audio, str) else bytes(raw_audio)
+                        if audio_bytes[:4] == b"RIFF":
+                            output_wav_path.write_bytes(audio_bytes)
+                        else:
+                            with wave.open(str(output_wav_path), "wb") as wf:
+                                wf.setnchannels(1)
+                                wf.setsampwidth(2)
+                                wf.setframerate(24000)
+                                wf.writeframes(audio_bytes)
+                        self.quota.record_call(cur_model, key_idx, status="ok")
+                        return output_wav_path
+                    except Exception as exc:
+                        last_error = exc
+                        err_upper = str(exc).upper()
+                        if is_model_not_found_error(exc) or "INVALID_ARGUMENT" in err_upper or "SPEECHCONFIG" in err_upper:
+                            if payload != raw_text and attempt == 0 and "INVALID_ARGUMENT" in err_upper:
+                                payload = raw_text
+                                continue
+                            print(f"[llm_client] TTS model {cur_model} unsupported/rejected ({_error_code(exc) or 'err'}). Switching TTS model...")
+                            model_unsupported = True
+                            break
+                        if is_transient_server_error(exc) and attempt == 0:
+                            payload = raw_text
+                            if self.server_backoff_seconds > 0:
+                                time.sleep(self.server_backoff_seconds)
                             continue
-                        if not is_transient_rpm_error(exc):
-                            self.quota.mark_exhausted(tts_model, key_idx)
-                        break
-                    if is_transient_server_error(exc):
-                        break
-                    raise
+                        if is_quota_or_rate_error(exc):
+                            if is_transient_rpm_error(exc) and attempt == 0:
+                                if self.rpm_backoff_seconds > 0:
+                                    time.sleep(self.rpm_backoff_seconds)
+                                continue
+                            if not is_transient_rpm_error(exc):
+                                self.quota.mark_exhausted(cur_model, key_idx)
+                            break
+                        if is_transient_server_error(exc):
+                            break
+                        raise
+                if model_unsupported:
+                    break
 
-        raise RuntimeError(f"Voice API TTS exhausted/failed across all keys: {last_error}")
+        raise RuntimeError(f"Voice API TTS exhausted/failed across all models & keys: {last_error}")
 
 
 def _parse_active_rule_lines(path: Path) -> list[str]:
