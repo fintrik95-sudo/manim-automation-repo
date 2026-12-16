@@ -1,0 +1,384 @@
+name: Universal Video Automation Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic_name:
+        description: "Folder name inside projects/<topic_name>/"
+        required: true
+        type: string
+      quality:
+        description: "Manim render quality"
+        required: false
+        default: "-qh"
+        type: choice
+        options:
+          - "-qh"
+          - "-qm"
+          - "-ql"
+      voice_name:
+        description: "Gemini TTS voice (default: Orus)"
+        required: false
+        default: "Orus"
+        type: string
+      resume_depth:
+        description: "Internal auto-resume counter (leave 0)"
+        required: false
+        default: "0"
+        type: string
+  workflow_call:
+    inputs:
+      topic_name:
+        required: true
+        type: string
+      quality:
+        required: false
+        default: "-qh"
+        type: string
+      voice_name:
+        required: false
+        default: "Orus"
+        type: string
+      resume_depth:
+        required: false
+        default: "0"
+        type: string
+    secrets:
+      GEMINI_API_KEYS:
+        required: true
+      ANTIGRAVITY_API_KEY:
+        required: false
+      GEMINI_API_KEY:
+        required: false
+      GEMINI_TIER_1_5_MODEL:
+        required: false
+      AUTO_RESUME_PAT:
+        required: false
+
+permissions:
+  contents: write
+  packages: write
+  actions: write
+
+concurrency:
+  group: video-pipeline-${{ inputs.topic_name }}
+  cancel-in-progress: false
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Job 1: 2-Second Preflight API Key Check + Build & Cache Docker Image
+  # ---------------------------------------------------------------------------
+  build-image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      image_ref: ${{ steps.meta.outputs.image_ref }}
+    steps:
+      - name: Preflight check — verify Gemini API Key exists before heavy work
+        env:
+          KEY_MULTI: ${{ secrets.GEMINI_API_KEYS }}
+          KEY_SINGLE: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "${KEY_MULTI}${KEY_SINGLE}" ]; then
+            echo "::error::Missing GEMINI_API_KEYS (or GEMINI_API_KEY) in GitHub Repository Secrets! Add your key under Settings -> Secrets and variables -> Actions."
+            exit 1
+          fi
+          echo "Gemini API Key secret detected. Proceeding..."
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Compute lowercase GHCR image tag
+        id: meta
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "image_ref=ghcr.io/${OWNER}/manim-automation-engine:latest" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push cached Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.image_ref }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # ---------------------------------------------------------------------------
+  # Job 2: Input Router + Checkpoint-Aware Pre-Render Brain (240m soft timer)
+  # ---------------------------------------------------------------------------
+  route-and-pre-render:
+    needs: build-image
+    runs-on: ubuntu-latest
+    timeout-minutes: 260
+    container:
+      image: ${{ needs.build-image.outputs.image_ref }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    outputs:
+      next_stage: ${{ steps.post_route.outputs.next_stage }}
+      matrix_json: ${{ steps.post_route.outputs.matrix_json }}
+      needs_resume: ${{ steps.pre_render.outputs.needs_resume }}
+    env:
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ANTIGRAVITY_API_KEY: ${{ secrets.ANTIGRAVITY_API_KEY }}
+      GEMINI_TIER_1_5_MODEL: ${{ secrets.GEMINI_TIER_1_5_MODEL }}
+      TTS_VOICE_NAME: ${{ inputs.voice_name || 'Orus' }}
+      PYTHONPATH: ${{ github.workspace }}/scripts
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Initial deterministic input & checkpoint route (0 AI calls)
+        id: init_route
+        run: python scripts/router.py --project "projects/${{ inputs.topic_name }}"
+
+      - name: Run Pre-Render stages (Research -> Script -> Audit -> Voice -> Whisper -> Plan -> Codegen)
+        id: pre_render
+        if: steps.init_route.outputs.next_stage != 'render' && steps.init_route.outputs.next_stage != 'merge' && steps.init_route.outputs.next_stage != 'done' && steps.init_route.outputs.next_stage != 'failed_max_retries'
+        run: |
+          python scripts/stage_pre_render.py \
+            --project "projects/${{ inputs.topic_name }}" \
+            --repo-root "." \
+            --max-minutes 240
+
+      - name: Refresh route & parallel matrix after pre-render
+        id: post_route
+        if: always()
+        run: python scripts/router.py --project "projects/${{ inputs.topic_name }}"
+
+      - name: Commit pre-render checkpoints to repo (always, <95MB guard)
+        if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -d "projects/${{ inputs.topic_name }}/work" ]; then
+            find "projects/${{ inputs.topic_name }}/work" -type f -size -95M -exec git add -f {} + || true
+          fi
+          [ -f "projects/${{ inputs.topic_name }}/output/notes.txt" ] && git add "projects/${{ inputs.topic_name }}/output/notes.txt" || true
+          if ! git diff --cached --quiet; then
+            git commit -m "checkpoint(${{ inputs.topic_name }}): save pre-render progress"
+            git pull --rebase origin "${{ github.ref_name }}" || true
+            git push origin HEAD:"${{ github.ref_name }}"
+          fi
+
+  # ---------------------------------------------------------------------------
+  # Job 3: Dynamic Parallel Render Matrix (Up to 15 Computers) + Failure-Only Rescue
+  # ---------------------------------------------------------------------------
+  render-matrix:
+    needs: [build-image, route-and-pre-render]
+    if: >-
+      needs.route-and-pre-render.outputs.next_stage == 'render' &&
+      needs.route-and-pre-render.outputs.needs_resume != 'true' &&
+      needs.route-and-pre-render.outputs.matrix_json != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 260
+    strategy:
+      fail-fast: false
+      max-parallel: 15
+      matrix:
+        scene_id: ${{ fromJson(needs.route-and-pre-render.outputs.matrix_json) }}
+    container:
+      image: ${{ needs.build-image.outputs.image_ref }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    env:
+      GEMINI_API_KEYS: ${{ secrets.GEMINI_API_KEYS }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      ANTIGRAVITY_API_KEY: ${{ secrets.ANTIGRAVITY_API_KEY }}
+      GEMINI_TIER_1_5_MODEL: ${{ secrets.GEMINI_TIER_1_5_MODEL }}
+      PYTHONPATH: ${{ github.workspace }}/scripts
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Render scene and run Step 8 Scene Check (ffprobe + 360px contact-sheet)
+        id: render_step
+        continue-on-error: true
+        run: |
+          python scripts/stage_render_and_check.py \
+            --project "projects/${{ inputs.topic_name }}" \
+            --scene-id "${{ matrix.scene_id }}" \
+            --quality="${{ inputs.quality || '-qh' }}"
+
+      - name: Step 6 & 7 Failure-Only Antigravity Auto-Fix (Max 3 Retries, Max 1-min Gap)
+        if: steps.render_step.outcome == 'failure'
+        run: |
+          python scripts/antigravity_rescue.py \
+            --project "projects/${{ inputs.topic_name }}" \
+            --repo-root "." \
+            --scene-id "${{ matrix.scene_id }}" \
+            --quality="${{ inputs.quality || '-qh' }}" \
+            --cooldown-seconds 60
+
+      - name: Stage chunk, patched scene, and logs (non-hidden folder for upload-artifact@v4)
+        if: always()
+        run: |
+          mkdir -p artifact_stage/chunks artifact_stage/scenes artifact_stage/logs
+          cp -f "projects/${{ inputs.topic_name }}/work/chunks/${{ matrix.scene_id }}.mp4" artifact_stage/chunks/ 2>/dev/null || true
+          cp -f "projects/${{ inputs.topic_name }}/work/chunks/${{ matrix.scene_id }}.checked" artifact_stage/chunks/ 2>/dev/null || true
+          cp -f "projects/${{ inputs.topic_name }}/work/scenes/${{ matrix.scene_id }}.py" artifact_stage/scenes/ 2>/dev/null || true
+          cp -rf "projects/${{ inputs.topic_name }}/work/logs/${{ matrix.scene_id }}"* artifact_stage/logs/ 2>/dev/null || true
+
+      - name: Upload verified chunk, patched scene, and logs (zero parallel git conflicts)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.scene_id }}
+          path: artifact_stage
+          include-hidden-files: true
+          if-no-files-found: ignore
+
+  # ---------------------------------------------------------------------------
+  # Job 4: Atomic Checkpoint Commit, Zero-Drift Merge, GitHub Releases & Safe Auto-Resume
+  # ---------------------------------------------------------------------------
+  checkpoint-and-merge:
+    needs: [build-image, route-and-pre-render, render-matrix]
+    if: always() && needs.route-and-pre-render.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 260
+    container:
+      image: ${{ needs.build-image.outputs.image_ref }}
+      credentials:
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    env:
+      PYTHONPATH: ${{ github.workspace }}/scripts
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Download all rendered chunk artifacts into project work/
+        if: needs.render-matrix.result != 'skipped'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: projects/${{ inputs.topic_name }}/work
+
+      - name: Check updated route status
+        id: final_route
+        run: python scripts/router.py --project "projects/${{ inputs.topic_name }}"
+
+      - name: Run zero-drift final FFmpeg merge (output/final.mp4 + output/notes.txt)
+        if: steps.final_route.outputs.next_stage == 'merge'
+        run: python scripts/stage_merge.py --project "projects/${{ inputs.topic_name }}"
+
+      - name: Prepare GitHub Release metadata (up to 2 GB permanent video storage)
+        id: release_meta
+        if: steps.final_route.outputs.next_stage == 'merge'
+        run: |
+          FINAL_MP4="projects/${{ inputs.topic_name }}/output/final.mp4"
+          if [ -f "$FINAL_MP4" ]; then
+            SAFE_TAG=$(echo "${{ inputs.topic_name }}" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9._-]+/-/g; s/^-+//; s/-+$//')
+            [ -z "$SAFE_TAG" ] && SAFE_TAG="topic-$(printf "%s" "${{ inputs.topic_name }}" | sha256sum | cut -c1-8)"
+            echo "has_video=true" >> "$GITHUB_OUTPUT"
+            echo "safe_name=${SAFE_TAG}" >> "$GITHUB_OUTPUT"
+            echo "tag_name=video-${SAFE_TAG}" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_video=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish final video to GitHub Releases (permanent, up to 2 GB)
+        id: publish_release
+        if: steps.release_meta.outputs.has_video == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release_meta.outputs.tag_name }}
+          name: "Video: ${{ inputs.topic_name }}"
+          body: |
+            Final rendered video (`final.mp4`) and production notes (`notes.txt`) for **${{ inputs.topic_name }}**.
+          files: |
+            projects/${{ inputs.topic_name }}/output/final.mp4
+            projects/${{ inputs.topic_name }}/output/notes.txt
+          overwrite_files: true
+          make_latest: true
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Mark project merge & release complete and clean heavy temporary media from git
+        if: steps.publish_release.outcome == 'success'
+        run: |
+          mkdir -p "projects/${{ inputs.topic_name }}/work"
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > "projects/${{ inputs.topic_name }}/work/.merge_done"
+          rm -rf "projects/${{ inputs.topic_name }}/work/chunks/"*.mp4 \
+                 "projects/${{ inputs.topic_name }}/work/tts_chunks/"*.wav \
+                 "projects/${{ inputs.topic_name }}/work/merged_video_"*.mp4 2>/dev/null || true
+
+      - name: Commit verified checkpoints and notes atomically (keeps repo light)
+        if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f "projects/${{ inputs.topic_name }}/work/.merge_done" ]; then
+            git rm -rf --ignore-unmatch \
+              "projects/${{ inputs.topic_name }}/work/chunks" \
+              "projects/${{ inputs.topic_name }}/work/tts_chunks" \
+              "projects/${{ inputs.topic_name }}/work/narration.wav" || true
+          fi
+          if [ -d "projects/${{ inputs.topic_name }}/work" ]; then
+            find "projects/${{ inputs.topic_name }}/work" -type f -size -95M -exec git add -f {} + || true
+          fi
+          [ -f "projects/${{ inputs.topic_name }}/output/notes.txt" ] && git add "projects/${{ inputs.topic_name }}/output/notes.txt" || true
+          if ! git diff --cached --quiet; then
+            git commit -m "checkpoint(${{ inputs.topic_name }}): sync checkpoints and notes"
+            git pull --rebase origin "${{ github.ref_name }}" || true
+            git push origin HEAD:"${{ github.ref_name }}"
+          fi
+
+      - name: Upload backup artifact (final.mp4 + notes.txt)
+        if: steps.release_meta.outputs.has_video == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-video-${{ steps.release_meta.outputs.safe_name }}
+          path: |
+            projects/${{ inputs.topic_name }}/output/final.mp4
+            projects/${{ inputs.topic_name }}/output/notes.txt
+          if-no-files-found: warn
+
+      - name: Trigger safe auto-resume if more scenes or stages remain (up to 20 rounds)
+        if: >-
+          (steps.final_route.outputs.next_stage == 'render' || needs.route-and-pre-render.outputs.needs_resume == 'true') &&
+          fromJson(inputs.resume_depth || '0') < 20
+        env:
+          RESUME_TOKEN: ${{ secrets.AUTO_RESUME_PAT || secrets.GITHUB_TOKEN }}
+          TOPIC_NAME: ${{ inputs.topic_name }}
+          QUALITY_FLAG: ${{ inputs.quality || '-qh' }}
+          VOICE_NAME: ${{ inputs.voice_name || 'Orus' }}
+          REF_NAME: ${{ github.ref_name }}
+          RESUME_DEPTH: ${{ inputs.resume_depth || '0' }}
+        run: |
+          PAYLOAD=$(python3 -c 'import json, os; print(json.dumps({"ref": os.environ["REF_NAME"], "inputs": {"topic_name": os.environ["TOPIC_NAME"], "quality": os.environ["QUALITY_FLAG"], "voice_name": os.environ["VOICE_NAME"], "resume_depth": str(int(os.environ["RESUME_DEPTH"]) + 1)}}))')
+          HTTP_CODE=$(curl -sS -o /tmp/resume_resp.txt -w "%{http_code}" -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${RESUME_TOKEN}" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/pipeline.yml/dispatches" \
+            -d "$PAYLOAD")
+          echo "Auto-resume HTTP status: $HTTP_CODE"
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            cat /tmp/resume_resp.txt
+            echo "::error::Auto-resume dispatch failed (HTTP $HTTP_CODE). Make sure AUTO_RESUME_PAT secret (with Actions write permission) is set for multi-round videos."
+            exit 1
+          fi

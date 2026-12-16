@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.artifact_stage/
+media/
+.env
+*.tmp
