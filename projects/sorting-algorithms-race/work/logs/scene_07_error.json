@@ -1,0 +1,12 @@
+{
+  "scene_id": "scene_07",
+  "stage": "vision_scene_check",
+  "target_duration": 38.0,
+  "actual_duration": 38.0,
+  "visual_defects": [
+    "Garbled and overlapping text underneath 'Skips Valid Elements' in the QuickSort panel at t=23.6s and t=30.4s",
+    "Severe element overlap at t=30.4s: dynamic boxes and 'UP TO 4x FEWER WRITES' overlay directly on top of Merge Sort and QuickSort comparison panels",
+    "Colliding box outlines and text overlay at t=36.1s ('COMPARING NUMBERS IS CHEAP' intersects with bounding box lines)"
+  ],
+  "last_rescue_error": "Manim render failed for scene_07:\n   191 │   def construct(self) -> None:                                       │\n│   192 │   │   \"\"\"Run the managed scene's :meth:`~manim.scene.scene.Scene.con │\n│ ❱ 193 │   │   self.scene.construct()                                         │\n│   194 │                                                                      │\n│   195 │   def post_construct(self) -> None:                                  │\n│   196 │   │   \"\"\"Finalize output after scene construction and tear-down.     │\n│                                                                              │\n│ /__w/manim-automation-repo/manim-automation-repo/projects/sorting-algorithms │\n│ -race/work/scenes/scene_07.py:558 in construct                               │\n│                                                                              │\n│   555 │   │   │   MoveAlongPath(cell_1, path_1),                             │\n│   556 │   │   │   MoveAlongPath(cell_5, path_2),                          "
+}

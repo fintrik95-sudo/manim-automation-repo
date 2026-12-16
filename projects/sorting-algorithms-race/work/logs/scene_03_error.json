@@ -1,0 +1,11 @@
+{
+  "scene_id": "scene_03",
+  "stage": "vision_scene_check",
+  "target_duration": 37.5,
+  "actual_duration": 37.5,
+  "visual_defects": [
+    "The horizontal orange arrow shaft collides with and cuts directly through the '100 -> 1,000,000' label below the x-axis (t=8.2s, t=15.8s).",
+    "The red arrow head collides with and overlaps the 'Bubble: 101,000,000x' label box in the upper right (t=15.8s)."
+  ],
+  "last_rescue_error": "Scene Check failed for scene_03: [\"Title text 'Scaling Explosion' is clipped at the top edge of the frame in keyframes at t=1.9s, t=8.2s, and t=15.8s.\", \"'Bubble: 101,000,000x' label box at t=15.8s is clipped at the top frame edge.\", 'Graph axis titles and tick labels are too small and unreadable on the 360px mobile preview strip.']"
+}

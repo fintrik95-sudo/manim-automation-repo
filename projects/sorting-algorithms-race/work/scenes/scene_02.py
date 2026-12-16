@@ -43,7 +43,7 @@ class Scene02(Scene):
 
         # Ribbon representing 1,000,000 elements array
         ribbon = Rectangle(
-            width=10.0,
+            width=9.5,
             height=0.6,
             color=STYLE["secondary_ink"],
             fill_color=STYLE["grid_muted"],
@@ -51,10 +51,10 @@ class Scene02(Scene):
         ).shift(UP * 0.8)
 
         lbl_0 = Text(
-            "Index 0", font_size=20, color=STYLE["secondary_ink"]
+            "Index 0", font_size=22, color=STYLE["secondary_ink"]
         ).next_to(ribbon, LEFT, buff=0.2)
         lbl_max = Text(
-            "Index 999,999", font_size=20, color=STYLE["secondary_ink"]
+            "Index 999,999", font_size=22, color=STYLE["secondary_ink"]
         ).next_to(ribbon, RIGHT, buff=0.2)
 
         # Red turtle block positioned at the far right
@@ -66,7 +66,7 @@ class Scene02(Scene):
         ).move_to(ribbon.get_right() + LEFT * 0.3)
 
         turtle_label = Text(
-            "Turtle Block", font_size=20, color=STYLE["accent_negative"]
+            "Turtle Block", font_size=22, color=STYLE["accent_negative"]
         ).next_to(turtle, UP, buff=0.15)
 
         # 0.0s - 1.2s: Fade in visual anchor
@@ -167,7 +167,7 @@ class Scene02(Scene):
             color=STYLE["accent_positive"],
         ).to_edge(UP, buff=0.5)
 
-        subtitle2 = Text(
+        current_sub = Text(
             "Recursive Divide", font_size=24, color=STYLE["secondary_ink"]
         ).next_to(title2, DOWN, buff=0.15)
 
@@ -201,12 +201,12 @@ class Scene02(Scene):
         # 9.0s - 10.0s: Fade in Merge Sort state
         self.play(
             FadeIn(title2),
-            FadeIn(subtitle2),
+            FadeIn(current_sub),
             Create(blocks_l0),
             run_time=1.0,
         )
 
-        # Divide structure target groups
+        # Level 1 target groups
         g1_l1 = (
             VGroup(*[make_block(v, c) for v, c in zip(values[:4], colors[:4])])
             .arrange(RIGHT, buff=0.08)
@@ -218,6 +218,14 @@ class Scene02(Scene):
             .shift(RIGHT * 2.2 + UP * 0.4)
         )
 
+        # 10.0s - 11.2s: Divide L0 into L1
+        self.play(
+            ReplacementTransform(blocks_l0[:4], g1_l1),
+            ReplacementTransform(blocks_l0[4:], g2_l1),
+            run_time=1.2,
+        )
+
+        # Level 2 target groups
         g1_l2 = (
             VGroup(*[make_block(v, c) for v, c in zip(values[:2], colors[:2])])
             .arrange(RIGHT, buff=0.08)
@@ -243,17 +251,12 @@ class Scene02(Scene):
             .shift(RIGHT * 3.3 + DOWN * 0.6)
         )
 
-        # 10.0s - 12.4s: Animate recursive splitting tree
+        # 11.2s - 12.4s: Divide L1 into L2
         self.play(
-            TransformFromCopy(blocks_l0[:4], g1_l1),
-            TransformFromCopy(blocks_l0[4:], g2_l1),
-            run_time=1.2,
-        )
-        self.play(
-            TransformFromCopy(g1_l1[:2], g1_l2),
-            TransformFromCopy(g1_l1[2:], g2_l2),
-            TransformFromCopy(g2_l1[:2], g3_l2),
-            TransformFromCopy(g2_l1[2:], g4_l2),
+            ReplacementTransform(g1_l1[:2], g1_l2),
+            ReplacementTransform(g1_l1[2:], g2_l2),
+            ReplacementTransform(g2_l1[:2], g3_l2),
+            ReplacementTransform(g2_l1[2:], g4_l2),
             run_time=1.2,
         )
 
@@ -266,9 +269,10 @@ class Scene02(Scene):
 
         # 12.4s - 13.6s: Morph label
         self.play(
-            Transform(subtitle2, subtitle2_new),
+            ReplacementTransform(current_sub, subtitle2_new),
             run_time=1.2,
         )
+        current_sub = subtitle2_new
 
         # Zipper targets (Sorted sub-blocks)
         sorted_q1_vals, sorted_q1_cols = [1, 3, 7, 8], [
@@ -305,10 +309,14 @@ class Scene02(Scene):
             .shift(RIGHT * 2.2 + UP * 0.4)
         )
 
+        # Flatten g1_l2 + g2_l2 into a single group of 4 blocks, matching q1_zipper
+        sub_level2_left = VGroup(*g1_l2, *g2_l2)
+        sub_level2_right = VGroup(*g3_l2, *g4_l2)
+
         # 13.6s - 15.1s: Zipper pairs into sorted quads
         self.play(
-            ReplacementTransform(VGroup(g1_l2, g2_l2), q1_zipper),
-            ReplacementTransform(VGroup(g3_l2, g4_l2), q2_zipper),
+            ReplacementTransform(sub_level2_left, q1_zipper),
+            ReplacementTransform(sub_level2_right, q2_zipper),
             run_time=1.5,
         )
 
@@ -342,11 +350,12 @@ class Scene02(Scene):
             stroke_width=3,
         )
 
+        # Flatten q1_zipper + q2_zipper into a single group of 8 blocks, matching full_sorted_group
+        sorted_quads = VGroup(*q1_zipper, *q2_zipper)
+
         # 15.1s - 16.6s: Zipper quads into final fully sorted array
         self.play(
-            ReplacementTransform(
-                VGroup(q1_zipper, q2_zipper, blocks_l0), full_sorted_group
-            ),
+            ReplacementTransform(sorted_quads, full_sorted_group),
             Create(green_box),
             run_time=1.5,
         )
@@ -360,9 +369,7 @@ class Scene02(Scene):
         # 18.1s - 20.0s: Fade out Merge Sort objects
         self.play(
             FadeOut(title2),
-            FadeOut(subtitle2),
-            FadeOut(g1_l1),
-            FadeOut(g2_l1),
+            FadeOut(current_sub),
             FadeOut(full_sorted_group),
             FadeOut(green_box),
             run_time=1.9,
@@ -380,7 +387,7 @@ class Scene02(Scene):
             color=STYLE["accent_primary"],
         ).to_edge(UP, buff=0.5)
 
-        subtitle3 = Text(
+        current_sub3 = Text(
             "Pivot Partitioning Threshold",
             font_size=24,
             color=STYLE["secondary_ink"],
@@ -408,15 +415,15 @@ class Scene02(Scene):
         # 20.0s - 21.2s: Fade in QuickSort bar array
         self.play(
             FadeIn(title3),
-            FadeIn(subtitle3),
+            FadeIn(current_sub3),
             Create(bars),
             run_time=1.2,
         )
 
         # Pivot line at height threshold = 1.8 (y = 0.0)
         pivot_line = Line(
-            LEFT * 5.2,
-            RIGHT * 5.2,
+            LEFT * 4.8,
+            RIGHT * 4.8,
             color=STYLE["accent_highlight"],
             stroke_width=3,
         )
@@ -425,7 +432,7 @@ class Scene02(Scene):
         pivot_lbl = Text(
             "Pivot Threshold", font_size=22, color=STYLE["accent_highlight"]
         )
-        pivot_lbl.next_to(pivot_line, RIGHT, buff=0.1).shift(UP * 0.25)
+        pivot_lbl.next_to(pivot_line, UP, buff=0.1).to_edge(RIGHT, buff=0.6)
 
         # 21.2s - 22.7s: Draw glowing pivot threshold line across screen
         self.play(
@@ -451,11 +458,13 @@ class Scene02(Scene):
 
         # 22.7s - 25.7s: Execute wide curved swap 1 across array
         self.play(
-            Transform(subtitle3, leap_lbl),
+            ReplacementTransform(current_sub3, leap_lbl),
             bar0.animate.set_color(STYLE["accent_negative"]),
             bar7.animate.set_color(STYLE["accent_positive"]),
             run_time=0.8,
         )
+        current_sub3 = leap_lbl
+
         self.play(
             MoveAlongPath(bar0, arc1),
             MoveAlongPath(bar7, arc2),
@@ -491,7 +500,7 @@ class Scene02(Scene):
 
         # 27.2s - 29.5s: Hold final resolution state (Target total duration = 29.5s)
         self.play(
-            Transform(subtitle3, final_sub),
+            ReplacementTransform(current_sub3, final_sub),
             bars.animate.set_color(STYLE["accent_primary"]),
             Indicate(pivot_line, color=STYLE["accent_highlight"]),
             run_time=2.3,

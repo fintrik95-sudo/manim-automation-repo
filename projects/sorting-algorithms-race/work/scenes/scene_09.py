@@ -40,7 +40,6 @@ class Scene09(Scene):
         # ---------------------------------------------------------
         # ACT 1: Opening & Partially Sorted Ribbon (0.00s -> 9.80s)
         # ---------------------------------------------------------
-        # Header block
         title_main = Text(
             "TIMSORT ARCHITECTURE",
             font="sans-serif",
@@ -49,23 +48,22 @@ class Scene09(Scene):
             color=STYLE["primary_ink"],
         )
         title_sub = Text(
-            "Python & Java",
+            "Python & Java Standard",
             font="sans-serif",
-            font_size=20,
+            font_size=24,
             weight=BOLD,
             color=STYLE["accent_highlight"],
         )
-        title_group = VGroup(title_main, title_sub).arrange(DOWN, buff=0.15)
-        title_group.to_edge(UP, buff=0.55)
+        title_group = VGroup(title_main, title_sub).arrange(DOWN, buff=0.12)
+        title_group.to_edge(UP, buff=0.40)
 
-        # Baseline and 16 bars representing 3 natural ascending runs
-        y_base = -1.2
+        y_base = -1.50
         baseline = Line(
             LEFT * 5.2,
             RIGHT * 5.2,
             color=STYLE["grid_muted"],
             stroke_width=2,
-        ).shift(DOWN * 1.2)
+        ).shift(DOWN * 1.50)
 
         heights = [
             0.45, 0.75, 1.10, 1.45, 1.80,  # Run 1 (5 items)
@@ -94,7 +92,8 @@ class Scene09(Scene):
         data_label = Text(
             "Partially Sorted Input",
             font="sans-serif",
-            font_size=20,
+            font_size=24,
+            weight=BOLD,
             color=STYLE["secondary_ink"],
         ).next_to(baseline, DOWN, buff=0.35)
 
@@ -138,17 +137,17 @@ class Scene09(Scene):
         def make_run_badge(text, center_x, center_y):
             box = RoundedRectangle(
                 corner_radius=0.12,
-                width=2.4,
-                height=0.52,
+                width=2.5,
+                height=0.50,
                 fill_color=STYLE["background"],
-                fill_opacity=0.9,
+                fill_opacity=0.96,
                 stroke_color=STYLE["accent_positive"],
-                stroke_width=1.5,
+                stroke_width=1.8,
             )
             lbl = Text(
                 text,
                 font="sans-serif",
-                font_size=18,
+                font_size=24,
                 weight=BOLD,
                 color=STYLE["accent_positive"],
             )
@@ -159,71 +158,82 @@ class Scene09(Scene):
         x_r2 = (bars[5].get_x() + bars[9].get_x()) / 2
         x_r3 = (bars[10].get_x() + bars[15].get_x()) / 2
 
-        run1_badge = make_run_badge("Natural Run 1", x_r1, y_base + 2.15)
-        run2_badge = make_run_badge("Natural Run 2", x_r2, y_base + 2.60)
-        run3_badge = make_run_badge("Natural Run 3", x_r3, y_base + 2.75)
+        run1_badge = make_run_badge("Natural Run 1", x_r1, 1.45)
+        run2_badge = make_run_badge("Natural Run 2", x_r2, 1.45)
+        run3_badge = make_run_badge("Natural Run 3", x_r3, 1.45)
 
         # 9.80 -> 10.60s (0.80s)
         self.play(Create(scan_line), run_time=0.80)
 
-        # 10.60 -> 12.00s (1.40s)
+        # 10.60 -> 11.80s (1.20s)
         self.play(
             scan_line.animate.move_to([bars[4].get_right()[0] + 0.1, y_base + 1.3, 0]),
             FadeIn(run1_badge, shift=UP * 0.1),
             bars[0:5].animate.set_color(STYLE["accent_positive"]),
-            run_time=1.40,
+            run_time=1.20,
         )
 
-        # 12.00 -> 13.40s (1.40s)
+        # 11.80 -> 13.00s (1.20s)
         self.play(
             scan_line.animate.move_to([bars[9].get_right()[0] + 0.1, y_base + 1.3, 0]),
             FadeIn(run2_badge, shift=UP * 0.1),
             bars[5:10].animate.set_color(STYLE["accent_positive"]),
-            run_time=1.40,
+            run_time=1.20,
         )
 
-        # 13.40 -> 14.80s (1.40s)
+        # 13.00 -> 14.20s (1.20s)
         self.play(
             scan_line.animate.move_to([bars[15].get_right()[0] + 0.1, y_base + 1.3, 0]),
             FadeIn(run3_badge, shift=UP * 0.1),
             bars[10:16].animate.set_color(STYLE["accent_positive"]),
-            run_time=1.40,
+            run_time=1.20,
         )
 
-        # 14.80 -> 15.20s (0.40s)
-        self.play(FadeOut(scan_line), run_time=0.40)
+        # 14.20 -> 14.70s (0.50s)
+        self.play(FadeOut(scan_line), run_time=0.50)
 
-        # Small block insertion sort pill
+        # 14.70 -> 15.50s (0.80s): EXPLICIT FadeOut of run badges to eliminate collision
+        self.play(
+            FadeOut(run1_badge),
+            FadeOut(run2_badge),
+            FadeOut(run3_badge),
+            run_time=0.80,
+        )
+
         insert_box = RoundedRectangle(
             corner_radius=0.15,
-            width=4.8,
-            height=0.62,
+            width=5.2,
+            height=0.68,
             fill_color="#0F172A",
-            fill_opacity=0.92,
+            fill_opacity=0.96,
             stroke_color=STYLE["accent_highlight"],
-            stroke_width=1.8,
+            stroke_width=2.2,
         )
         insert_lbl = Text(
             "Small Blocks: InsertionSort",
             font="sans-serif",
-            font_size=20,
+            font_size=26,
             weight=BOLD,
             color=STYLE["accent_highlight"],
         )
         insert_lbl.move_to(insert_box.get_center())
-        insert_badge = VGroup(insert_box, insert_lbl).move_to([0, 1.85, 0])
+        insert_badge = VGroup(insert_box, insert_lbl).move_to([0, 1.80, 0])
 
-        # 15.20 -> 16.40s (1.20s)
-        self.play(FadeIn(insert_badge, shift=UP * 0.15), run_time=1.20)
+        # 15.50 -> 16.50s (1.00s)
+        self.play(FadeIn(insert_badge, shift=UP * 0.15), run_time=1.00)
 
-        # 16.40 -> 17.80s (1.40s)
+        # 16.50 -> 17.70s (1.20s)
         self.play(
             Indicate(insert_badge, color=STYLE["accent_highlight"], scale_factor=1.04),
-            run_time=1.40,
+            run_time=1.20,
         )
 
-        # 17.80 -> 18.80s (1.00s)
-        self.wait(1.00)
+        # 17.70 -> 18.50s (0.80s): Clear insertion badge before zipper merge
+        self.play(
+            FadeOut(insert_badge),
+            FadeOut(data_label),
+            run_time=0.80,
+        )
 
         # Compute monotonic zipper merge targets
         sorted_indices = sorted(range(n_bars), key=lambda idx: heights[idx])
@@ -236,18 +246,13 @@ class Scene09(Scene):
         merge_label = Text(
             "Zipper Merge",
             font="sans-serif",
-            font_size=22,
+            font_size=26,
             weight=BOLD,
             color=STYLE["accent_positive"],
         ).next_to(baseline, DOWN, buff=0.35)
 
-        # 18.80 -> 22.30s (3.50s)
+        # 18.50 -> 22.00s (3.50s): Zipper merge animation
         self.play(
-            FadeOut(run1_badge),
-            FadeOut(run2_badge),
-            FadeOut(run3_badge),
-            FadeOut(insert_badge),
-            FadeOut(data_label),
             LaggedStart(
                 *[
                     bars[i].animate.move_to(target_positions[i]).set_color(
@@ -260,45 +265,41 @@ class Scene09(Scene):
             run_time=3.50,
         )
 
-        # 22.30 -> 23.30s (1.00s)
+        # 22.00 -> 23.00s (1.00s)
         self.play(FadeIn(merge_label, shift=DOWN * 0.1), run_time=1.00)
 
-        # 23.30 -> 24.30s (1.00s)
-        self.wait(1.00)
-
-        # Performance metric cards (Adaptive O(N) & Stability)
         def make_metric_card(top_txt, bot_txt, color):
             box = RoundedRectangle(
                 corner_radius=0.15,
-                width=3.7,
-                height=1.0,
+                width=4.5,
+                height=1.15,
                 fill_color="#0F172A",
-                fill_opacity=0.92,
+                fill_opacity=0.96,
                 stroke_color=color,
-                stroke_width=1.6,
+                stroke_width=2.0,
             )
-            t_top = Text(top_txt, font="sans-serif", font_size=16, color=STYLE["secondary_ink"])
-            t_bot = Text(bot_txt, font="sans-serif", font_size=22, weight=BOLD, color=color)
-            txts = VGroup(t_top, t_bot).arrange(DOWN, buff=0.1)
+            t_top = Text(top_txt, font="sans-serif", font_size=24, weight=BOLD, color=STYLE["secondary_ink"])
+            t_bot = Text(bot_txt, font="sans-serif", font_size=26, weight=BOLD, color=color)
+            txts = VGroup(t_top, t_bot).arrange(DOWN, buff=0.10)
             txts.move_to(box.get_center())
             return VGroup(box, txts)
 
         card_linear = make_metric_card("Linear Time", "O(N) Adaptive", STYLE["accent_positive"])
         card_stable = make_metric_card("Guaranteed Stability", "Order Preserved", STYLE["accent_primary"])
-        perf_card_group = VGroup(card_linear, card_stable).arrange(RIGHT, buff=0.55)
-        perf_card_group.move_to([0, 1.85, 0])
+        perf_card_group = VGroup(card_linear, card_stable).arrange(RIGHT, buff=0.60)
+        perf_card_group.move_to([0, 2.05, 0])
 
-        # 24.30 -> 25.80s (1.50s)
+        # 23.00 -> 24.50s (1.50s)
         self.play(FadeIn(perf_card_group, shift=UP * 0.2), run_time=1.50)
 
-        # 25.80 -> 27.60s (1.80s)
+        # 24.50 -> 26.50s (2.00s)
         self.play(
             Circumscribe(perf_card_group, color=STYLE["accent_highlight"], buff=0.1),
-            run_time=1.80,
+            run_time=2.00,
         )
 
-        # 27.60 -> 29.80s (2.20s)
-        self.wait(2.20)
+        # 26.50 -> 29.80s (3.30s)
+        self.wait(3.30)
 
         # ---------------------------------------------------------
         # ACT 3: Silicon Synthesis & Finale Triad (29.80s -> 46.60s)
@@ -313,195 +314,180 @@ class Scene09(Scene):
             run_time=1.20,
         )
 
-        # Finale Title
         finale_title = Text(
             "THE SILICON SYNTHESIS",
             font="sans-serif",
-            font_size=32,
+            font_size=34,
             weight=BOLD,
             color=STYLE["primary_ink"],
-        ).move_to([0, 3.3, 0])
-
+        )
         finale_sub = Text(
-            "1,000,000 Elements",
+            "1,000,000 Elements Benchmark",
             font="sans-serif",
-            font_size=19,
+            font_size=24,
             weight=BOLD,
             color=STYLE["accent_highlight"],
-        ).move_to([0, 2.85, 0])
-
-        # 31.00 -> 32.80s (1.80s)
-        self.play(
-            FadeIn(finale_title, shift=DOWN * 0.15),
-            FadeIn(finale_sub),
-            run_time=1.80,
         )
+        finale_header = VGroup(finale_title, finale_sub).arrange(DOWN, buff=0.10)
+        finale_header.to_edge(UP, buff=0.35)
 
-        # Three pillar cards
-        def make_pillar_card(head_txt, sub_txt, math_str, color, width=3.8, height=1.05):
+        # High-contrast, mobile-readable hierarchy cards (font sizes 24-26pt)
+        def make_synthesis_card(title_txt, sub_txt, color, width=4.0, height=1.15):
             box = RoundedRectangle(
-                corner_radius=0.15,
+                corner_radius=0.14,
                 width=width,
                 height=height,
                 fill_color="#0F172A",
-                fill_opacity=0.92,
+                fill_opacity=0.96,
                 stroke_color=color,
-                stroke_width=1.8,
+                stroke_width=2.2,
             )
-            t_head = Text(head_txt, font="sans-serif", font_size=18, weight=BOLD, color=color)
-            t_sub = Text(sub_txt, font="sans-serif", font_size=15, color=STYLE["primary_ink"])
-            t_math = MathTex(math_str, font_size=20, color=STYLE["secondary_ink"])
-            content = VGroup(t_head, t_sub, t_math).arrange(DOWN, buff=0.08)
+            t_head = Text(
+                title_txt,
+                font="sans-serif",
+                font_size=25,
+                weight=BOLD,
+                color=color,
+            )
+            t_sub = Text(
+                sub_txt,
+                font="sans-serif",
+                font_size=24,
+                weight=BOLD,
+                color=STYLE["primary_ink"],
+            )
+            content = VGroup(t_head, t_sub).arrange(DOWN, buff=0.08)
             content.move_to(box.get_center())
             return VGroup(box, content)
 
-        pillar_math = make_pillar_card(
+        # Top mathematical bounds pillar
+        pillar_math = make_synthesis_card(
             "Mathematical Bounds",
-            "Theoretical Limit",
-            r"\approx 18.49\text{M Ops}",
+            "≈ 18.49M Operations",
             STYLE["accent_primary"],
-        ).move_to([0, 1.6, 0])
+            width=5.2,
+        ).move_to([0, 1.95, 0])
 
-        pillar_algo = make_pillar_card(
-            "Algorithm Design",
+        # Middle row: 3 non-overlapping pillars positioned cleanly across width
+        pillar_algo = make_synthesis_card(
             "Adaptive Hybrids",
-            r"\text{Introsort \& Timsort}",
+            "Introsort & TimSort",
             STYLE["accent_positive"],
-        ).move_to([-3.8, -0.9, 0])
+            width=4.0,
+        ).move_to([-4.4, 0.40, 0])
 
-        pillar_hw = make_pillar_card(
+        center_core = make_synthesis_card(
+            "The True Winner",
+            "Hardware Synergy",
+            STYLE["accent_highlight"],
+            width=4.0,
+        ).move_to([0, 0.40, 0])
+
+        pillar_hw = make_synthesis_card(
             "Physical Hardware",
             "L1/L2 Cache Locality",
-            r"\text{RAM Writes Dominant}",
             STYLE["accent_highlight"],
-        ).move_to([3.8, -0.9, 0])
+            width=4.0,
+        ).move_to([4.4, 0.40, 0])
 
-        # Connecting triangle lines
-        l_top_left = Line(
-            pillar_math.get_bottom() + LEFT * 0.4,
-            pillar_algo.get_top() + RIGHT * 0.3,
+        # Connecting branch lines from top pillar to middle row boxes (zero collisions)
+        l_branch_left = Line(
+            pillar_math.get_bottom(),
+            pillar_algo.get_top(),
             color=STYLE["grid_muted"],
             stroke_width=2.5,
         )
-        l_top_right = Line(
-            pillar_math.get_bottom() + RIGHT * 0.4,
-            pillar_hw.get_top() + LEFT * 0.3,
+        l_branch_center = Line(
+            pillar_math.get_bottom(),
+            center_core.get_top(),
             color=STYLE["grid_muted"],
             stroke_width=2.5,
         )
-        l_bottom = Line(
-            pillar_algo.get_right(),
-            pillar_hw.get_left(),
+        l_branch_right = Line(
+            pillar_math.get_bottom(),
+            pillar_hw.get_top(),
             color=STYLE["grid_muted"],
             stroke_width=2.5,
         )
-        tri_lines = VGroup(l_top_left, l_top_right, l_bottom)
+        tri_lines = VGroup(l_branch_left, l_branch_center, l_branch_right)
 
-        # Center core badge
-        center_box = RoundedRectangle(
-            corner_radius=0.18,
-            width=3.2,
-            height=0.9,
-            fill_color="#0A0D14",
-            fill_opacity=0.96,
-            stroke_color=STYLE["accent_highlight"],
-            stroke_width=2.0,
-        )
-        c_title = Text(
-            "The True Winner",
-            font="sans-serif",
-            font_size=15,
-            weight=BOLD,
-            color=STYLE["accent_highlight"],
-        )
-        c_sub = Text(
-            "Hardware Synergy",
-            font="sans-serif",
-            font_size=19,
-            weight=BOLD,
-            color=STYLE["primary_ink"],
-        )
-        c_content = VGroup(c_title, c_sub).arrange(DOWN, buff=0.08)
-        c_content.move_to(center_box.get_center())
-        center_core = VGroup(center_box, c_content).move_to([0, -0.1, 0])
+        # 31.00 -> 32.50s (1.50s)
+        self.play(FadeIn(finale_header, shift=DOWN * 0.15), run_time=1.50)
 
-        # 32.80 -> 35.30s (2.50s)
+        # 32.50 -> 35.00s (2.50s)
         self.play(
             LaggedStart(
                 FadeIn(pillar_math, shift=DOWN * 0.2),
                 FadeIn(pillar_algo, shift=RIGHT * 0.2),
+                FadeIn(center_core, scale=0.95),
                 FadeIn(pillar_hw, shift=LEFT * 0.2),
-                lag_ratio=0.18,
+                lag_ratio=0.15,
             ),
             Create(tri_lines),
             run_time=2.50,
         )
 
-        # 35.30 -> 36.80s (1.50s)
-        self.play(FadeIn(center_core, scale=0.88), run_time=1.50)
-
-        # Bottom algorithm summary pills
-        def make_compact_pill(title_str, sub_str, color):
+        # Bottom row pills: clear 2-line layout with large mobile-readable fonts (>= 23)
+        def make_compact_pill(name_str, trait_str, color):
             box = RoundedRectangle(
-                corner_radius=0.12,
-                width=3.7,
-                height=0.55,
+                corner_radius=0.14,
+                width=4.0,
+                height=0.90,
                 fill_color="#0F172A",
-                fill_opacity=0.88,
+                fill_opacity=0.95,
                 stroke_color=color,
-                stroke_width=1.4,
+                stroke_width=2.0,
             )
-            t1 = Text(title_str, font="sans-serif", font_size=15, weight=BOLD, color=color)
-            t2 = Text(sub_str, font="sans-serif", font_size=14, color=STYLE["primary_ink"])
-            cnt = VGroup(t1, t2).arrange(RIGHT, buff=0.18)
+            t_name = Text(name_str, font="sans-serif", font_size=24, weight=BOLD, color=color)
+            t_trait = Text(trait_str, font="sans-serif", font_size=23, weight=BOLD, color=STYLE["primary_ink"])
+            cnt = VGroup(t_name, t_trait).arrange(DOWN, buff=0.06)
             cnt.move_to(box.get_center())
             return VGroup(box, cnt)
 
-        pill_qs = make_compact_pill("QuickSort:", "Fastest In-Place", STYLE["accent_primary"])
-        pill_ms = make_compact_pill("MergeSort:", "Guaranteed Safety", STYLE["accent_positive"])
-        pill_ts = make_compact_pill("TimSort:", "Adaptive Standard", STYLE["accent_highlight"])
-        matrix_group = VGroup(pill_qs, pill_ms, pill_ts).arrange(RIGHT, buff=0.25)
-        matrix_group.move_to([0, -1.95, 0])
+        pill_qs = make_compact_pill("QuickSort", "In-Place Speed", STYLE["accent_primary"]).move_to([-4.4, -1.45, 0])
+        pill_ms = make_compact_pill("MergeSort", "Stable Safety", STYLE["accent_positive"]).move_to([0, -1.45, 0])
+        pill_ts = make_compact_pill("TimSort", "Adaptive Hybrid", STYLE["accent_highlight"]).move_to([4.4, -1.45, 0])
+        matrix_group = VGroup(pill_qs, pill_ms, pill_ts)
 
-        # 36.80 -> 38.80s (2.00s)
+        # 35.00 -> 37.00s (2.00s)
         self.play(FadeIn(matrix_group, shift=UP * 0.15), run_time=2.00)
 
-        # 38.80 -> 40.80s (2.00s)
+        # 37.00 -> 39.00s (2.00s)
         self.play(
             Indicate(pillar_hw, color=STYLE["accent_highlight"], scale_factor=1.04),
             Indicate(center_core, color=STYLE["accent_primary"], scale_factor=1.05),
             run_time=2.00,
         )
 
-        # Golden takeaway motto banner
+        # Takeaway banner placed cleanly at the bottom
         banner_box = RoundedRectangle(
             corner_radius=0.14,
-            width=10.6,
-            height=0.68,
+            width=9.8,
+            height=0.75,
             fill_color="#0F172A",
-            fill_opacity=0.94,
+            fill_opacity=0.96,
             stroke_color=STYLE["accent_highlight"],
-            stroke_width=1.6,
+            stroke_width=2.0,
         )
         banner_txt = Text(
             "Data Movement Dominates",
             font="sans-serif",
-            font_size=23,
+            font_size=28,
             weight=BOLD,
             color=STYLE["accent_highlight"],
         )
         banner_txt.move_to(banner_box.get_center())
-        takeaway_banner = VGroup(banner_box, banner_txt).move_to([0, -2.9, 0])
+        takeaway_banner = VGroup(banner_box, banner_txt).move_to([0, -2.75, 0])
 
-        # 40.80 -> 42.60s (1.80s)
+        # 39.00 -> 40.80s (1.80s)
         self.play(FadeIn(takeaway_banner, shift=UP * 0.15), run_time=1.80)
 
-        # 42.60 -> 44.20s (1.60s)
+        # 40.80 -> 42.60s (1.80s)
         self.play(
             Circumscribe(takeaway_banner, color=STYLE["accent_highlight"], buff=0.1),
-            run_time=1.60,
+            run_time=1.80,
         )
 
-        # 44.20 -> 46.60s (2.40s)
+        # 42.60 -> 46.60s (4.00s)
         # Total scene duration: 9.80 + 20.00 + 16.80 = 46.60s
-        self.wait(2.40)
+        self.wait(4.00)

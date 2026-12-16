@@ -50,7 +50,7 @@ class Scene08(Scene):
         ).to_edge(UP, buff=0.42)
         subtitle1 = Text(
             "Naive Pivot on Already-Sorted Array",
-            font_size=22,
+            font_size=24,
             color=STYLE["secondary_ink"],
         ).next_to(title1, DOWN, buff=0.12)
 
@@ -63,18 +63,18 @@ class Scene08(Scene):
         # 2. Build sorted array with pivot highlight (1.20 - 3.00s | 1.8s)
         array_vals = [1, 2, 3, 4, 5, 6, 7]
         boxes = []
-        labels = []
         for i, val in enumerate(array_vals):
             box = RoundedRectangle(
-                width=0.72,
-                height=0.72,
+                width=0.8,
+                height=0.8,
                 corner_radius=0.1,
                 fill_color="#141A26",
                 fill_opacity=0.9,
                 stroke_color=STYLE["accent_highlight"] if i == 0 else STYLE["grid_muted"],
                 stroke_width=2.5 if i == 0 else 1.5,
             )
-            lbl = Text(str(val), font_size=24, color=STYLE["primary_ink"])
+            lbl = Text(str(val), font_size=26, color=STYLE["primary_ink"])
+            lbl.move_to(box.get_center())
             box_group = VGroup(box, lbl)
             boxes.append(box_group)
 
@@ -82,12 +82,12 @@ class Scene08(Scene):
 
         pivot_tag = Text(
             "Pivot = A[0] (Smallest)",
-            font_size=20,
+            font_size=22,
             color=STYLE["accent_highlight"],
-        ).next_to(boxes[0], UP, buff=0.2)
+        ).next_to(boxes[0], UP, buff=0.22)
 
         self.play(
-            Create(array_group),
+            FadeIn(array_group, shift=UP * 0.1),
             FadeIn(pivot_tag, shift=DOWN * 0.1),
             run_time=1.8,
         )
@@ -96,8 +96,8 @@ class Scene08(Scene):
         self.wait(0.5)
 
         # 4. Partition collapse annotation (3.50 - 4.50s | 1.0s)
-        split_left = Text("Left Subarray: 0 Items", font_size=20, color=STYLE["secondary_ink"])
-        split_right = Text("Right Subarray: N - 1 Items", font_size=20, color=STYLE["accent_negative"])
+        split_left = Text("Left Subarray: 0 Items", font_size=22, color=STYLE["secondary_ink"])
+        split_right = Text("Right Subarray: N - 1 Items", font_size=22, color=STYLE["accent_negative"])
         split_info = VGroup(split_left, split_right).arrange(RIGHT, buff=0.6).next_to(array_group, DOWN, buff=0.3)
 
         self.play(FadeIn(split_info, shift=UP * 0.1), run_time=1.0)
@@ -114,8 +114,8 @@ class Scene08(Scene):
             stroke_width=1.5,
         ).move_to(LEFT * 3.1 + DOWN * 0.75)
 
-        title_left = Text("Balanced Tree", font_size=22, color=STYLE["accent_primary"]).next_to(
-            box_left.get_top(), DOWN, buff=0.2
+        title_left = Text("Balanced Tree", font_size=24, color=STYLE["accent_primary"]).move_to(
+            box_left.get_top() + DOWN * 0.35
         )
 
         # Mini binary tree graphic
@@ -136,7 +136,7 @@ class Scene08(Scene):
         e6 = Line(l1_b.get_bottom(), l2_4.get_top(), stroke_width=1.2, color=STYLE["secondary_ink"])
 
         tree_mobs = VGroup(r_c, l1_a, l1_b, e1, e2, l2_1, l2_2, l2_3, l2_4, e3, e4, e5, e6)
-        stat_left = Text("Depth = 20 Levels", font_size=20, color=STYLE["primary_ink"]).next_to(
+        stat_left = Text("Depth = 20 Levels", font_size=22, color=STYLE["primary_ink"]).next_to(
             box_left.get_bottom(), UP, buff=0.25
         )
         bal_group = VGroup(box_left, title_left, tree_mobs, stat_left)
@@ -152,8 +152,8 @@ class Scene08(Scene):
             stroke_width=1.5,
         ).move_to(RIGHT * 3.1 + DOWN * 0.75)
 
-        title_right = Text("Degenerate Collapse", font_size=22, color=STYLE["accent_negative"]).next_to(
-            box_right.get_top(), DOWN, buff=0.2
+        title_right = Text("Degenerate Collapse", font_size=24, color=STYLE["accent_negative"]).move_to(
+            box_right.get_top() + DOWN * 0.35
         )
 
         s1 = Circle(radius=0.13, color=STYLE["accent_negative"], fill_opacity=0.9).move_to(box_right.get_center() + LEFT * 1.5 + UP * 0.6)
@@ -173,18 +173,19 @@ class Scene08(Scene):
 
         # Odometer trackers on right
         depth_tracker = ValueTracker(20)
-        depth_label = Text("Recursion Depth:", font_size=19, color=STYLE["secondary_ink"]).move_to(
+        depth_label = Text("Recursion Depth:", font_size=22, color=STYLE["secondary_ink"]).move_to(
             box_right.get_center() + RIGHT * 1.0 + UP * 0.45
         )
         depth_number = DecimalNumber(
             20,
             num_decimal_places=0,
-            font_size=26,
+            font_size=28,
             color=STYLE["accent_negative"],
+            group_with_commas=True,
         ).next_to(depth_label, DOWN, buff=0.12)
         depth_number.add_updater(lambda m: m.set_value(depth_tracker.get_value()))
 
-        comps_label = Text("500 Billion Comparisons", font_size=19, color=STYLE["accent_negative"]).next_to(
+        comps_label = Text("500 Billion Comparisons", font_size=22, color=STYLE["accent_negative"]).next_to(
             box_right.get_bottom(), UP, buff=0.25
         )
 
@@ -215,8 +216,8 @@ class Scene08(Scene):
 
         # 9. Stack Overflow Crash Banner appears (10.00 - 11.00s | 1.0s)
         crash_box = RoundedRectangle(
-            width=5.1,
-            height=1.8,
+            width=5.2,
+            height=1.9,
             corner_radius=0.15,
             fill_color="#24070A",
             fill_opacity=0.96,
@@ -226,13 +227,13 @@ class Scene08(Scene):
 
         crash_text_main = Text(
             "STACK OVERFLOW",
-            font_size=26,
+            font_size=28,
             color=STYLE["accent_negative"],
             weight=BOLD,
         ).move_to(crash_box.get_center() + UP * 0.25)
         crash_text_sub = Text(
             "1,000,000 Call Frames Crash",
-            font_size=19,
+            font_size=22,
             color=STYLE["primary_ink"],
         ).next_to(crash_text_main, DOWN, buff=0.15)
         crash_banner = VGroup(crash_box, crash_text_main, crash_text_sub)
@@ -270,7 +271,7 @@ class Scene08(Scene):
         ).to_edge(UP, buff=0.45)
         intro_sub = Text(
             "Hybrid Architecture: Speed with Guaranteed Safety",
-            font_size=22,
+            font_size=24,
             color=STYLE["secondary_ink"],
         ).next_to(intro_title, DOWN, buff=0.12)
 
@@ -284,61 +285,60 @@ class Scene08(Scene):
         self.wait(0.8)
 
         # 15. Draw Phase 1 & 2 blocks: QuickSort & Monitor (17.00 - 19.00s | 2.0s)
-        # Block 1: QuickSort Engine (Left)
+        # Blocks width 2.9, height 2.2, centered at x=-4.4, x=0, x=+4.4
+        # Clean 1.5-unit gap between blocks prevents any text overlap
         b1_rect = RoundedRectangle(
-            width=3.5,
+            width=2.9,
             height=2.2,
             corner_radius=0.15,
             fill_color="#0F172A",
             fill_opacity=0.85,
             stroke_color=STYLE["accent_primary"],
             stroke_width=2.0,
-        ).move_to(LEFT * 4.0 + UP * 0.85)
+        ).move_to(LEFT * 4.4 + UP * 0.95)
 
-        b1_title = Text("1. QuickSort", font_size=23, color=STYLE["accent_primary"], weight=BOLD).next_to(
-            b1_rect.get_top(), DOWN, buff=0.22
+        b1_title = Text("1. QuickSort", font_size=24, color=STYLE["accent_primary"], weight=BOLD).move_to(
+            b1_rect.get_top() + DOWN * 0.40
         )
-        b1_line1 = Text("Raw Speed Default", font_size=18, color=STYLE["primary_ink"]).next_to(
+        b1_line1 = Text("Raw Speed Default", font_size=22, color=STYLE["primary_ink"]).next_to(
             b1_title, DOWN, buff=0.15
         )
-        b1_line2 = Text("In-Place Partitions", font_size=16, color=STYLE["secondary_ink"]).next_to(
+        b1_line2 = Text("In-Place Partitions", font_size=20, color=STYLE["secondary_ink"]).next_to(
             b1_line1, DOWN, buff=0.12
         )
         box_quick = VGroup(b1_rect, b1_title, b1_line1, b1_line2)
 
         # Block 2: Recursion Watchdog (Center)
         b2_rect = RoundedRectangle(
-            width=3.5,
+            width=2.9,
             height=2.2,
             corner_radius=0.15,
             fill_color="#1E1710",
             fill_opacity=0.85,
             stroke_color=STYLE["accent_highlight"],
             stroke_width=2.0,
-        ).move_to(UP * 0.85)
+        ).move_to(UP * 0.95)
 
-        b2_title = Text("2. Depth Monitor", font_size=23, color=STYLE["accent_highlight"], weight=BOLD).next_to(
-            b2_rect.get_top(), DOWN, buff=0.22
+        b2_title = Text("2. Depth Monitor", font_size=24, color=STYLE["accent_highlight"], weight=BOLD).move_to(
+            b2_rect.get_top() + DOWN * 0.40
         )
-        b2_line1 = Text("Tracks Recursion", font_size=18, color=STYLE["primary_ink"]).next_to(
+        b2_line1 = Text("Tracks Recursion", font_size=22, color=STYLE["primary_ink"]).next_to(
             b2_title, DOWN, buff=0.15
         )
 
-        # Mini Depth Progress Bar inside Monitor
-        gauge_track = RoundedRectangle(
-            width=2.2,
+        # Gauge track & fill bar inside Depth Monitor
+        gauge_track = Rectangle(
+            width=1.8,
             height=0.22,
-            corner_radius=0.06,
             fill_color="#121824",
             fill_opacity=1.0,
             stroke_color=STYLE["grid_muted"],
             stroke_width=1.0,
-        ).next_to(b2_line1, DOWN, buff=0.2)
+        ).next_to(b2_line1, DOWN, buff=0.18)
 
-        gauge_bar = RoundedRectangle(
-            width=0.08,
+        gauge_bar = Rectangle(
+            width=0.02,
             height=0.18,
-            corner_radius=0.04,
             fill_color=STYLE["accent_highlight"],
             fill_opacity=1.0,
             stroke_width=0,
@@ -348,9 +348,9 @@ class Scene08(Scene):
         gauge_num = DecimalNumber(
             0,
             num_decimal_places=0,
-            font_size=18,
+            font_size=20,
             color=STYLE["accent_highlight"],
-        ).next_to(gauge_track, RIGHT, buff=0.12)
+        ).next_to(gauge_track, RIGHT, buff=0.10)
         gauge_num.add_updater(lambda m: m.set_value(gauge_tracker.get_value()))
 
         box_monitor = VGroup(b2_rect, b2_title, b2_line1, gauge_track, gauge_bar, gauge_num)
@@ -359,7 +359,7 @@ class Scene08(Scene):
         arrow1 = Arrow(
             b1_rect.get_right(),
             b2_rect.get_left(),
-            buff=0.12,
+            buff=0.10,
             color=STYLE["secondary_ink"],
             stroke_width=2.5,
         )
@@ -376,8 +376,8 @@ class Scene08(Scene):
 
         # 17. Threshold rule card appears (19.50 - 21.00s | 1.5s)
         threshold_card = MathTex(
-            r"\text{Recursion Depth Limit} = 2 \lfloor \log_2 N \rfloor \approx 40",
-            font_size=23,
+            r"\text{Recursion Depth Limit } = 2 \lfloor \log_2 N \rfloor \approx 40",
+            font_size=32,
             color=STYLE["primary_ink"],
         ).move_to(DOWN * 0.65)
 
@@ -390,9 +390,17 @@ class Scene08(Scene):
         self.wait(1.0)
 
         # 19. Adversarial detection simulation: Gauge hits threshold (22.00 - 24.00s | 2.0s)
+        target_bar = Rectangle(
+            width=1.76,
+            height=0.18,
+            fill_color=STYLE["accent_highlight"],
+            fill_opacity=1.0,
+            stroke_width=0,
+        ).align_to(gauge_track, LEFT).shift(RIGHT * 0.02)
+
         self.play(
             gauge_tracker.animate.set_value(40),
-            gauge_bar.animate.stretch_to_fit_width(2.15, about_edge=LEFT).set_color(STYLE["accent_highlight"]),
+            Transform(gauge_bar, target_bar),
             run_time=2.0,
         )
         gauge_num.clear_updaters()
@@ -400,45 +408,44 @@ class Scene08(Scene):
         # 20. Trigger switch arrow & Reveal HeapSort Engine (24.00 - 25.50s | 1.5s)
         # Block 3: HeapSort Engine (Right)
         b3_rect = RoundedRectangle(
-            width=3.5,
+            width=2.9,
             height=2.2,
             corner_radius=0.15,
             fill_color="#0A1C16",
             fill_opacity=0.85,
             stroke_color=STYLE["accent_positive"],
             stroke_width=2.0,
-        ).move_to(RIGHT * 4.0 + UP * 0.85)
+        ).move_to(RIGHT * 4.4 + UP * 0.95)
 
-        b3_title = Text("3. HeapSort", font_size=23, color=STYLE["accent_positive"], weight=BOLD).next_to(
-            b3_rect.get_top(), DOWN, buff=0.22
+        b3_title = Text("3. HeapSort", font_size=24, color=STYLE["accent_positive"], weight=BOLD).move_to(
+            b3_rect.get_top() + DOWN * 0.40
         )
-        b3_line1 = Text("Safety Net Active", font_size=18, color=STYLE["primary_ink"]).next_to(
+        b3_line1 = Text("Safety Net Active", font_size=22, color=STYLE["primary_ink"]).next_to(
             b3_title, DOWN, buff=0.15
         )
-        b3_math = MathTex(
-            r"\mathcal{O}(N \log N) \text{ Worst-Case}",
-            font_size=20,
-            color=STYLE["accent_positive"],
-        ).next_to(b3_line1, DOWN, buff=0.12)
-        box_heap = VGroup(b3_rect, b3_title, b3_line1, b3_math)
+        b3_line2 = Text("O(N log N) Worst-Case", font_size=22, color=STYLE["accent_positive"], weight=BOLD).next_to(
+            b3_line1, DOWN, buff=0.12
+        )
+        box_heap = VGroup(b3_rect, b3_title, b3_line1, b3_line2)
 
-        # Trigger Arrow with label
+        # Trigger Arrow with label positioned cleanly in the 1.5-unit gap between b2 and b3
         arrow_trigger = Arrow(
             b2_rect.get_right(),
             b3_rect.get_left(),
-            buff=0.12,
+            buff=0.10,
             color=STYLE["accent_highlight"],
             stroke_width=3.0,
         )
         trigger_tag = Text(
             "Depth > 40",
-            font_size=16,
+            font_size=20,
             color=STYLE["accent_highlight"],
-        ).next_to(arrow_trigger, UP, buff=0.08)
-        trigger_group = VGroup(arrow_trigger, trigger_tag)
+            weight=BOLD,
+        ).next_to(arrow_trigger, UP, buff=0.12)
 
         self.play(
-            Create(trigger_group),
+            Create(arrow_trigger),
+            FadeIn(trigger_tag, shift=UP * 0.1),
             FadeIn(box_heap, shift=RIGHT * 0.2),
             run_time=1.5,
         )
@@ -455,17 +462,17 @@ class Scene08(Scene):
             fill_opacity=0.92,
             stroke_color=STYLE["accent_positive"],
             stroke_width=2.2,
-        ).move_to(DOWN * 1.95)
+        ).move_to(DOWN * 2.0)
 
         shield_main = Text(
             "Guaranteed O(N log N) Worst-Case",
-            font_size=24,
+            font_size=26,
             color=STYLE["accent_positive"],
             weight=BOLD,
-        ).move_to(shield_box.get_center() + UP * 0.2)
+        ).move_to(shield_box.get_center() + UP * 0.22)
         shield_sub = Text(
             "Zero Stack Overflows  |  Immune to Adversarial Input",
-            font_size=18,
+            font_size=22,
             color=STYLE["primary_ink"],
         ).next_to(shield_main, DOWN, buff=0.12)
         shield_badge = VGroup(shield_box, shield_main, shield_sub)
@@ -480,9 +487,9 @@ class Scene08(Scene):
 
         # 24. Insertion sort base case annotation (29.50 - 31.00s | 1.5s)
         insertion_note = Text(
-            "Subarrays <= 16 switch to Insertion Sort for cache locality",
-            font_size=18,
-            color=STYLE["secondary_ink"],
+            "Subarrays ≤ 16 switch to Insertion Sort for cache locality",
+            font_size=22,
+            color="#E2E8F0",
         ).next_to(shield_box, DOWN, buff=0.18)
 
         self.play(

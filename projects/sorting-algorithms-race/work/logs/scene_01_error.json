@@ -1,0 +1,10 @@
+{
+  "scene_id": "scene_01",
+  "stage": "vision_scene_check",
+  "target_duration": 35.5,
+  "actual_duration": 35.484,
+  "visual_defects": [
+    "At t=7.8s, the 'Fast Parallel Sort' badge collides and overlaps with the title text 'N = 32 Elements'."
+  ],
+  "last_rescue_error": "Duration mismatch on scene_01: actual=36.20s vs target=35.50s"
+}

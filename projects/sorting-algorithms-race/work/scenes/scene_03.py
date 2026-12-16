@@ -71,17 +71,17 @@ class Scene03(Scene):
         # ACT 1 (0.00s -> 17.30s): The Scaling Explosion (N = 100 -> 1,000,000)
         # =====================================================================
         title_text = Text("Scaling Explosion", font=FONT_SANS, font_size=FS_TITLE, color=PRIMARY_INK)
-        title_text.move_to([-3.45, 3.16, 0])
+        title_text.move_to([-3.40, 3.20, 0])
 
-        size_pill = make_pill("Size Jump: 10,000x", FS_LABEL, AMBER, AMBER, pad_x=0.36, pad_y=0.20)
-        size_pill.move_to([3.95, 3.16, 0])
+        size_pill = make_pill("Size Jump: 10,000x", FS_LABEL, AMBER, AMBER, pad_x=0.34, pad_y=0.20)
+        size_pill.move_to([4.00, 3.20, 0])
         title_group = VGroup(title_text, size_pill)
 
         axes = Axes(
             x_range=[2, 6, 1],
             y_range=[0, 5, 1],
-            x_length=7.6,
-            y_length=3.6,
+            x_length=7.4,
+            y_length=3.4,
             axis_config={
                 "color": SECONDARY_INK,
                 "stroke_width": 2.5,
@@ -90,7 +90,7 @@ class Scene03(Scene):
             },
             tips=False,
         )
-        axes.shift(LEFT * 1.15 + DOWN * 0.45)
+        axes.move_to([-1.0, -0.3, 0])
 
         grid_lines = VGroup()
         for yv in range(1, 6):
@@ -107,21 +107,21 @@ class Scene03(Scene):
         x_labels = VGroup()
         for xv, lbl in x_tick_map.items():
             t = Text(lbl, font=FONT_MONO, font_size=FS_ANNOT, color=SECONDARY_INK)
-            t.next_to(axes.c2p(xv, 0), DOWN, buff=0.20)
+            t.next_to(axes.c2p(xv, 0), DOWN, buff=0.12)
             x_labels.add(t)
 
         y_tick_map = {0: "1x", 1: "10x", 2: "100x", 3: "1Kx", 4: "10Kx", 5: "100Kx"}
         y_labels = VGroup()
         for yv, lbl in y_tick_map.items():
             t = Text(lbl, font=FONT_MONO, font_size=FS_ANNOT, color=SECONDARY_INK)
-            t.next_to(axes.c2p(2, yv), LEFT, buff=0.18)
+            t.next_to(axes.c2p(2, yv), LEFT, buff=0.15)
             y_labels.add(t)
 
         y_axis_header = Text("Work Growth", font=FONT_SANS, font_size=FS_ANNOT, color=PRIMARY_INK)
-        y_axis_header.next_to(axes.c2p(2, 5), UP, buff=0.24).shift(RIGHT * 0.35)
+        y_axis_header.next_to(axes.c2p(2, 5), UP, buff=0.15).shift(RIGHT * 0.35)
 
         x_axis_header = Text("Items (N)", font=FONT_SANS, font_size=FS_ANNOT, color=PRIMARY_INK)
-        x_axis_header.next_to(axes.c2p(6, 0), RIGHT, buff=0.22)
+        x_axis_header.next_to(axes.c2p(6, 0), RIGHT, buff=0.18)
 
         axes_labels = VGroup(grid_lines, x_labels, y_labels, y_axis_header, x_axis_header)
 
@@ -138,26 +138,19 @@ class Scene03(Scene):
         x_tracker = ValueTracker(2.0)
         start_dot = Dot(axes.c2p(2, 0), radius=0.08, color=AMBER)
 
+        # Clean vertical spacing below x-axis tick labels:
+        # Arrow line at y = -2.75, span_badge centered at y = -3.32 (zero collision/overlap)
+        span_line_y = -2.75
         span_line = Arrow(
-            start=[axes.c2p(2, 0)[0], -3.06, 0],
-            end=[axes.c2p(6, 0)[0], -3.06, 0],
+            start=[axes.c2p(2, 0)[0], span_line_y, 0],
+            end=[axes.c2p(6, 0)[0], span_line_y, 0],
             buff=0,
             stroke_width=3.5,
             max_tip_length_to_length_ratio=0.035,
             color=AMBER,
         )
-        span_label_bg = RoundedRectangle(
-            width=2.55,
-            height=0.40,
-            corner_radius=0.10,
-            stroke_color=AMBER,
-            stroke_width=1.8,
-            fill_color=STYLE["background"],
-            fill_opacity=1.0,
-        ).move_to(span_line.get_center())
-        span_label_txt = Text("100 -> 1,000,000", font=FONT_MONO, font_size=FS_ANNOT, color=AMBER)
-        span_label_txt.move_to(span_label_bg.get_center())
-        span_badge = VGroup(span_label_bg, span_label_txt)
+        span_badge = make_pill("100 -> 1,000,000", FS_ANNOT, AMBER, AMBER, pad_x=0.30, pad_y=0.16, font=FONT_MONO)
+        span_badge.move_to([-1.0, -3.32, 0])
 
         x_guide = always_redraw(
             lambda: DashedLine(
@@ -189,10 +182,10 @@ class Scene03(Scene):
         merge_dot = Dot(axes.c2p(2.0, 0.0), radius=0.09, color=EMERALD)
 
         merge_badge = make_pill("Merge: 33,000x", FS_LABEL, EMERALD, EMERALD, pad_x=0.30, pad_y=0.20)
-        merge_badge.move_to([4.72, 0.28, 0])
+        merge_badge.move_to([4.80, 0.40, 0])
         merge_leader = Line(
             merge_end,
-            merge_badge.get_left() + LEFT * 0.05,
+            merge_badge.get_left() + LEFT * 0.08,
             color=EMERALD,
             stroke_width=2.5,
         )
@@ -221,10 +214,10 @@ class Scene03(Scene):
         quick_dot = Dot(axes.c2p(2.0, 0.0), radius=0.09, color=SKY_BLUE)
 
         quick_badge = make_pill("Quick: 38,000x", FS_LABEL, SKY_BLUE, SKY_BLUE, pad_x=0.30, pad_y=0.20)
-        quick_badge.move_to([4.72, 1.18, 0])
+        quick_badge.move_to([4.80, 1.40, 0])
         quick_leader = Line(
             quick_end,
-            quick_badge.get_left() + LEFT * 0.05,
+            quick_badge.get_left() + LEFT * 0.08,
             color=SKY_BLUE,
             stroke_width=2.5,
         )
@@ -252,30 +245,24 @@ class Scene03(Scene):
         bubble_in_curve = axes.plot(bubble_y, x_range=[2.0, x_cross, 0.04], color=CRIMSON, stroke_width=6.0)
 
         break_start = axes.c2p(x_cross, 5.0)
-        break_end = axes.c2p(x_cross + 0.85, 6.70)
-        bubble_out_arrow = Arrow(
-            break_start,
-            break_end,
-            buff=0,
-            stroke_width=6.5,
-            max_tip_length_to_length_ratio=0.14,
-            color=CRIMSON,
-        )
 
+        # Position bubble_badge cleanly in upper-center space with zero clipping or badge overlap
         bubble_badge = make_pill("Bubble: 101,000,000x", FS_LABEL, CRIMSON, CRIMSON, pad_x=0.34, pad_y=0.22)
-        bubble_badge.move_to([4.12, 2.25, 0])
-        bubble_connector = DashedLine(
-            break_end + RIGHT * 0.08,
-            bubble_badge.get_left() + LEFT * 0.06,
-            dash_length=0.08,
-            stroke_width=2.5,
+        bubble_badge.move_to([0.20, 2.35, 0])
+
+        # Arrow ends safely with buff=0.18 to prevent any arrow head collision with the badge border
+        bubble_out_arrow = Arrow(
+            start=break_start,
+            end=bubble_badge.get_left(),
+            buff=0.18,
+            stroke_width=3.5,
+            max_tip_length_to_length_ratio=0.12,
             color=CRIMSON,
         )
 
         self.play(Create(bubble_in_curve), run_time=1.80, rate_func=rush_into)
         self.play(
             Create(bubble_out_arrow),
-            Create(bubble_connector),
             FadeIn(bubble_badge, shift=UP * 0.18),
             run_time=1.60,
             rate_func=rush_from,
@@ -300,7 +287,6 @@ class Scene03(Scene):
             quick_badge,
             bubble_in_curve,
             bubble_out_arrow,
-            bubble_connector,
             bubble_badge,
         )
 

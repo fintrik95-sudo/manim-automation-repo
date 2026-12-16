@@ -1,0 +1,12 @@
+{
+  "scene_id": "scene_06",
+  "stage": "vision_scene_check",
+  "target_duration": 44.0,
+  "actual_duration": 44.0,
+  "visual_defects": [
+    "Overlapping text and colliding geometry at t=35.2s and t=41.8s: The 'Subarray: 125 KB' box and 'FITS IN L2 CACHE!' label overlap directly onto the 'L2 CACHE • 256 KB' text and box borders.",
+    "Overlapping text and colliding geometry at t=41.8s: The 'Subarray: 16 KB' box collides directly with the underlying 'L1 CACHE • 32 KB' label, and the text '100% L1 RESIDENT • 1 ns CLOCK' collides with the 'HARDWARE MEMORY TIERS' header.",
+    "Unreadable/tiny text at t=41.8s: The bottom comparison banner ('MergeSort: 8 MB Working Set -> Constant RAM Spills (100 ns) | QuickSort: In L1 Cache (~1 ns)') is too small to read on the 360px mobile preview."
+  ],
+  "last_rescue_error": "Scene Check failed for scene_06: [\"Overlapping text inside the '1M Integers (32-bit)' green box at t=2.2s (text characters collide)\", \"Unreadable/tiny secondary text (such as latency annotations and sub-captions like 'Recursive Partitioning: Halves Each Level') on the 360px mobile preview\"]"
+}

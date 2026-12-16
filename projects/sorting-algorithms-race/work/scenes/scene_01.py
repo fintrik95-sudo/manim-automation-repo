@@ -64,8 +64,6 @@ def make_pill(text_str, font_size, text_color, border_color, fill_color="#111827
 
 
 def make_u_bracket(width, height, color):
-    half_w = width / 2.0
-    half_h = height / 2.0
     return RoundedRectangle(
         width=width,
         height=height,
@@ -94,7 +92,7 @@ class Scene01(Scene):
         FONT_MONO = STYLE.get("font_mono", "monospace")
 
         sizes = STYLE.get("sizes", {})
-        TITLE_SIZE = max(sizes.get("title", 42), 42)
+        TITLE_SIZE = 36
         LABEL_SIZE = max(sizes.get("label", 28), 30)
         ANNO_SIZE = max(sizes.get("annotation", 20), 22)
         HERO_SIZE = max(sizes.get("hero_number", 58), 58)
@@ -117,7 +115,7 @@ class Scene01(Scene):
         # BEAT 1 (0.00s -> 4.50s): Three Micro Lanes (N = 32 Elements)
         # =========================================================================
         title_micro = Text("N = 32 Elements", font_size=TITLE_SIZE, color=INK_PRIMARY, weight=BOLD)
-        title_micro.move_to(np.array([0.0, 3.12, 0.0]))
+        title_micro.move_to(np.array([0.0, 3.25, 0.0]))
 
         lane_specs = [
             ("Bubble Sort", COLOR_BUBBLE, 1.65),
@@ -137,7 +135,7 @@ class Scene01(Scene):
         lane_headers = VGroup()
         lane_timers = []
         lane_checks = []
-        lane_bars = []  # list of lists of (bar, target_rank)
+        lane_bars = []  # list of lists of (bar, target_rank, bottom_y)
 
         for name, accent_col, lane_y in lane_specs:
             card = RoundedRectangle(
@@ -210,15 +208,20 @@ class Scene01(Scene):
         # =========================================================================
         fast_badge = make_pill(
             "Fast Parallel Sort",
-            font_size=24,
+            font_size=20,
             text_color=COLOR_MERGE,
             border_color=COLOR_MERGE,
             fill_color="#0D1F1A",
-            pad_x=0.25,
-            pad_y=0.12,
-        ).move_to(np.array([4.35, 3.12, 0.0]))
+            pad_x=0.22,
+            pad_y=0.10,
+        )
+        fast_badge.move_to(np.array([2.575, 3.25, 0.0]))
 
-        play_timed(FadeIn(fast_badge, shift=LEFT * 0.15), run_time=0.60)  # elapsed = 5.10s
+        play_timed(
+            title_micro.animate.move_to(np.array([-1.625, 3.25, 0.0])),
+            FadeIn(fast_badge, shift=LEFT * 0.15),
+            run_time=0.60,
+        )  # elapsed = 5.10s
 
         # Sort each lane rapidly synced to "BubbleSort, mergeSort, quickSort"
         lane_sort_runtimes = [(0.70, 0.15), (0.60, 0.15), (0.70, 0.15)]
@@ -242,7 +245,7 @@ class Scene01(Scene):
             )
             lane_timers[lane_idx] = new_timer
 
-        # Pulse all three completed rainbows ("blink, and you miss them")
+        # Pulse all three completed rainbows
         all_sorted_groups = [VGroup(*[b for b, _, _ in bars_in_lane]) for bars_in_lane in lane_bars]
         play_timed(
             *[Indicate(grp, color=INK_PRIMARY, scale_factor=1.02) for grp in all_sorted_groups],
@@ -481,8 +484,6 @@ class Scene01(Scene):
             pad_y=0.12,
         ).move_to(np.array([4.55, 3.12, 0.0]))
 
-        # 12 bars: [4, 12, 3, 6, 5, 8, 7, 10, 9, 11, 2, 1]
-        # Rabbit = 12 (starts at index 1), Turtle = 1 (starts at index 11)
         values = [4, 12, 3, 6, 5, 8, 7, 10, 9, 11, 2, 1]
         dx_main = 0.90
         x_slots = [-4.95 + i * dx_main for i in range(12)]
@@ -639,7 +640,6 @@ class Scene01(Scene):
         # =========================================================================
         # BEAT 5 (25.30s -> 35.50s): Rabbit Zips Right & Turtle Crawls 1 Slot
         # =========================================================================
-        # Perform swaps j = 1 .. 9 (Rabbit travels from index 1 -> index 10)
         for j in range(1, 10):
             bar_a = bars[j]
             bar_b = bars[j + 1]
