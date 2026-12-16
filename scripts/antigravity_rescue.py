@@ -13,7 +13,6 @@ Rules enforced:
 from __future__ import annotations
 
 import argparse
-import ast
 import json
 import os
 import re
@@ -22,7 +21,7 @@ import time
 from pathlib import Path
 from typing import Any, Optional
 
-from llm_client import GeminiFallbackClient, load_user_rules_block, ModelTier
+from llm_client import GeminiFallbackClient, load_user_rules_block, ModelTier, validate_manim_scene_source
 from stage_render_and_check import _sanitize_quality_argv, clear_error_log, normalize_quality_flag, render_and_check_scene
 
 MAX_RETRIES = 3
@@ -66,17 +65,7 @@ def extract_python_code(raw: str) -> str:
 
 
 def validate_patched_code(code: str, scene_id: str, expected_class: Optional[str] = None) -> None:
-    tree = ast.parse(code)
-    if "manimlib" in code:
-        raise ValueError(f"Patched {scene_id} uses ManimGL (manimlib); only ManimCE is allowed.")
-    if expected_class:
-        classes = {node.name for node in ast.walk(tree) if isinstance(node, ast.ClassDef)}
-        if expected_class not in classes:
-            raise ValueError(f"Patched {scene_id} is missing required class `{expected_class}` (found: {sorted(classes)}).")
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Constant) and isinstance(node.value, str):
-            if re.search(r"[\u0900-\u097F]", node.value):
-                raise ValueError(f"Patched {scene_id} contains Devanagari on-screen string.")
+    validate_manim_scene_source(code, scene_id, expected_class=expected_class)
 
 
 def build_rescue_client(project_dir: Path, error_data: dict[str, Any]) -> GeminiFallbackClient:

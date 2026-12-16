@@ -14,7 +14,6 @@ Honors all locked rules:
 from __future__ import annotations
 
 import argparse
-import ast
 import json
 import os
 import re
@@ -23,7 +22,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from llm_client import GeminiFallbackClient, load_user_rules_block
+from llm_client import GeminiFallbackClient, load_user_rules_block, validate_manim_scene_source
 from router import determine_route, extract_text
 
 TTS_CHUNK_MAX_CHARS = 1800
@@ -208,6 +207,23 @@ def stage_research(client: GeminiFallbackClient, project_dir: Path, inputs: dict
     out_path.write_text(client.generate_text(prompt), encoding="utf-8")
 
 
+def _normalize_script_payload(raw_data: Any, fallback_title: str) -> dict[str, Any]:
+    """Ensure script JSON is always a dict with a non-empty list of segment dicts."""
+    if isinstance(raw_data, list):
+        data: dict[str, Any] = {"title": fallback_title, "language": "auto", "summary_notes": "", "segments": raw_data}
+    elif isinstance(raw_data, dict):
+        data = dict(raw_data)
+    else:
+        raise ValueError(f"Expected dict or list for script JSON, got {type(raw_data).__name__}.")
+
+    raw_segs = data.get("segments") or []
+    clean_segs = [s for s in raw_segs if isinstance(s, dict) and str(s.get("spoken", "")).strip()]
+    if not clean_segs:
+        raise ValueError("Script JSON returned 0 spoken narration segments.")
+    data["segments"] = clean_segs
+    return data
+
+
 def stage_script(client: GeminiFallbackClient, repo_root: Path, project_dir: Path, inputs: dict[str, list[str]]) -> None:
     out_path = project_dir / "work" / "script.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -245,7 +261,7 @@ def stage_script(client: GeminiFallbackClient, repo_root: Path, project_dir: Pat
         "3. Choose situational, engaging words and place ALL emotion, pause, and delivery directions strictly inside `voice_hint` (never inside `spoken`).\n\n"
         f"Research:\n{research}"
     )
-    data = client.generate_json(prompt)
+    data = _normalize_script_payload(client.generate_json(prompt), project_dir.name)
     out_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     notes_path.write_text(f"Title: {data.get('title', project_dir.name)}\n\n{data.get('summary_notes', '')}\n", encoding="utf-8")
 
@@ -271,7 +287,7 @@ def stage_audit(client: GeminiFallbackClient, repo_root: Path, project_dir: Path
         "Return the polished JSON with the exact same schema.\n\n"
         f"{json.dumps(script_data, ensure_ascii=False)}"
     )
-    polished = client.generate_json(prompt)
+    polished = _normalize_script_payload(client.generate_json(prompt), project_dir.name)
     out_path.write_text(json.dumps(polished, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
@@ -371,6 +387,10 @@ def stage_voice(client: GeminiFallbackClient, project_dir: Path, inputs: dict[st
             voice_name=voice_name,
             style_instruction=ch["voice_hint"],
         )
+
+    for cp in chunk_paths:
+        if not cp.exists() or cp.stat().st_size < 200:
+            raise RuntimeError(f"TTS chunk missing or corrupt before concat: {cp}")
 
     if len(chunk_paths) == 1:
         subprocess.run(
@@ -564,16 +584,7 @@ def _slice_scene_whisper_timing(timing: dict[str, Any], start_sec: float, end_se
 
 def _validate_generated_scene_code(code: str, sid: str, class_name: str) -> None:
     """Strict static guardrail: valid AST + No ManimGL + No Devanagari strings + required class_name exists."""
-    tree = ast.parse(code)
-    if "manimlib" in code:
-        raise ValueError(f"Generated code for {sid} references ManimGL (manimlib); only ManimCE (`from manim import *`) is allowed.")
-    class_names = {node.name for node in ast.walk(tree) if isinstance(node, ast.ClassDef)}
-    if class_name not in class_names:
-        raise ValueError(f"Generated code for {sid} is missing required class `{class_name}` (found: {sorted(class_names)}).")
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Constant) and isinstance(node.value, str):
-            if re.search(r"[\u0900-\u097F]", node.value):
-                raise ValueError(f"Generated code for {sid} contains Devanagari on-screen string (violates Step 9 guardrail).")
+    validate_manim_scene_source(code, sid, expected_class=class_name)
 
 
 def stage_codegen(client: GeminiFallbackClient, repo_root: Path, project_dir: Path, timer: SoftTimer) -> bool:

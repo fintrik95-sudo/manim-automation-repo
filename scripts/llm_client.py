@@ -108,20 +108,33 @@ def is_model_not_found_error(exc: Exception) -> bool:
 
 
 def is_transient_server_error(exc: Exception) -> bool:
-    """Detect temporary 500/502/503/504/overloaded/timeout errors."""
+    """Detect temporary 500/502/503/504/overloaded/timeout/connection errors."""
     msg = str(exc).upper()
     if _error_code(exc) in {500, 502, 503, 504}:
         return True
-    markers = ("503", "500", "502", "504", "UNAVAILABLE", "OVERLOADED", "DEADLINE_EXCEEDED", "INTERNAL ERROR", "TIMED OUT")
+    markers = (
+        "503", "500", "502", "504",
+        "UNAVAILABLE", "OVERLOADED", "DEADLINE_EXCEEDED", "INTERNAL ERROR", "TIMED OUT",
+        "CONNECTION", "REMOTEDISCONNECTED", "RESET", "BAD GATEWAY", "EOF",
+    )
     return any(m in msg for m in markers)
+
+
+def is_key_or_arg_rejected_error(exc: Exception) -> bool:
+    """Detect 400 INVALID_ARGUMENT or 403 PERMISSION_DENIED so we can rotate key/tier cleanly."""
+    if _error_code(exc) in {400, 403}:
+        return True
+    msg = str(exc).upper()
+    return any(m in msg for m in ("INVALID_ARGUMENT", "PERMISSION_DENIED", "API_KEY_INVALID"))
 
 
 def list_available_models(api_key: Optional[str] = None) -> list[str]:
     """Zero-generation-quota check returning available Gemini model IDs for this API key."""
     from google import genai
+    from google.genai import types
 
     key = api_key or load_api_keys()[0]
-    client = genai.Client(api_key=key)
+    client = genai.Client(api_key=key, http_options=types.HttpOptions(api_version="v1beta"))
     models: list[str] = []
     for m in client.models.list():
         name = getattr(m, "name", "")
@@ -252,7 +265,10 @@ class GeminiFallbackClient:
         from google.genai import types
         from PIL import Image
 
-        client = genai.Client(api_key=api_key)
+        client = genai.Client(
+            api_key=api_key,
+            http_options=types.HttpOptions(api_version="v1beta"),
+        )
         contents: list[Any] = [prompt]
         if image_paths:
             for img_path in image_paths:
@@ -354,7 +370,12 @@ class GeminiFallbackClient:
                             self.quota.mark_exhausted(tier.model, key_idx)
                             break
 
-                        # 4. Non-quota/non-server real error -> raise immediately for caller/rescue
+                        # 4. Rejected key (403) or unsupported feature/argument (400) -> cascade cleanly
+                        if is_key_or_arg_rejected_error(exc):
+                            print(f"[llm_client] Tier {tier.model} (key #{key_idx + 1}) rejected request ({_error_code(exc) or 'err'}). Switching key/tier.")
+                            break
+
+                        # 5. Non-quota/non-server real error -> raise immediately for caller/rescue
                         raise
 
                 # If 404 hit on this tier, no point retrying same missing model on other keys
@@ -460,25 +481,30 @@ class GeminiFallbackClient:
                             raise RuntimeError(f"503 Empty audio payload returned by {cur_model}")
 
                         audio_bytes = base64.b64decode(raw_audio) if isinstance(raw_audio, str) else bytes(raw_audio)
+                        if len(audio_bytes) < 200:
+                            raise RuntimeError(f"503 Too-small audio payload ({len(audio_bytes)} bytes) returned by {cur_model}")
+
+                        tmp_wav = output_wav_path.with_suffix(".tmp.wav")
                         if audio_bytes[:4] == b"RIFF":
-                            output_wav_path.write_bytes(audio_bytes)
+                            tmp_wav.write_bytes(audio_bytes)
                         else:
-                            with wave.open(str(output_wav_path), "wb") as wf:
+                            with wave.open(str(tmp_wav), "wb") as wf:
                                 wf.setnchannels(1)
                                 wf.setsampwidth(2)
                                 wf.setframerate(24000)
                                 wf.writeframes(audio_bytes)
+                        os.replace(tmp_wav, output_wav_path)
                         self.quota.record_call(cur_model, key_idx, status="ok")
                         return output_wav_path
                     except Exception as exc:
                         last_error = exc
                         err_upper = str(exc).upper()
-                        if is_model_not_found_error(exc) or "INVALID_ARGUMENT" in err_upper or "SPEECHCONFIG" in err_upper:
+                        if is_model_not_found_error(exc) or is_key_or_arg_rejected_error(exc) or "SPEECHCONFIG" in err_upper:
                             if payload != raw_text and attempt == 0 and "INVALID_ARGUMENT" in err_upper:
                                 payload = raw_text
                                 continue
                             print(f"[llm_client] TTS model {cur_model} unsupported/rejected ({_error_code(exc) or 'err'}). Switching TTS model...")
-                            model_unsupported = True
+                            model_unsupported = _error_code(exc) != 403
                             break
                         if is_transient_server_error(exc) and attempt == 0:
                             payload = raw_text
@@ -500,6 +526,28 @@ class GeminiFallbackClient:
                     break
 
         raise RuntimeError(f"Voice API TTS exhausted/failed across all models & keys: {last_error}")
+
+
+def validate_manim_scene_source(code: str, scene_id: str, expected_class: Optional[str] = None) -> None:
+    """Validate ManimCE 0.22 AST, block ManimGL APIs, block Devanagari strings, and verify class name."""
+    import ast
+
+    tree = ast.parse(code)
+    if "manimlib" in code:
+        raise ValueError(f"Scene {scene_id} references ManimGL (manimlib); only ManimCE (`from manim import *`) is allowed.")
+    for legacy in ("ShowCreation(", "TextMobject(", "TexMobject("):
+        if legacy in code:
+            raise ValueError(f"Scene {scene_id} uses removed ManimGL API `{legacy[:-1]}`; use ManimCE 0.22 (`Create` / `Text` / `Tex` / `MathTex`).")
+    if "self.camera.frame" in code and "MovingCameraScene" not in code:
+        raise ValueError(f"Scene {scene_id} uses `self.camera.frame` without inheriting `MovingCameraScene`.")
+    if expected_class:
+        classes = {node.name for node in ast.walk(tree) if isinstance(node, ast.ClassDef)}
+        if expected_class not in classes:
+            raise ValueError(f"Scene {scene_id} is missing required class `{expected_class}` (found: {sorted(classes)}).")
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            if re.search(r"[\u0900-\u097F]", node.value):
+                raise ValueError(f"Scene {scene_id} contains Devanagari on-screen string (violates Step 9 guardrail).")
 
 
 def _parse_active_rule_lines(path: Path) -> list[str]:

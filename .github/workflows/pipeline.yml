@@ -137,6 +137,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ANTIGRAVITY_API_KEY: ${{ secrets.ANTIGRAVITY_API_KEY }}
       GEMINI_TIER_1_5_MODEL: ${{ secrets.GEMINI_TIER_1_5_MODEL }}
+      GOOGLE_GENAI_API_VERSION: v1beta
       TTS_VOICE_NAME: ${{ inputs.voice_name || 'Orus' }}
       PYTHONPATH: ${{ github.workspace }}/scripts
     steps:
@@ -205,6 +206,7 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       ANTIGRAVITY_API_KEY: ${{ secrets.ANTIGRAVITY_API_KEY }}
       GEMINI_TIER_1_5_MODEL: ${{ secrets.GEMINI_TIER_1_5_MODEL }}
+      GOOGLE_GENAI_API_VERSION: v1beta
       PYTHONPATH: ${{ github.workspace }}/scripts
     steps:
       - name: Checkout repository

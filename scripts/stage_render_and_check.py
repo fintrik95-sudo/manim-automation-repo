@@ -30,7 +30,14 @@ def ffprobe_duration(video_path: Path) -> float:
         str(video_path),
     ]
     res = subprocess.run(cmd, capture_output=True, text=True, check=True)
-    return float(res.stdout.strip())
+    raw = res.stdout.strip()
+    try:
+        dur = float(raw)
+    except ValueError as exc:
+        raise RuntimeError(f"ffprobe returned invalid duration {raw!r} for {video_path}") from exc
+    if dur <= 0:
+        raise RuntimeError(f"ffprobe returned non-positive duration {dur} for {video_path}")
+    return dur
 
 
 def extract_contact_sheets(video_path: Path, duration: float, out_dir: Path) -> tuple[Path, Path]:
@@ -203,6 +210,10 @@ def render_and_check_scene(
                 full_sheet, mob_sheet = extract_contact_sheets(out_mp4, actual_dur, sheet_dir)
                 client = GeminiFallbackClient(quota_state_path=work / ".quota_state.json")
                 verdict = run_vision_scene_check(client, scene_id, full_sheet, mob_sheet)
+                if isinstance(verdict, list):
+                    verdict = next((item for item in verdict if isinstance(item, dict)), {})
+                if not isinstance(verdict, dict):
+                    raise ValueError(f"Unexpected Vision verdict type: {type(verdict).__name__}")
             except Exception as v_exc:
                 write_error_log(project_dir, scene_id, {
                     "scene_id": scene_id,
