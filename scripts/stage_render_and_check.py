@@ -9,10 +9,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -206,6 +208,11 @@ def render_and_check_scene(
         # Gate 2: Single contact-sheet + 360px mobile readability Vision check
         if not skip_vision:
             try:
+                m_num = re.search(r"(\d+)$", scene_id)
+                if m_num:
+                    stagger_sec = ((int(m_num.group(1)) - 1) % 10) * 3
+                    if stagger_sec > 0:
+                        time.sleep(stagger_sec)
                 sheet_dir = work / "logs" / f"{scene_id}_sheets"
                 full_sheet, mob_sheet = extract_contact_sheets(out_mp4, actual_dur, sheet_dir)
                 client = GeminiFallbackClient(quota_state_path=work / ".quota_state.json")

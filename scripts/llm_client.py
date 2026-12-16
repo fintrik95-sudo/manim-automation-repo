@@ -95,7 +95,10 @@ def is_transient_rpm_error(exc: Exception) -> bool:
         return False
     if re.search(r"RETRY IN \d+\s*H", msg):
         return False
-    return any(m in msg for m in ("PER_MINUTE", "RPM", "RETRY IN", "RATE_LIMIT_EXCEEDED", "PER MINUTE"))
+    return any(
+        m in msg
+        for m in ("PER_MINUTE", "PERMINUTE", "REQUESTSPERMINUTE", "RPM", "RETRY IN", "RATE_LIMIT_EXCEEDED", "PER MINUTE")
+    )
 
 
 def is_model_not_found_error(exc: Exception) -> bool:
@@ -242,6 +245,8 @@ class GeminiFallbackClient:
         quota_state_path: Optional[Path] = None,
         rpm_backoff_seconds: int = 65,
         server_backoff_seconds: int = 5,
+        min_request_gap_seconds: float = 5.0,
+        max_rpm_per_key: int = 5,
         caller_fn: Optional[Callable[[str, ModelTier, str, Optional[list[Path]], Optional[str]], str]] = None,
     ):
         self.api_keys = list(api_keys) if api_keys is not None else load_api_keys()
@@ -249,9 +254,34 @@ class GeminiFallbackClient:
         self.quota = QuotaTracker(quota_state_path)
         self.rpm_backoff_seconds = rpm_backoff_seconds
         self.server_backoff_seconds = server_backoff_seconds
+        self.min_request_gap_seconds = max(0.0, float(min_request_gap_seconds))
+        self.max_rpm_per_key = max(0, int(max_rpm_per_key))
+        self._key_request_times: dict[int, list[float]] = {}
         self._caller_fn = caller_fn or self._default_genai_call
         self.last_used_model: Optional[str] = None
         self.last_used_key_index: Optional[int] = None
+
+    def _wait_for_key_slot(self, key_idx: int) -> None:
+        """Proactively pace requests (>=5s gap and <=5 RPM per key) so RPM limits never trip."""
+        history = [t for t in self._key_request_times.get(key_idx, []) if (time.monotonic() - t) < 60.0]
+        now = time.monotonic()
+        wait_needed = 0.0
+        if history and self.min_request_gap_seconds > 0:
+            gap_wait = self.min_request_gap_seconds - (now - history[-1])
+            if gap_wait > wait_needed:
+                wait_needed = gap_wait
+        if self.max_rpm_per_key > 0 and len(history) >= self.max_rpm_per_key:
+            oldest_in_window = history[-self.max_rpm_per_key]
+            window_wait = 60.2 - (now - oldest_in_window)
+            if window_wait > wait_needed:
+                wait_needed = window_wait
+        if wait_needed > 0:
+            print(f"[llm_client] RPM pace guard (key #{key_idx + 1}): waiting {wait_needed:.1f}s before next request.")
+            time.sleep(wait_needed)
+            now = time.monotonic()
+            history = [t for t in history if (now - t) < 60.0]
+        history.append(now)
+        self._key_request_times[key_idx] = history
 
     @staticmethod
     def _default_genai_call(
@@ -319,6 +349,7 @@ class GeminiFallbackClient:
                 server_retries = 0
                 while True:
                     try:
+                        self._wait_for_key_slot(key_idx)
                         result = self._caller_fn(api_key, tier, prompt, image_paths, system_instruction)
                         self.last_used_model = tier.model
                         self.last_used_key_index = key_idx
@@ -448,6 +479,7 @@ class GeminiFallbackClient:
                 payload = styled_payload
                 for attempt in range(2):
                     try:
+                        self._wait_for_key_slot(key_idx)
                         # speech_config is only supported on v1beta in Gemini API
                         client = genai.Client(
                             api_key=api_key,
