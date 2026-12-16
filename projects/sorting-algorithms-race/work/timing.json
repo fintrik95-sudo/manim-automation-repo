@@ -1,0 +1,5066 @@
+{
+  "language": "en",
+  "duration": 350.6,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.48,
+      "text": "At 32 numbers, every sorting algorithm feels instantaneous.",
+      "words": [
+        {
+          "word": "At",
+          "start": 0.0,
+          "end": 0.16
+        },
+        {
+          "word": "32",
+          "start": 0.16,
+          "end": 0.6
+        },
+        {
+          "word": "numbers,",
+          "start": 0.6,
+          "end": 1.14
+        },
+        {
+          "word": "every",
+          "start": 1.52,
+          "end": 1.92
+        },
+        {
+          "word": "sorting",
+          "start": 1.92,
+          "end": 2.3
+        },
+        {
+          "word": "algorithm",
+          "start": 2.3,
+          "end": 2.8
+        },
+        {
+          "word": "feels",
+          "start": 2.8,
+          "end": 3.32
+        },
+        {
+          "word": "instantaneous.",
+          "start": 3.32,
+          "end": 4.48
+        }
+      ]
+    },
+    {
+      "start": 5.08,
+      "end": 8.52,
+      "text": "BubbleSort, mergeSort, quickSort, blink, and you miss them.",
+      "words": [
+        {
+          "word": "BubbleSort,",
+          "start": 5.08,
+          "end": 5.62
+        },
+        {
+          "word": "mergeSort,",
+          "start": 5.96,
+          "end": 6.5
+        },
+        {
+          "word": "quickSort,",
+          "start": 6.7,
+          "end": 7.06
+        },
+        {
+          "word": "blink,",
+          "start": 7.56,
+          "end": 7.72
+        },
+        {
+          "word": "and",
+          "start": 7.94,
+          "end": 8.0
+        },
+        {
+          "word": "you",
+          "start": 8.0,
+          "end": 8.08
+        },
+        {
+          "word": "miss",
+          "start": 8.08,
+          "end": 8.3
+        },
+        {
+          "word": "them.",
+          "start": 8.3,
+          "end": 8.52
+        }
+      ]
+    },
+    {
+      "start": 9.04,
+      "end": 10.82,
+      "text": "But scale up to 1 million items",
+      "words": [
+        {
+          "word": "But",
+          "start": 9.04,
+          "end": 9.22
+        },
+        {
+          "word": "scale",
+          "start": 9.22,
+          "end": 9.54
+        },
+        {
+          "word": "up",
+          "start": 9.54,
+          "end": 9.72
+        },
+        {
+          "word": "to",
+          "start": 9.72,
+          "end": 9.86
+        },
+        {
+          "word": "1",
+          "start": 9.86,
+          "end": 10.14
+        },
+        {
+          "word": "million",
+          "start": 10.14,
+          "end": 10.38
+        },
+        {
+          "word": "items",
+          "start": 10.38,
+          "end": 10.82
+        }
+      ]
+    },
+    {
+      "start": 10.82,
+      "end": 14.34,
+      "text": "at a massive rift opens between theoretical mathematics",
+      "words": [
+        {
+          "word": "at",
+          "start": 10.82,
+          "end": 11.14
+        },
+        {
+          "word": "a",
+          "start": 11.14,
+          "end": 11.28
+        },
+        {
+          "word": "massive",
+          "start": 11.28,
+          "end": 11.94
+        },
+        {
+          "word": "rift",
+          "start": 11.94,
+          "end": 12.38
+        },
+        {
+          "word": "opens",
+          "start": 12.38,
+          "end": 12.72
+        },
+        {
+          "word": "between",
+          "start": 12.72,
+          "end": 13.12
+        },
+        {
+          "word": "theoretical",
+          "start": 13.12,
+          "end": 13.7
+        },
+        {
+          "word": "mathematics",
+          "start": 13.7,
+          "end": 14.34
+        }
+      ]
+    },
+    {
+      "start": 14.34,
+      "end": 15.84,
+      "text": "and physical hardware.",
+      "words": [
+        {
+          "word": "and",
+          "start": 14.34,
+          "end": 14.88
+        },
+        {
+          "word": "physical",
+          "start": 14.88,
+          "end": 15.36
+        },
+        {
+          "word": "hardware.",
+          "start": 15.36,
+          "end": 15.84
+        }
+      ]
+    },
+    {
+      "start": 16.46,
+      "end": 18.82,
+      "text": "To understand why the gap explodes,",
+      "words": [
+        {
+          "word": "To",
+          "start": 16.46,
+          "end": 16.96
+        },
+        {
+          "word": "understand",
+          "start": 16.96,
+          "end": 17.46
+        },
+        {
+          "word": "why",
+          "start": 17.46,
+          "end": 17.8
+        },
+        {
+          "word": "the",
+          "start": 17.8,
+          "end": 17.98
+        },
+        {
+          "word": "gap",
+          "start": 17.98,
+          "end": 18.16
+        },
+        {
+          "word": "explodes,",
+          "start": 18.16,
+          "end": 18.82
+        }
+      ]
+    },
+    {
+      "start": 19.26,
+      "end": 22.08,
+      "text": "we first have to look at how these algorithms move data.",
+      "words": [
+        {
+          "word": "we",
+          "start": 19.26,
+          "end": 19.44
+        },
+        {
+          "word": "first",
+          "start": 19.44,
+          "end": 19.74
+        },
+        {
+          "word": "have",
+          "start": 19.74,
+          "end": 19.88
+        },
+        {
+          "word": "to",
+          "start": 19.88,
+          "end": 20.02
+        },
+        {
+          "word": "look",
+          "start": 20.02,
+          "end": 20.18
+        },
+        {
+          "word": "at",
+          "start": 20.18,
+          "end": 20.28
+        },
+        {
+          "word": "how",
+          "start": 20.28,
+          "end": 20.54
+        },
+        {
+          "word": "these",
+          "start": 20.54,
+          "end": 20.82
+        },
+        {
+          "word": "algorithms",
+          "start": 20.82,
+          "end": 21.42
+        },
+        {
+          "word": "move",
+          "start": 21.42,
+          "end": 21.74
+        },
+        {
+          "word": "data.",
+          "start": 21.74,
+          "end": 22.08
+        }
+      ]
+    },
+    {
+      "start": 22.84,
+      "end": 25.08,
+      "text": "BubbleSort only compares immediate neighbors,",
+      "words": [
+        {
+          "word": "BubbleSort",
+          "start": 22.84,
+          "end": 23.42
+        },
+        {
+          "word": "only",
+          "start": 23.42,
+          "end": 23.86
+        },
+        {
+          "word": "compares",
+          "start": 23.86,
+          "end": 24.24
+        },
+        {
+          "word": "immediate",
+          "start": 24.24,
+          "end": 24.68
+        },
+        {
+          "word": "neighbors,",
+          "start": 24.68,
+          "end": 25.08
+        }
+      ]
+    },
+    {
+      "start": 25.66,
+      "end": 28.26,
+      "text": "large values zipped to the right in a single pass,",
+      "words": [
+        {
+          "word": "large",
+          "start": 25.66,
+          "end": 26.12
+        },
+        {
+          "word": "values",
+          "start": 26.12,
+          "end": 26.54
+        },
+        {
+          "word": "zipped",
+          "start": 26.54,
+          "end": 26.94
+        },
+        {
+          "word": "to",
+          "start": 26.94,
+          "end": 27.06
+        },
+        {
+          "word": "the",
+          "start": 27.06,
+          "end": 27.14
+        },
+        {
+          "word": "right",
+          "start": 27.14,
+          "end": 27.34
+        },
+        {
+          "word": "in",
+          "start": 27.34,
+          "end": 27.54
+        },
+        {
+          "word": "a",
+          "start": 27.54,
+          "end": 27.62
+        },
+        {
+          "word": "single",
+          "start": 27.62,
+          "end": 27.92
+        },
+        {
+          "word": "pass,",
+          "start": 27.92,
+          "end": 28.26
+        }
+      ]
+    },
+    {
+      "start": 28.26,
+      "end": 31.28,
+      "text": "but small values near the back, the turtles",
+      "words": [
+        {
+          "word": "but",
+          "start": 28.26,
+          "end": 28.6
+        },
+        {
+          "word": "small",
+          "start": 28.6,
+          "end": 29.32
+        },
+        {
+          "word": "values",
+          "start": 29.32,
+          "end": 29.78
+        },
+        {
+          "word": "near",
+          "start": 29.78,
+          "end": 30.0
+        },
+        {
+          "word": "the",
+          "start": 30.0,
+          "end": 30.16
+        },
+        {
+          "word": "back,",
+          "start": 30.16,
+          "end": 30.42
+        },
+        {
+          "word": "the",
+          "start": 30.74,
+          "end": 30.94
+        },
+        {
+          "word": "turtles",
+          "start": 30.94,
+          "end": 31.28
+        }
+      ]
+    },
+    {
+      "start": 31.28,
+      "end": 35.02,
+      "text": "can only crawl left one single slot per pass.",
+      "words": [
+        {
+          "word": "can",
+          "start": 31.28,
+          "end": 31.84
+        },
+        {
+          "word": "only",
+          "start": 31.84,
+          "end": 32.26
+        },
+        {
+          "word": "crawl",
+          "start": 32.26,
+          "end": 32.58
+        },
+        {
+          "word": "left",
+          "start": 32.58,
+          "end": 32.9
+        },
+        {
+          "word": "one",
+          "start": 32.9,
+          "end": 33.36
+        },
+        {
+          "word": "single",
+          "start": 33.36,
+          "end": 34.04
+        },
+        {
+          "word": "slot",
+          "start": 34.04,
+          "end": 34.46
+        },
+        {
+          "word": "per",
+          "start": 34.46,
+          "end": 34.68
+        },
+        {
+          "word": "pass.",
+          "start": 34.68,
+          "end": 35.02
+        }
+      ]
+    },
+    {
+      "start": 35.58,
+      "end": 39.5,
+      "text": "If a tiny value starts at index 999,000,",
+      "words": [
+        {
+          "word": "If",
+          "start": 35.58,
+          "end": 35.92
+        },
+        {
+          "word": "a",
+          "start": 35.92,
+          "end": 36.02
+        },
+        {
+          "word": "tiny",
+          "start": 36.02,
+          "end": 36.3
+        },
+        {
+          "word": "value",
+          "start": 36.3,
+          "end": 36.72
+        },
+        {
+          "word": "starts",
+          "start": 36.72,
+          "end": 36.96
+        },
+        {
+          "word": "at",
+          "start": 36.96,
+          "end": 37.24
+        },
+        {
+          "word": "index",
+          "start": 37.24,
+          "end": 37.56
+        },
+        {
+          "word": "999",
+          "start": 37.56,
+          "end": 38.74
+        },
+        {
+          "word": ",000,",
+          "start": 38.74,
+          "end": 39.5
+        }
+      ]
+    },
+    {
+      "start": 39.76,
+      "end": 42.72,
+      "text": "it forces almost 1 million full sweeps",
+      "words": [
+        {
+          "word": "it",
+          "start": 39.76,
+          "end": 39.94
+        },
+        {
+          "word": "forces",
+          "start": 39.94,
+          "end": 40.32
+        },
+        {
+          "word": "almost",
+          "start": 40.32,
+          "end": 40.76
+        },
+        {
+          "word": "1",
+          "start": 40.76,
+          "end": 41.3
+        },
+        {
+          "word": "million",
+          "start": 41.3,
+          "end": 41.76
+        },
+        {
+          "word": "full",
+          "start": 41.76,
+          "end": 42.22
+        },
+        {
+          "word": "sweeps",
+          "start": 42.22,
+          "end": 42.72
+        }
+      ]
+    },
+    {
+      "start": 42.72,
+      "end": 44.28,
+      "text": "across the entire data set.",
+      "words": [
+        {
+          "word": "across",
+          "start": 42.72,
+          "end": 43.02
+        },
+        {
+          "word": "the",
+          "start": 43.02,
+          "end": 43.24
+        },
+        {
+          "word": "entire",
+          "start": 43.24,
+          "end": 43.68
+        },
+        {
+          "word": "data",
+          "start": 43.68,
+          "end": 44.02
+        },
+        {
+          "word": "set.",
+          "start": 44.02,
+          "end": 44.28
+        }
+      ]
+    },
+    {
+      "start": 45.2,
+      "end": 47.76,
+      "text": "MergeSort avoids this local vision entirely.",
+      "words": [
+        {
+          "word": "MergeSort",
+          "start": 45.2,
+          "end": 45.82
+        },
+        {
+          "word": "avoids",
+          "start": 45.82,
+          "end": 46.42
+        },
+        {
+          "word": "this",
+          "start": 46.42,
+          "end": 46.6
+        },
+        {
+          "word": "local",
+          "start": 46.6,
+          "end": 46.92
+        },
+        {
+          "word": "vision",
+          "start": 46.92,
+          "end": 47.22
+        },
+        {
+          "word": "entirely.",
+          "start": 47.22,
+          "end": 47.76
+        }
+      ]
+    },
+    {
+      "start": 48.26,
+      "end": 50.6,
+      "text": "It recursively splits the list down the middle",
+      "words": [
+        {
+          "word": "It",
+          "start": 48.26,
+          "end": 48.42
+        },
+        {
+          "word": "recursively",
+          "start": 48.42,
+          "end": 49.14
+        },
+        {
+          "word": "splits",
+          "start": 49.14,
+          "end": 49.44
+        },
+        {
+          "word": "the",
+          "start": 49.44,
+          "end": 49.72
+        },
+        {
+          "word": "list",
+          "start": 49.72,
+          "end": 49.9
+        },
+        {
+          "word": "down",
+          "start": 49.9,
+          "end": 50.2
+        },
+        {
+          "word": "the",
+          "start": 50.2,
+          "end": 50.38
+        },
+        {
+          "word": "middle",
+          "start": 50.38,
+          "end": 50.6
+        }
+      ]
+    },
+    {
+      "start": 50.6,
+      "end": 52.56,
+      "text": "until every piece has a length of one,",
+      "words": [
+        {
+          "word": "until",
+          "start": 50.6,
+          "end": 50.94
+        },
+        {
+          "word": "every",
+          "start": 50.94,
+          "end": 51.38
+        },
+        {
+          "word": "piece",
+          "start": 51.38,
+          "end": 51.68
+        },
+        {
+          "word": "has",
+          "start": 51.68,
+          "end": 51.86
+        },
+        {
+          "word": "a",
+          "start": 51.86,
+          "end": 51.98
+        },
+        {
+          "word": "length",
+          "start": 51.98,
+          "end": 52.1
+        },
+        {
+          "word": "of",
+          "start": 52.1,
+          "end": 52.32
+        },
+        {
+          "word": "one,",
+          "start": 52.32,
+          "end": 52.56
+        }
+      ]
+    },
+    {
+      "start": 52.92,
+      "end": 55.2,
+      "text": "then zippers sorted subarrays back together.",
+      "words": [
+        {
+          "word": "then",
+          "start": 52.92,
+          "end": 53.14
+        },
+        {
+          "word": "zippers",
+          "start": 53.14,
+          "end": 53.6
+        },
+        {
+          "word": "sorted",
+          "start": 53.6,
+          "end": 54.1
+        },
+        {
+          "word": "subarrays",
+          "start": 54.1,
+          "end": 54.64
+        },
+        {
+          "word": "back",
+          "start": 54.64,
+          "end": 54.86
+        },
+        {
+          "word": "together.",
+          "start": 54.86,
+          "end": 55.2
+        }
+      ]
+    },
+    {
+      "start": 55.9,
+      "end": 57.74,
+      "text": "QuickSort takes a different approach.",
+      "words": [
+        {
+          "word": "QuickSort",
+          "start": 55.9,
+          "end": 56.54
+        },
+        {
+          "word": "takes",
+          "start": 56.54,
+          "end": 56.94
+        },
+        {
+          "word": "a",
+          "start": 56.94,
+          "end": 57.12
+        },
+        {
+          "word": "different",
+          "start": 57.12,
+          "end": 57.36
+        },
+        {
+          "word": "approach.",
+          "start": 57.36,
+          "end": 57.74
+        }
+      ]
+    },
+    {
+      "start": 58.24,
+      "end": 60.42,
+      "text": "It picks a pivot value and swaps items",
+      "words": [
+        {
+          "word": "It",
+          "start": 58.24,
+          "end": 58.36
+        },
+        {
+          "word": "picks",
+          "start": 58.36,
+          "end": 58.62
+        },
+        {
+          "word": "a",
+          "start": 58.62,
+          "end": 58.74
+        },
+        {
+          "word": "pivot",
+          "start": 58.74,
+          "end": 59.04
+        },
+        {
+          "word": "value",
+          "start": 59.04,
+          "end": 59.52
+        },
+        {
+          "word": "and",
+          "start": 59.52,
+          "end": 59.74
+        },
+        {
+          "word": "swaps",
+          "start": 59.74,
+          "end": 60.14
+        },
+        {
+          "word": "items",
+          "start": 60.14,
+          "end": 60.42
+        }
+      ]
+    },
+    {
+      "start": 60.42,
+      "end": 61.86,
+      "text": "on the wrong side of that threshold",
+      "words": [
+        {
+          "word": "on",
+          "start": 60.42,
+          "end": 60.6
+        },
+        {
+          "word": "the",
+          "start": 60.6,
+          "end": 60.72
+        },
+        {
+          "word": "wrong",
+          "start": 60.72,
+          "end": 60.94
+        },
+        {
+          "word": "side",
+          "start": 60.94,
+          "end": 61.24
+        },
+        {
+          "word": "of",
+          "start": 61.24,
+          "end": 61.36
+        },
+        {
+          "word": "that",
+          "start": 61.36,
+          "end": 61.5
+        },
+        {
+          "word": "threshold",
+          "start": 61.5,
+          "end": 61.86
+        }
+      ]
+    },
+    {
+      "start": 61.86,
+      "end": 64.54,
+      "text": "across vast distances in single leaps.",
+      "words": [
+        {
+          "word": "across",
+          "start": 61.86,
+          "end": 62.3
+        },
+        {
+          "word": "vast",
+          "start": 62.3,
+          "end": 62.84
+        },
+        {
+          "word": "distances",
+          "start": 62.84,
+          "end": 63.4
+        },
+        {
+          "word": "in",
+          "start": 63.4,
+          "end": 63.72
+        },
+        {
+          "word": "single",
+          "start": 63.72,
+          "end": 64.12
+        },
+        {
+          "word": "leaps.",
+          "start": 64.12,
+          "end": 64.54
+        }
+      ]
+    },
+    {
+      "start": 65.44,
+      "end": 68.1,
+      "text": "When we increase our array size by 10,000 times,",
+      "words": [
+        {
+          "word": "When",
+          "start": 65.44,
+          "end": 65.68
+        },
+        {
+          "word": "we",
+          "start": 65.68,
+          "end": 65.84
+        },
+        {
+          "word": "increase",
+          "start": 65.84,
+          "end": 66.18
+        },
+        {
+          "word": "our",
+          "start": 66.18,
+          "end": 66.36
+        },
+        {
+          "word": "array",
+          "start": 66.36,
+          "end": 66.6
+        },
+        {
+          "word": "size",
+          "start": 66.6,
+          "end": 66.86
+        },
+        {
+          "word": "by",
+          "start": 66.86,
+          "end": 67.12
+        },
+        {
+          "word": "10",
+          "start": 67.12,
+          "end": 67.42
+        },
+        {
+          "word": ",000",
+          "start": 67.42,
+          "end": 67.82
+        },
+        {
+          "word": "times,",
+          "start": 67.82,
+          "end": 68.1
+        }
+      ]
+    },
+    {
+      "start": 68.52,
+      "end": 70.1,
+      "text": "from 100 items to 1 million,",
+      "words": [
+        {
+          "word": "from",
+          "start": 68.52,
+          "end": 68.66
+        },
+        {
+          "word": "100",
+          "start": 68.66,
+          "end": 69.12
+        },
+        {
+          "word": "items",
+          "start": 69.12,
+          "end": 69.46
+        },
+        {
+          "word": "to",
+          "start": 69.46,
+          "end": 69.64
+        },
+        {
+          "word": "1",
+          "start": 69.64,
+          "end": 69.84
+        },
+        {
+          "word": "million,",
+          "start": 69.84,
+          "end": 70.1
+        }
+      ]
+    },
+    {
+      "start": 70.68,
+      "end": 74.02,
+      "text": "mergeSort's total work grows by roughly 33,000 times.",
+      "words": [
+        {
+          "word": "mergeSort's",
+          "start": 70.68,
+          "end": 71.32
+        },
+        {
+          "word": "total",
+          "start": 71.32,
+          "end": 71.6
+        },
+        {
+          "word": "work",
+          "start": 71.6,
+          "end": 71.88
+        },
+        {
+          "word": "grows",
+          "start": 71.88,
+          "end": 72.14
+        },
+        {
+          "word": "by",
+          "start": 72.14,
+          "end": 72.34
+        },
+        {
+          "word": "roughly",
+          "start": 72.34,
+          "end": 72.68
+        },
+        {
+          "word": "33",
+          "start": 72.68,
+          "end": 73.26
+        },
+        {
+          "word": ",000",
+          "start": 73.26,
+          "end": 73.76
+        },
+        {
+          "word": "times.",
+          "start": 73.76,
+          "end": 74.02
+        }
+      ]
+    },
+    {
+      "start": 74.54,
+      "end": 76.64,
+      "text": "QuickSort grows by 38,000 times.",
+      "words": [
+        {
+          "word": "QuickSort",
+          "start": 74.54,
+          "end": 75.0
+        },
+        {
+          "word": "grows",
+          "start": 75.0,
+          "end": 75.28
+        },
+        {
+          "word": "by",
+          "start": 75.28,
+          "end": 75.46
+        },
+        {
+          "word": "38",
+          "start": 75.46,
+          "end": 75.94
+        },
+        {
+          "word": ",000",
+          "start": 75.94,
+          "end": 76.34
+        },
+        {
+          "word": "times.",
+          "start": 76.34,
+          "end": 76.64
+        }
+      ]
+    },
+    {
+      "start": 77.06,
+      "end": 79.44,
+      "text": "But bubbleSort, its work explodes",
+      "words": [
+        {
+          "word": "But",
+          "start": 77.06,
+          "end": 77.32
+        },
+        {
+          "word": "bubbleSort,",
+          "start": 77.32,
+          "end": 77.88
+        },
+        {
+          "word": "its",
+          "start": 78.3,
+          "end": 78.64
+        },
+        {
+          "word": "work",
+          "start": 78.64,
+          "end": 78.88
+        },
+        {
+          "word": "explodes",
+          "start": 78.88,
+          "end": 79.44
+        }
+      ]
+    },
+    {
+      "start": 79.44,
+      "end": 81.86,
+      "text": "by over 100 million times.",
+      "words": [
+        {
+          "word": "by",
+          "start": 79.44,
+          "end": 79.72
+        },
+        {
+          "word": "over",
+          "start": 79.72,
+          "end": 80.1
+        },
+        {
+          "word": "100",
+          "start": 80.1,
+          "end": 80.96
+        },
+        {
+          "word": "million",
+          "start": 80.96,
+          "end": 81.44
+        },
+        {
+          "word": "times.",
+          "start": 81.44,
+          "end": 81.86
+        }
+      ]
+    },
+    {
+      "start": 82.86,
+      "end": 84.1,
+      "text": "At 1 million numbers,",
+      "words": [
+        {
+          "word": "At",
+          "start": 82.65,
+          "end": 83.02
+        },
+        {
+          "word": "1",
+          "start": 83.02,
+          "end": 83.36
+        },
+        {
+          "word": "million",
+          "start": 83.36,
+          "end": 83.64
+        },
+        {
+          "word": "numbers,",
+          "start": 83.64,
+          "end": 84.1
+        }
+      ]
+    },
+    {
+      "start": 84.5,
+      "end": 87.92,
+      "text": "bubbleSort must perform nearly 500 billion comparisons.",
+      "words": [
+        {
+          "word": "bubbleSort",
+          "start": 84.5,
+          "end": 84.84
+        },
+        {
+          "word": "must",
+          "start": 84.84,
+          "end": 85.0
+        },
+        {
+          "word": "perform",
+          "start": 85.0,
+          "end": 85.38
+        },
+        {
+          "word": "nearly",
+          "start": 85.38,
+          "end": 85.68
+        },
+        {
+          "word": "500",
+          "start": 85.68,
+          "end": 86.56
+        },
+        {
+          "word": "billion",
+          "start": 86.56,
+          "end": 87.2
+        },
+        {
+          "word": "comparisons.",
+          "start": 87.2,
+          "end": 87.92
+        }
+      ]
+    },
+    {
+      "start": 88.4,
+      "end": 90.16,
+      "text": "Even with an early exit flag,",
+      "words": [
+        {
+          "word": "Even",
+          "start": 88.4,
+          "end": 88.84
+        },
+        {
+          "word": "with",
+          "start": 88.84,
+          "end": 89.02
+        },
+        {
+          "word": "an",
+          "start": 89.02,
+          "end": 89.16
+        },
+        {
+          "word": "early",
+          "start": 89.16,
+          "end": 89.44
+        },
+        {
+          "word": "exit",
+          "start": 89.44,
+          "end": 89.78
+        },
+        {
+          "word": "flag,",
+          "start": 89.78,
+          "end": 90.16
+        }
+      ]
+    },
+    {
+      "start": 90.6,
+      "end": 94.58,
+      "text": "random data forces it to complete 99.8% of all passes.",
+      "words": [
+        {
+          "word": "random",
+          "start": 90.6,
+          "end": 90.78
+        },
+        {
+          "word": "data",
+          "start": 90.78,
+          "end": 91.08
+        },
+        {
+          "word": "forces",
+          "start": 91.08,
+          "end": 91.46
+        },
+        {
+          "word": "it",
+          "start": 91.46,
+          "end": 91.66
+        },
+        {
+          "word": "to",
+          "start": 91.66,
+          "end": 91.78
+        },
+        {
+          "word": "complete",
+          "start": 91.78,
+          "end": 92.04
+        },
+        {
+          "word": "99",
+          "start": 92.04,
+          "end": 92.58
+        },
+        {
+          "word": ".8",
+          "start": 92.58,
+          "end": 93.42
+        },
+        {
+          "word": "%",
+          "start": 93.42,
+          "end": 93.78
+        },
+        {
+          "word": "of",
+          "start": 93.78,
+          "end": 93.92
+        },
+        {
+          "word": "all",
+          "start": 93.92,
+          "end": 94.16
+        },
+        {
+          "word": "passes.",
+          "start": 94.16,
+          "end": 94.58
+        }
+      ]
+    },
+    {
+      "start": 95.28,
+      "end": 98.38,
+      "text": "In pure Python, bubbleSort takes over 10 hours.",
+      "words": [
+        {
+          "word": "In",
+          "start": 95.28,
+          "end": 95.48
+        },
+        {
+          "word": "pure",
+          "start": 95.48,
+          "end": 95.72
+        },
+        {
+          "word": "Python,",
+          "start": 95.72,
+          "end": 96.1
+        },
+        {
+          "word": "bubbleSort",
+          "start": 96.66,
+          "end": 97.06
+        },
+        {
+          "word": "takes",
+          "start": 97.06,
+          "end": 97.3
+        },
+        {
+          "word": "over",
+          "start": 97.3,
+          "end": 97.64
+        },
+        {
+          "word": "10",
+          "start": 97.64,
+          "end": 98.02
+        },
+        {
+          "word": "hours.",
+          "start": 98.02,
+          "end": 98.38
+        }
+      ]
+    },
+    {
+      "start": 99.0,
+      "end": 102.46,
+      "text": "In compiled C, it still takes up the 25 minutes",
+      "words": [
+        {
+          "word": "In",
+          "start": 99.0,
+          "end": 99.28
+        },
+        {
+          "word": "compiled",
+          "start": 99.28,
+          "end": 99.76
+        },
+        {
+          "word": "C,",
+          "start": 99.76,
+          "end": 100.16
+        },
+        {
+          "word": "it",
+          "start": 100.58,
+          "end": 100.68
+        },
+        {
+          "word": "still",
+          "start": 100.68,
+          "end": 100.98
+        },
+        {
+          "word": "takes",
+          "start": 100.98,
+          "end": 101.22
+        },
+        {
+          "word": "up",
+          "start": 101.22,
+          "end": 101.36
+        },
+        {
+          "word": "the",
+          "start": 101.36,
+          "end": 101.48
+        },
+        {
+          "word": "25",
+          "start": 101.48,
+          "end": 102.1
+        },
+        {
+          "word": "minutes",
+          "start": 102.1,
+          "end": 102.46
+        }
+      ]
+    },
+    {
+      "start": 102.46,
+      "end": 106.18,
+      "text": "to grasp the sheer scale of 500 billion operations.",
+      "words": [
+        {
+          "word": "to",
+          "start": 102.46,
+          "end": 102.76
+        },
+        {
+          "word": "grasp",
+          "start": 102.76,
+          "end": 103.06
+        },
+        {
+          "word": "the",
+          "start": 103.06,
+          "end": 103.32
+        },
+        {
+          "word": "sheer",
+          "start": 103.32,
+          "end": 103.6
+        },
+        {
+          "word": "scale",
+          "start": 103.6,
+          "end": 104.1
+        },
+        {
+          "word": "of",
+          "start": 104.1,
+          "end": 104.26
+        },
+        {
+          "word": "500",
+          "start": 104.26,
+          "end": 104.94
+        },
+        {
+          "word": "billion",
+          "start": 104.94,
+          "end": 105.46
+        },
+        {
+          "word": "operations.",
+          "start": 105.46,
+          "end": 106.18
+        }
+      ]
+    },
+    {
+      "start": 106.56,
+      "end": 109.68,
+      "text": "If MergeSort's 18.7 million comparisons",
+      "words": [
+        {
+          "word": "If",
+          "start": 106.56,
+          "end": 106.78
+        },
+        {
+          "word": "MergeSort's",
+          "start": 106.78,
+          "end": 107.52
+        },
+        {
+          "word": "18",
+          "start": 107.52,
+          "end": 107.96
+        },
+        {
+          "word": ".7",
+          "start": 107.96,
+          "end": 108.7
+        },
+        {
+          "word": "million",
+          "start": 108.7,
+          "end": 109.12
+        },
+        {
+          "word": "comparisons",
+          "start": 109.12,
+          "end": 109.68
+        }
+      ]
+    },
+    {
+      "start": 109.68,
+      "end": 113.26,
+      "text": "span 10 pixels, QuickSort would take 13 pixels.",
+      "words": [
+        {
+          "word": "span",
+          "start": 109.68,
+          "end": 110.04
+        },
+        {
+          "word": "10",
+          "start": 110.04,
+          "end": 110.52
+        },
+        {
+          "word": "pixels,",
+          "start": 110.52,
+          "end": 110.96
+        },
+        {
+          "word": "QuickSort",
+          "start": 111.46,
+          "end": 111.96
+        },
+        {
+          "word": "would",
+          "start": 111.96,
+          "end": 112.2
+        },
+        {
+          "word": "take",
+          "start": 112.2,
+          "end": 112.38
+        },
+        {
+          "word": "13",
+          "start": 112.38,
+          "end": 112.82
+        },
+        {
+          "word": "pixels.",
+          "start": 112.82,
+          "end": 113.26
+        }
+      ]
+    },
+    {
+      "start": 113.6,
+      "end": 117.64,
+      "text": "While bubbleSort would stretch for 267,000 pixels,",
+      "words": [
+        {
+          "word": "While",
+          "start": 113.6,
+          "end": 113.86
+        },
+        {
+          "word": "bubbleSort",
+          "start": 113.86,
+          "end": 114.42
+        },
+        {
+          "word": "would",
+          "start": 114.42,
+          "end": 114.72
+        },
+        {
+          "word": "stretch",
+          "start": 114.72,
+          "end": 115.02
+        },
+        {
+          "word": "for",
+          "start": 115.02,
+          "end": 115.22
+        },
+        {
+          "word": "267",
+          "start": 115.22,
+          "end": 116.52
+        },
+        {
+          "word": ",000",
+          "start": 116.52,
+          "end": 117.18
+        },
+        {
+          "word": "pixels,",
+          "start": 117.18,
+          "end": 117.64
+        }
+      ]
+    },
+    {
+      "start": 117.98,
+      "end": 121.06,
+      "text": "crossing nearly 140 high-definition monitors",
+      "words": [
+        {
+          "word": "crossing",
+          "start": 117.98,
+          "end": 118.28
+        },
+        {
+          "word": "nearly",
+          "start": 118.28,
+          "end": 118.66
+        },
+        {
+          "word": "140",
+          "start": 118.66,
+          "end": 119.7
+        },
+        {
+          "word": "high",
+          "start": 119.7,
+          "end": 120.16
+        },
+        {
+          "word": "-definition",
+          "start": 120.16,
+          "end": 120.58
+        },
+        {
+          "word": "monitors",
+          "start": 120.58,
+          "end": 121.06
+        }
+      ]
+    },
+    {
+      "start": 121.06,
+      "end": 122.34,
+      "text": "lined up edge-to-edge.",
+      "words": [
+        {
+          "word": "lined",
+          "start": 121.06,
+          "end": 121.4
+        },
+        {
+          "word": "up",
+          "start": 121.4,
+          "end": 121.62
+        },
+        {
+          "word": "edge",
+          "start": 121.62,
+          "end": 121.92
+        },
+        {
+          "word": "-to",
+          "start": 121.92,
+          "end": 122.1
+        },
+        {
+          "word": "-edge.",
+          "start": 122.1,
+          "end": 122.34
+        }
+      ]
+    },
+    {
+      "start": 122.84,
+      "end": 124.96,
+      "text": "Meanwhile, MergeSort and QuickSort",
+      "words": [
+        {
+          "word": "Meanwhile,",
+          "start": 122.84,
+          "end": 123.44
+        },
+        {
+          "word": "MergeSort",
+          "start": 123.9,
+          "end": 124.32
+        },
+        {
+          "word": "and",
+          "start": 124.32,
+          "end": 124.5
+        },
+        {
+          "word": "QuickSort",
+          "start": 124.5,
+          "end": 124.96
+        }
+      ]
+    },
+    {
+      "start": 124.96,
+      "end": 126.88,
+      "text": "finish sorting 1 million numbers",
+      "words": [
+        {
+          "word": "finish",
+          "start": 124.96,
+          "end": 125.34
+        },
+        {
+          "word": "sorting",
+          "start": 125.34,
+          "end": 125.66
+        },
+        {
+          "word": "1",
+          "start": 125.66,
+          "end": 126.12
+        },
+        {
+          "word": "million",
+          "start": 126.12,
+          "end": 126.48
+        },
+        {
+          "word": "numbers",
+          "start": 126.48,
+          "end": 126.88
+        }
+      ]
+    },
+    {
+      "start": 126.88,
+      "end": 128.4,
+      "text": "in under a tenth of a second.",
+      "words": [
+        {
+          "word": "in",
+          "start": 126.88,
+          "end": 127.12
+        },
+        {
+          "word": "under",
+          "start": 127.12,
+          "end": 127.5
+        },
+        {
+          "word": "a",
+          "start": 127.5,
+          "end": 127.64
+        },
+        {
+          "word": "tenth",
+          "start": 127.64,
+          "end": 127.82
+        },
+        {
+          "word": "of",
+          "start": 127.82,
+          "end": 128.0
+        },
+        {
+          "word": "a",
+          "start": 128.0,
+          "end": 128.12
+        },
+        {
+          "word": "second.",
+          "start": 128.12,
+          "end": 128.4
+        }
+      ]
+    },
+    {
+      "start": 128.88,
+      "end": 130.58,
+      "text": "But here is the central plot twist.",
+      "words": [
+        {
+          "word": "But",
+          "start": 128.88,
+          "end": 129.06
+        },
+        {
+          "word": "here",
+          "start": 129.06,
+          "end": 129.4
+        },
+        {
+          "word": "is",
+          "start": 129.4,
+          "end": 129.6
+        },
+        {
+          "word": "the",
+          "start": 129.6,
+          "end": 129.72
+        },
+        {
+          "word": "central",
+          "start": 129.72,
+          "end": 130.04
+        },
+        {
+          "word": "plot",
+          "start": 130.04,
+          "end": 130.3
+        },
+        {
+          "word": "twist.",
+          "start": 130.3,
+          "end": 130.58
+        }
+      ]
+    },
+    {
+      "start": 131.06,
+      "end": 133.92,
+      "text": "Information theory proves that any comparison sort",
+      "words": [
+        {
+          "word": "Information",
+          "start": 131.06,
+          "end": 131.48
+        },
+        {
+          "word": "theory",
+          "start": 131.48,
+          "end": 132.0
+        },
+        {
+          "word": "proves",
+          "start": 132.0,
+          "end": 132.6
+        },
+        {
+          "word": "that",
+          "start": 132.6,
+          "end": 132.84
+        },
+        {
+          "word": "any",
+          "start": 132.84,
+          "end": 133.12
+        },
+        {
+          "word": "comparison",
+          "start": 133.12,
+          "end": 133.6
+        },
+        {
+          "word": "sort",
+          "start": 133.6,
+          "end": 133.92
+        }
+      ]
+    },
+    {
+      "start": 133.92,
+      "end": 138.82,
+      "text": "on 1 million unique items requires at least 18.49 million comparisons",
+      "words": [
+        {
+          "word": "on",
+          "start": 133.92,
+          "end": 134.12
+        },
+        {
+          "word": "1",
+          "start": 134.12,
+          "end": 134.48
+        },
+        {
+          "word": "million",
+          "start": 134.48,
+          "end": 134.86
+        },
+        {
+          "word": "unique",
+          "start": 134.86,
+          "end": 135.2
+        },
+        {
+          "word": "items",
+          "start": 135.2,
+          "end": 135.6
+        },
+        {
+          "word": "requires",
+          "start": 135.6,
+          "end": 135.96
+        },
+        {
+          "word": "at",
+          "start": 135.96,
+          "end": 136.3
+        },
+        {
+          "word": "least",
+          "start": 136.3,
+          "end": 136.64
+        },
+        {
+          "word": "18",
+          "start": 136.64,
+          "end": 137.2
+        },
+        {
+          "word": ".49",
+          "start": 137.2,
+          "end": 137.86
+        },
+        {
+          "word": "million",
+          "start": 137.86,
+          "end": 138.26
+        },
+        {
+          "word": "comparisons",
+          "start": 138.26,
+          "end": 138.82
+        }
+      ]
+    },
+    {
+      "start": 138.82,
+      "end": 140.94,
+      "text": "to resolve all possible orderings.",
+      "words": [
+        {
+          "word": "to",
+          "start": 138.82,
+          "end": 139.28
+        },
+        {
+          "word": "resolve",
+          "start": 139.28,
+          "end": 139.54
+        },
+        {
+          "word": "all",
+          "start": 139.54,
+          "end": 139.94
+        },
+        {
+          "word": "possible",
+          "start": 139.94,
+          "end": 140.36
+        },
+        {
+          "word": "orderings.",
+          "start": 140.36,
+          "end": 140.94
+        }
+      ]
+    },
+    {
+      "start": 141.48,
+      "end": 144.64,
+      "text": "MergeSort executes about 18.7 million comparisons,",
+      "words": [
+        {
+          "word": "MergeSort",
+          "start": 141.48,
+          "end": 141.9
+        },
+        {
+          "word": "executes",
+          "start": 141.9,
+          "end": 142.46
+        },
+        {
+          "word": "about",
+          "start": 142.46,
+          "end": 142.7
+        },
+        {
+          "word": "18",
+          "start": 142.7,
+          "end": 143.2
+        },
+        {
+          "word": ".7",
+          "start": 143.2,
+          "end": 143.84
+        },
+        {
+          "word": "million",
+          "start": 143.84,
+          "end": 144.14
+        },
+        {
+          "word": "comparisons,",
+          "start": 144.14,
+          "end": 144.64
+        }
+      ]
+    },
+    {
+      "start": 145.02,
+      "end": 148.42,
+      "text": "sitting within 2.5% of the absolute theoretical limit.",
+      "words": [
+        {
+          "word": "sitting",
+          "start": 145.02,
+          "end": 145.2
+        },
+        {
+          "word": "within",
+          "start": 145.2,
+          "end": 145.44
+        },
+        {
+          "word": "2",
+          "start": 145.44,
+          "end": 145.78
+        },
+        {
+          "word": ".5",
+          "start": 145.78,
+          "end": 146.36
+        },
+        {
+          "word": "%",
+          "start": 146.36,
+          "end": 146.72
+        },
+        {
+          "word": "of",
+          "start": 146.72,
+          "end": 146.92
+        },
+        {
+          "word": "the",
+          "start": 146.92,
+          "end": 147.06
+        },
+        {
+          "word": "absolute",
+          "start": 147.06,
+          "end": 147.6
+        },
+        {
+          "word": "theoretical",
+          "start": 147.6,
+          "end": 147.94
+        },
+        {
+          "word": "limit.",
+          "start": 147.94,
+          "end": 148.42
+        }
+      ]
+    },
+    {
+      "start": 148.98,
+      "end": 151.92,
+      "text": "QuickSort makes roughly 24.8 million comparisons,",
+      "words": [
+        {
+          "word": "QuickSort",
+          "start": 148.98,
+          "end": 149.46
+        },
+        {
+          "word": "makes",
+          "start": 149.46,
+          "end": 149.7
+        },
+        {
+          "word": "roughly",
+          "start": 149.7,
+          "end": 149.96
+        },
+        {
+          "word": "24",
+          "start": 149.96,
+          "end": 150.7
+        },
+        {
+          "word": ".8",
+          "start": 150.7,
+          "end": 151.14
+        },
+        {
+          "word": "million",
+          "start": 151.14,
+          "end": 151.4
+        },
+        {
+          "word": "comparisons,",
+          "start": 151.4,
+          "end": 151.92
+        }
+      ]
+    },
+    {
+      "start": 152.22,
+      "end": 154.38,
+      "text": "about 32% more work than MergeSort.",
+      "words": [
+        {
+          "word": "about",
+          "start": 152.22,
+          "end": 152.5
+        },
+        {
+          "word": "32",
+          "start": 152.5,
+          "end": 152.96
+        },
+        {
+          "word": "%",
+          "start": 152.96,
+          "end": 153.36
+        },
+        {
+          "word": "more",
+          "start": 153.36,
+          "end": 153.56
+        },
+        {
+          "word": "work",
+          "start": 153.56,
+          "end": 153.82
+        },
+        {
+          "word": "than",
+          "start": 153.82,
+          "end": 153.92
+        },
+        {
+          "word": "MergeSort.",
+          "start": 153.92,
+          "end": 154.38
+        }
+      ]
+    },
+    {
+      "start": 154.76,
+      "end": 157.64,
+      "text": "Yet in real-world wall-clock speed races and memory,",
+      "words": [
+        {
+          "word": "Yet",
+          "start": 154.76,
+          "end": 154.98
+        },
+        {
+          "word": "in",
+          "start": 154.98,
+          "end": 155.26
+        },
+        {
+          "word": "real",
+          "start": 155.26,
+          "end": 155.56
+        },
+        {
+          "word": "-world",
+          "start": 155.56,
+          "end": 155.92
+        },
+        {
+          "word": "wall",
+          "start": 155.92,
+          "end": 156.2
+        },
+        {
+          "word": "-clock",
+          "start": 156.2,
+          "end": 156.48
+        },
+        {
+          "word": "speed",
+          "start": 156.48,
+          "end": 156.84
+        },
+        {
+          "word": "races",
+          "start": 156.84,
+          "end": 157.18
+        },
+        {
+          "word": "and",
+          "start": 157.18,
+          "end": 157.38
+        },
+        {
+          "word": "memory,",
+          "start": 157.38,
+          "end": 157.64
+        }
+      ]
+    },
+    {
+      "start": 158.16,
+      "end": 159.78,
+      "text": "QuickSort almost always wins.",
+      "words": [
+        {
+          "word": "QuickSort",
+          "start": 158.16,
+          "end": 158.46
+        },
+        {
+          "word": "almost",
+          "start": 158.46,
+          "end": 159.0
+        },
+        {
+          "word": "always",
+          "start": 159.0,
+          "end": 159.58
+        },
+        {
+          "word": "wins.",
+          "start": 159.58,
+          "end": 159.78
+        }
+      ]
+    },
+    {
+      "start": 160.5,
+      "end": 163.18,
+      "text": "Why does the algorithm doing far more math finish first?",
+      "words": [
+        {
+          "word": "Why",
+          "start": 160.5,
+          "end": 160.7
+        },
+        {
+          "word": "does",
+          "start": 160.7,
+          "end": 160.82
+        },
+        {
+          "word": "the",
+          "start": 160.82,
+          "end": 161.0
+        },
+        {
+          "word": "algorithm",
+          "start": 161.0,
+          "end": 161.28
+        },
+        {
+          "word": "doing",
+          "start": 161.28,
+          "end": 161.62
+        },
+        {
+          "word": "far",
+          "start": 161.62,
+          "end": 161.94
+        },
+        {
+          "word": "more",
+          "start": 161.94,
+          "end": 162.14
+        },
+        {
+          "word": "math",
+          "start": 162.14,
+          "end": 162.48
+        },
+        {
+          "word": "finish",
+          "start": 162.48,
+          "end": 162.82
+        },
+        {
+          "word": "first?",
+          "start": 162.82,
+          "end": 163.18
+        }
+      ]
+    },
+    {
+      "start": 163.76,
+      "end": 166.0,
+      "text": "The answer isn't an abstract computer science.",
+      "words": [
+        {
+          "word": "The",
+          "start": 163.76,
+          "end": 164.0
+        },
+        {
+          "word": "answer",
+          "start": 164.0,
+          "end": 164.2
+        },
+        {
+          "word": "isn't",
+          "start": 164.2,
+          "end": 164.66
+        },
+        {
+          "word": "an",
+          "start": 164.66,
+          "end": 164.8
+        },
+        {
+          "word": "abstract",
+          "start": 164.8,
+          "end": 165.16
+        },
+        {
+          "word": "computer",
+          "start": 165.16,
+          "end": 165.6
+        },
+        {
+          "word": "science.",
+          "start": 165.6,
+          "end": 166.0
+        }
+      ]
+    },
+    {
+      "start": 166.36,
+      "end": 167.86,
+      "text": "It's inside physical silicon.",
+      "words": [
+        {
+          "word": "It's",
+          "start": 166.36,
+          "end": 166.5
+        },
+        {
+          "word": "inside",
+          "start": 166.5,
+          "end": 166.98
+        },
+        {
+          "word": "physical",
+          "start": 166.98,
+          "end": 167.48
+        },
+        {
+          "word": "silicon.",
+          "start": 167.48,
+          "end": 167.86
+        }
+      ]
+    },
+    {
+      "start": 168.58,
+      "end": 171.08,
+      "text": "Modern CPUs do not treat all memory equally.",
+      "words": [
+        {
+          "word": "Modern",
+          "start": 168.48,
+          "end": 168.78
+        },
+        {
+          "word": "CPUs",
+          "start": 168.78,
+          "end": 169.48
+        },
+        {
+          "word": "do",
+          "start": 169.48,
+          "end": 169.64
+        },
+        {
+          "word": "not",
+          "start": 169.64,
+          "end": 169.88
+        },
+        {
+          "word": "treat",
+          "start": 169.88,
+          "end": 170.12
+        },
+        {
+          "word": "all",
+          "start": 170.12,
+          "end": 170.36
+        },
+        {
+          "word": "memory",
+          "start": 170.36,
+          "end": 170.54
+        },
+        {
+          "word": "equally.",
+          "start": 170.54,
+          "end": 171.08
+        }
+      ]
+    },
+    {
+      "start": 171.46,
+      "end": 173.26,
+      "text": "They rely on a strict memory hierarchy.",
+      "words": [
+        {
+          "word": "They",
+          "start": 171.46,
+          "end": 171.64
+        },
+        {
+          "word": "rely",
+          "start": 171.64,
+          "end": 171.78
+        },
+        {
+          "word": "on",
+          "start": 171.78,
+          "end": 172.06
+        },
+        {
+          "word": "a",
+          "start": 172.06,
+          "end": 172.14
+        },
+        {
+          "word": "strict",
+          "start": 172.14,
+          "end": 172.42
+        },
+        {
+          "word": "memory",
+          "start": 172.42,
+          "end": 172.8
+        },
+        {
+          "word": "hierarchy.",
+          "start": 172.8,
+          "end": 173.26
+        }
+      ]
+    },
+    {
+      "start": 173.84,
+      "end": 175.4,
+      "text": "Level one and level two caches,",
+      "words": [
+        {
+          "word": "Level",
+          "start": 173.84,
+          "end": 174.02
+        },
+        {
+          "word": "one",
+          "start": 174.02,
+          "end": 174.3
+        },
+        {
+          "word": "and",
+          "start": 174.3,
+          "end": 174.56
+        },
+        {
+          "word": "level",
+          "start": 174.56,
+          "end": 174.8
+        },
+        {
+          "word": "two",
+          "start": 174.8,
+          "end": 175.04
+        },
+        {
+          "word": "caches,",
+          "start": 175.04,
+          "end": 175.4
+        }
+      ]
+    },
+    {
+      "start": 175.66,
+      "end": 177.74,
+      "text": "sitting directly on the CPU core operating",
+      "words": [
+        {
+          "word": "sitting",
+          "start": 175.66,
+          "end": 175.78
+        },
+        {
+          "word": "directly",
+          "start": 175.78,
+          "end": 176.16
+        },
+        {
+          "word": "on",
+          "start": 176.16,
+          "end": 176.46
+        },
+        {
+          "word": "the",
+          "start": 176.46,
+          "end": 176.58
+        },
+        {
+          "word": "CPU",
+          "start": 176.58,
+          "end": 176.9
+        },
+        {
+          "word": "core",
+          "start": 176.9,
+          "end": 177.2
+        },
+        {
+          "word": "operating",
+          "start": 177.2,
+          "end": 177.74
+        }
+      ]
+    },
+    {
+      "start": 177.74,
+      "end": 179.3,
+      "text": "in one to three nanoseconds.",
+      "words": [
+        {
+          "word": "in",
+          "start": 177.74,
+          "end": 177.98
+        },
+        {
+          "word": "one",
+          "start": 177.98,
+          "end": 178.3
+        },
+        {
+          "word": "to",
+          "start": 178.3,
+          "end": 178.5
+        },
+        {
+          "word": "three",
+          "start": 178.5,
+          "end": 178.74
+        },
+        {
+          "word": "nanoseconds.",
+          "start": 178.74,
+          "end": 179.3
+        }
+      ]
+    },
+    {
+      "start": 179.8,
+      "end": 181.54,
+      "text": "And main system RAMs sitting far away,",
+      "words": [
+        {
+          "word": "And",
+          "start": 179.8,
+          "end": 179.9
+        },
+        {
+          "word": "main",
+          "start": 179.9,
+          "end": 180.04
+        },
+        {
+          "word": "system",
+          "start": 180.04,
+          "end": 180.36
+        },
+        {
+          "word": "RAMs",
+          "start": 180.36,
+          "end": 180.82
+        },
+        {
+          "word": "sitting",
+          "start": 180.82,
+          "end": 180.92
+        },
+        {
+          "word": "far",
+          "start": 180.92,
+          "end": 181.24
+        },
+        {
+          "word": "away,",
+          "start": 181.24,
+          "end": 181.54
+        }
+      ]
+    },
+    {
+      "start": 181.78,
+      "end": 183.88,
+      "text": "taking up to 100 nanoseconds per request.",
+      "words": [
+        {
+          "word": "taking",
+          "start": 181.78,
+          "end": 181.92
+        },
+        {
+          "word": "up",
+          "start": 181.92,
+          "end": 182.1
+        },
+        {
+          "word": "to",
+          "start": 182.1,
+          "end": 182.2
+        },
+        {
+          "word": "100",
+          "start": 182.2,
+          "end": 182.64
+        },
+        {
+          "word": "nanoseconds",
+          "start": 182.64,
+          "end": 183.28
+        },
+        {
+          "word": "per",
+          "start": 183.28,
+          "end": 183.48
+        },
+        {
+          "word": "request.",
+          "start": 183.48,
+          "end": 183.88
+        }
+      ]
+    },
+    {
+      "start": 184.46,
+      "end": 187.88,
+      "text": "1 million 32-bit integers occupy four megabytes of memory.",
+      "words": [
+        {
+          "word": "1",
+          "start": 184.46,
+          "end": 184.72
+        },
+        {
+          "word": "million",
+          "start": 184.72,
+          "end": 184.98
+        },
+        {
+          "word": "32",
+          "start": 184.98,
+          "end": 185.46
+        },
+        {
+          "word": "-bit",
+          "start": 185.46,
+          "end": 185.72
+        },
+        {
+          "word": "integers",
+          "start": 185.72,
+          "end": 186.1
+        },
+        {
+          "word": "occupy",
+          "start": 186.1,
+          "end": 186.48
+        },
+        {
+          "word": "four",
+          "start": 186.48,
+          "end": 187.08
+        },
+        {
+          "word": "megabytes",
+          "start": 187.08,
+          "end": 187.48
+        },
+        {
+          "word": "of",
+          "start": 187.48,
+          "end": 187.62
+        },
+        {
+          "word": "memory.",
+          "start": 187.62,
+          "end": 187.88
+        }
+      ]
+    },
+    {
+      "start": 188.64,
+      "end": 190.54,
+      "text": "MergeSort cannot run in place.",
+      "words": [
+        {
+          "word": "MergeSort",
+          "start": 188.64,
+          "end": 189.24
+        },
+        {
+          "word": "cannot",
+          "start": 189.24,
+          "end": 189.6
+        },
+        {
+          "word": "run",
+          "start": 189.6,
+          "end": 190.06
+        },
+        {
+          "word": "in",
+          "start": 190.06,
+          "end": 190.22
+        },
+        {
+          "word": "place.",
+          "start": 190.22,
+          "end": 190.54
+        }
+      ]
+    },
+    {
+      "start": 190.88,
+      "end": 193.12,
+      "text": "It requires a secondary auxiliary buffer,",
+      "words": [
+        {
+          "word": "It",
+          "start": 190.88,
+          "end": 190.98
+        },
+        {
+          "word": "requires",
+          "start": 190.98,
+          "end": 191.24
+        },
+        {
+          "word": "a",
+          "start": 191.24,
+          "end": 191.52
+        },
+        {
+          "word": "secondary",
+          "start": 191.52,
+          "end": 192.04
+        },
+        {
+          "word": "auxiliary",
+          "start": 192.04,
+          "end": 192.64
+        },
+        {
+          "word": "buffer,",
+          "start": 192.64,
+          "end": 193.12
+        }
+      ]
+    },
+    {
+      "start": 193.52,
+      "end": 195.48,
+      "text": "doubling its working set to eight megabytes.",
+      "words": [
+        {
+          "word": "doubling",
+          "start": 193.52,
+          "end": 193.78
+        },
+        {
+          "word": "its",
+          "start": 193.78,
+          "end": 193.98
+        },
+        {
+          "word": "working",
+          "start": 193.98,
+          "end": 194.16
+        },
+        {
+          "word": "set",
+          "start": 194.16,
+          "end": 194.5
+        },
+        {
+          "word": "to",
+          "start": 194.5,
+          "end": 194.7
+        },
+        {
+          "word": "eight",
+          "start": 194.7,
+          "end": 194.92
+        },
+        {
+          "word": "megabytes.",
+          "start": 194.92,
+          "end": 195.48
+        }
+      ]
+    },
+    {
+      "start": 195.98,
+      "end": 197.32,
+      "text": "Because of this extra footprint,",
+      "words": [
+        {
+          "word": "Because",
+          "start": 195.98,
+          "end": 196.32
+        },
+        {
+          "word": "of",
+          "start": 196.32,
+          "end": 196.46
+        },
+        {
+          "word": "this",
+          "start": 196.46,
+          "end": 196.6
+        },
+        {
+          "word": "extra",
+          "start": 196.6,
+          "end": 196.9
+        },
+        {
+          "word": "footprint,",
+          "start": 196.9,
+          "end": 197.32
+        }
+      ]
+    },
+    {
+      "start": 197.32,
+      "end": 200.1,
+      "text": "standard top-down merging constantly reads",
+      "words": [
+        {
+          "word": "standard",
+          "start": 197.32,
+          "end": 198.02
+        },
+        {
+          "word": "top",
+          "start": 198.02,
+          "end": 198.42
+        },
+        {
+          "word": "-down",
+          "start": 198.42,
+          "end": 198.64
+        },
+        {
+          "word": "merging",
+          "start": 198.64,
+          "end": 199.02
+        },
+        {
+          "word": "constantly",
+          "start": 199.02,
+          "end": 199.72
+        },
+        {
+          "word": "reads",
+          "start": 199.72,
+          "end": 200.1
+        }
+      ]
+    },
+    {
+      "start": 200.1,
+      "end": 203.24,
+      "text": "and writes across slower L3 cache and main RAM.",
+      "words": [
+        {
+          "word": "and",
+          "start": 200.1,
+          "end": 200.38
+        },
+        {
+          "word": "writes",
+          "start": 200.38,
+          "end": 200.54
+        },
+        {
+          "word": "across",
+          "start": 200.54,
+          "end": 200.9
+        },
+        {
+          "word": "slower",
+          "start": 200.9,
+          "end": 201.44
+        },
+        {
+          "word": "L3",
+          "start": 201.44,
+          "end": 201.9
+        },
+        {
+          "word": "cache",
+          "start": 201.9,
+          "end": 202.18
+        },
+        {
+          "word": "and",
+          "start": 202.18,
+          "end": 202.76
+        },
+        {
+          "word": "main",
+          "start": 202.76,
+          "end": 202.96
+        },
+        {
+          "word": "RAM.",
+          "start": 202.96,
+          "end": 203.24
+        }
+      ]
+    },
+    {
+      "start": 203.52,
+      "end": 204.88,
+      "text": "QuickSort, on the other hand,",
+      "words": [
+        {
+          "word": "QuickSort,",
+          "start": 203.52,
+          "end": 204.0
+        },
+        {
+          "word": "on",
+          "start": 204.2,
+          "end": 204.26
+        },
+        {
+          "word": "the",
+          "start": 204.26,
+          "end": 204.38
+        },
+        {
+          "word": "other",
+          "start": 204.38,
+          "end": 204.54
+        },
+        {
+          "word": "hand,",
+          "start": 204.54,
+          "end": 204.88
+        }
+      ]
+    },
+    {
+      "start": 205.08,
+      "end": 207.06,
+      "text": "operates completely in place.",
+      "words": [
+        {
+          "word": "operates",
+          "start": 205.08,
+          "end": 205.46
+        },
+        {
+          "word": "completely",
+          "start": 205.46,
+          "end": 206.2
+        },
+        {
+          "word": "in",
+          "start": 206.2,
+          "end": 206.7
+        },
+        {
+          "word": "place.",
+          "start": 206.7,
+          "end": 207.06
+        }
+      ]
+    },
+    {
+      "start": 207.68,
+      "end": 208.84,
+      "text": "As it partitions the array,",
+      "words": [
+        {
+          "word": "As",
+          "start": 207.68,
+          "end": 207.82
+        },
+        {
+          "word": "it",
+          "start": 207.82,
+          "end": 207.92
+        },
+        {
+          "word": "partitions",
+          "start": 207.92,
+          "end": 208.36
+        },
+        {
+          "word": "the",
+          "start": 208.36,
+          "end": 208.6
+        },
+        {
+          "word": "array,",
+          "start": 208.6,
+          "end": 208.84
+        }
+      ]
+    },
+    {
+      "start": 209.48,
+      "end": 211.7,
+      "text": "subproblems break down into smaller chunks.",
+      "words": [
+        {
+          "word": "subproblems",
+          "start": 209.48,
+          "end": 210.14
+        },
+        {
+          "word": "break",
+          "start": 210.14,
+          "end": 210.28
+        },
+        {
+          "word": "down",
+          "start": 210.28,
+          "end": 210.56
+        },
+        {
+          "word": "into",
+          "start": 210.56,
+          "end": 210.78
+        },
+        {
+          "word": "smaller",
+          "start": 210.78,
+          "end": 211.28
+        },
+        {
+          "word": "chunks.",
+          "start": 211.28,
+          "end": 211.7
+        }
+      ]
+    },
+    {
+      "start": 212.2,
+      "end": 213.8,
+      "text": "After just five split levels,",
+      "words": [
+        {
+          "word": "After",
+          "start": 212.2,
+          "end": 212.5
+        },
+        {
+          "word": "just",
+          "start": 212.5,
+          "end": 212.7
+        },
+        {
+          "word": "five",
+          "start": 212.7,
+          "end": 213.1
+        },
+        {
+          "word": "split",
+          "start": 213.1,
+          "end": 213.46
+        },
+        {
+          "word": "levels,",
+          "start": 213.46,
+          "end": 213.8
+        }
+      ]
+    },
+    {
+      "start": 214.42,
+      "end": 217.14,
+      "text": "subarrays drop below 256 kilobytes",
+      "words": [
+        {
+          "word": "subarrays",
+          "start": 214.42,
+          "end": 214.76
+        },
+        {
+          "word": "drop",
+          "start": 214.76,
+          "end": 215.06
+        },
+        {
+          "word": "below",
+          "start": 215.06,
+          "end": 215.38
+        },
+        {
+          "word": "256",
+          "start": 215.38,
+          "end": 216.26
+        },
+        {
+          "word": "kilobytes",
+          "start": 216.26,
+          "end": 217.14
+        }
+      ]
+    },
+    {
+      "start": 217.14,
+      "end": 220.4,
+      "text": "and fit entirely inside superfast L2 cache.",
+      "words": [
+        {
+          "word": "and",
+          "start": 217.14,
+          "end": 217.6
+        },
+        {
+          "word": "fit",
+          "start": 217.6,
+          "end": 217.76
+        },
+        {
+          "word": "entirely",
+          "start": 217.76,
+          "end": 218.38
+        },
+        {
+          "word": "inside",
+          "start": 218.38,
+          "end": 218.88
+        },
+        {
+          "word": "superfast",
+          "start": 218.88,
+          "end": 219.62
+        },
+        {
+          "word": "L2",
+          "start": 219.62,
+          "end": 220.1
+        },
+        {
+          "word": "cache.",
+          "start": 220.1,
+          "end": 220.4
+        }
+      ]
+    },
+    {
+      "start": 221.0,
+      "end": 223.7,
+      "text": "A few levels later, they hit 32 kilobytes",
+      "words": [
+        {
+          "word": "A",
+          "start": 221.0,
+          "end": 221.16
+        },
+        {
+          "word": "few",
+          "start": 221.16,
+          "end": 221.28
+        },
+        {
+          "word": "levels",
+          "start": 221.28,
+          "end": 221.52
+        },
+        {
+          "word": "later,",
+          "start": 221.52,
+          "end": 221.9
+        },
+        {
+          "word": "they",
+          "start": 222.1,
+          "end": 222.28
+        },
+        {
+          "word": "hit",
+          "start": 222.28,
+          "end": 222.4
+        },
+        {
+          "word": "32",
+          "start": 222.4,
+          "end": 223.06
+        },
+        {
+          "word": "kilobytes",
+          "start": 223.06,
+          "end": 223.7
+        }
+      ]
+    },
+    {
+      "start": 223.7,
+      "end": 227.94,
+      "text": "and live entirely inside L1 cache running at peak clock cycles.",
+      "words": [
+        {
+          "word": "and",
+          "start": 223.7,
+          "end": 224.1
+        },
+        {
+          "word": "live",
+          "start": 224.1,
+          "end": 224.22
+        },
+        {
+          "word": "entirely",
+          "start": 224.22,
+          "end": 224.76
+        },
+        {
+          "word": "inside",
+          "start": 224.76,
+          "end": 225.28
+        },
+        {
+          "word": "L1",
+          "start": 225.28,
+          "end": 225.88
+        },
+        {
+          "word": "cache",
+          "start": 225.88,
+          "end": 226.16
+        },
+        {
+          "word": "running",
+          "start": 226.16,
+          "end": 226.58
+        },
+        {
+          "word": "at",
+          "start": 226.58,
+          "end": 226.84
+        },
+        {
+          "word": "peak",
+          "start": 226.84,
+          "end": 227.14
+        },
+        {
+          "word": "clock",
+          "start": 227.14,
+          "end": 227.52
+        },
+        {
+          "word": "cycles.",
+          "start": 227.52,
+          "end": 227.94
+        }
+      ]
+    },
+    {
+      "start": 228.54,
+      "end": 231.26,
+      "text": "There's a second hardware reason, data movement.",
+      "words": [
+        {
+          "word": "There's",
+          "start": 228.54,
+          "end": 228.88
+        },
+        {
+          "word": "a",
+          "start": 228.88,
+          "end": 228.98
+        },
+        {
+          "word": "second",
+          "start": 228.98,
+          "end": 229.3
+        },
+        {
+          "word": "hardware",
+          "start": 229.3,
+          "end": 229.72
+        },
+        {
+          "word": "reason,",
+          "start": 229.72,
+          "end": 230.08
+        },
+        {
+          "word": "data",
+          "start": 230.62,
+          "end": 230.8
+        },
+        {
+          "word": "movement.",
+          "start": 230.8,
+          "end": 231.26
+        }
+      ]
+    },
+    {
+      "start": 231.82,
+      "end": 234.06,
+      "text": "Comparing two numbers inside CPU registers",
+      "words": [
+        {
+          "word": "Comparing",
+          "start": 231.82,
+          "end": 232.22
+        },
+        {
+          "word": "two",
+          "start": 232.22,
+          "end": 232.42
+        },
+        {
+          "word": "numbers",
+          "start": 232.42,
+          "end": 232.7
+        },
+        {
+          "word": "inside",
+          "start": 232.7,
+          "end": 233.1
+        },
+        {
+          "word": "CPU",
+          "start": 233.1,
+          "end": 233.54
+        },
+        {
+          "word": "registers",
+          "start": 233.54,
+          "end": 234.06
+        }
+      ]
+    },
+    {
+      "start": 234.06,
+      "end": 235.56,
+      "text": "takes one clock cycle.",
+      "words": [
+        {
+          "word": "takes",
+          "start": 234.06,
+          "end": 234.42
+        },
+        {
+          "word": "one",
+          "start": 234.42,
+          "end": 234.86
+        },
+        {
+          "word": "clock",
+          "start": 234.86,
+          "end": 235.16
+        },
+        {
+          "word": "cycle.",
+          "start": 235.16,
+          "end": 235.56
+        }
+      ]
+    },
+    {
+      "start": 236.06,
+      "end": 238.9,
+      "text": "Writing data back out to memory is far more expensive.",
+      "words": [
+        {
+          "word": "Writing",
+          "start": 236.06,
+          "end": 236.24
+        },
+        {
+          "word": "data",
+          "start": 236.24,
+          "end": 236.5
+        },
+        {
+          "word": "back",
+          "start": 236.5,
+          "end": 236.74
+        },
+        {
+          "word": "out",
+          "start": 236.74,
+          "end": 236.98
+        },
+        {
+          "word": "to",
+          "start": 236.98,
+          "end": 237.12
+        },
+        {
+          "word": "memory",
+          "start": 237.12,
+          "end": 237.46
+        },
+        {
+          "word": "is",
+          "start": 237.46,
+          "end": 237.78
+        },
+        {
+          "word": "far",
+          "start": 237.78,
+          "end": 238.16
+        },
+        {
+          "word": "more",
+          "start": 238.16,
+          "end": 238.4
+        },
+        {
+          "word": "expensive.",
+          "start": 238.4,
+          "end": 238.9
+        }
+      ]
+    },
+    {
+      "start": 239.64,
+      "end": 241.86,
+      "text": "MergeSort must write every single element",
+      "words": [
+        {
+          "word": "MergeSort",
+          "start": 239.64,
+          "end": 240.14
+        },
+        {
+          "word": "must",
+          "start": 240.14,
+          "end": 240.34
+        },
+        {
+          "word": "write",
+          "start": 240.34,
+          "end": 240.56
+        },
+        {
+          "word": "every",
+          "start": 240.56,
+          "end": 241.14
+        },
+        {
+          "word": "single",
+          "start": 241.14,
+          "end": 241.54
+        },
+        {
+          "word": "element",
+          "start": 241.54,
+          "end": 241.86
+        }
+      ]
+    },
+    {
+      "start": 241.86,
+      "end": 245.14,
+      "text": "into its auxiliary buffer across all 20 recursion levels,",
+      "words": [
+        {
+          "word": "into",
+          "start": 241.86,
+          "end": 242.16
+        },
+        {
+          "word": "its",
+          "start": 242.16,
+          "end": 242.34
+        },
+        {
+          "word": "auxiliary",
+          "start": 242.34,
+          "end": 242.76
+        },
+        {
+          "word": "buffer",
+          "start": 242.76,
+          "end": 243.14
+        },
+        {
+          "word": "across",
+          "start": 243.14,
+          "end": 243.54
+        },
+        {
+          "word": "all",
+          "start": 243.54,
+          "end": 243.98
+        },
+        {
+          "word": "20",
+          "start": 243.98,
+          "end": 244.36
+        },
+        {
+          "word": "recursion",
+          "start": 244.36,
+          "end": 244.84
+        },
+        {
+          "word": "levels,",
+          "start": 244.84,
+          "end": 245.14
+        }
+      ]
+    },
+    {
+      "start": 245.6,
+      "end": 248.32,
+      "text": "generating 20 to 40 million memory writes.",
+      "words": [
+        {
+          "word": "generating",
+          "start": 245.6,
+          "end": 245.86
+        },
+        {
+          "word": "20",
+          "start": 245.86,
+          "end": 246.48
+        },
+        {
+          "word": "to",
+          "start": 246.48,
+          "end": 246.66
+        },
+        {
+          "word": "40",
+          "start": 246.66,
+          "end": 247.12
+        },
+        {
+          "word": "million",
+          "start": 247.12,
+          "end": 247.6
+        },
+        {
+          "word": "memory",
+          "start": 247.6,
+          "end": 248.0
+        },
+        {
+          "word": "writes.",
+          "start": 248.0,
+          "end": 248.32
+        }
+      ]
+    },
+    {
+      "start": 248.94,
+      "end": 251.26,
+      "text": "QuickSort, using classic core partitioning,",
+      "words": [
+        {
+          "word": "QuickSort,",
+          "start": 248.94,
+          "end": 249.54
+        },
+        {
+          "word": "using",
+          "start": 249.68,
+          "end": 249.88
+        },
+        {
+          "word": "classic",
+          "start": 249.88,
+          "end": 250.26
+        },
+        {
+          "word": "core",
+          "start": 250.26,
+          "end": 250.52
+        },
+        {
+          "word": "partitioning,",
+          "start": 250.52,
+          "end": 251.26
+        }
+      ]
+    },
+    {
+      "start": 251.26,
+      "end": 253.22,
+      "text": "only swaps elements that are actually",
+      "words": [
+        {
+          "word": "only",
+          "start": 251.26,
+          "end": 251.78
+        },
+        {
+          "word": "swaps",
+          "start": 251.78,
+          "end": 252.14
+        },
+        {
+          "word": "elements",
+          "start": 252.14,
+          "end": 252.46
+        },
+        {
+          "word": "that",
+          "start": 252.46,
+          "end": 252.74
+        },
+        {
+          "word": "are",
+          "start": 252.74,
+          "end": 252.84
+        },
+        {
+          "word": "actually",
+          "start": 252.84,
+          "end": 253.22
+        }
+      ]
+    },
+    {
+      "start": 253.22,
+      "end": 254.58,
+      "text": "on the wrong side of the pivot.",
+      "words": [
+        {
+          "word": "on",
+          "start": 253.22,
+          "end": 253.42
+        },
+        {
+          "word": "the",
+          "start": 253.42,
+          "end": 253.54
+        },
+        {
+          "word": "wrong",
+          "start": 253.54,
+          "end": 253.74
+        },
+        {
+          "word": "side",
+          "start": 253.74,
+          "end": 254.08
+        },
+        {
+          "word": "of",
+          "start": 254.08,
+          "end": 254.22
+        },
+        {
+          "word": "the",
+          "start": 254.22,
+          "end": 254.34
+        },
+        {
+          "word": "pivot.",
+          "start": 254.34,
+          "end": 254.58
+        }
+      ]
+    },
+    {
+      "start": 254.94,
+      "end": 257.84,
+      "text": "It averages just 4.6 million swaps.",
+      "words": [
+        {
+          "word": "It",
+          "start": 254.94,
+          "end": 255.24
+        },
+        {
+          "word": "averages",
+          "start": 255.24,
+          "end": 255.68
+        },
+        {
+          "word": "just",
+          "start": 255.68,
+          "end": 255.96
+        },
+        {
+          "word": "4",
+          "start": 255.96,
+          "end": 256.3
+        },
+        {
+          "word": ".6",
+          "start": 256.3,
+          "end": 256.86
+        },
+        {
+          "word": "million",
+          "start": 256.86,
+          "end": 257.26
+        },
+        {
+          "word": "swaps.",
+          "start": 257.26,
+          "end": 257.84
+        }
+      ]
+    },
+    {
+      "start": 258.22,
+      "end": 261.3,
+      "text": "That is up to four times fewer writes to physical memory.",
+      "words": [
+        {
+          "word": "That",
+          "start": 258.22,
+          "end": 258.68
+        },
+        {
+          "word": "is",
+          "start": 258.68,
+          "end": 258.8
+        },
+        {
+          "word": "up",
+          "start": 258.8,
+          "end": 258.92
+        },
+        {
+          "word": "to",
+          "start": 258.92,
+          "end": 259.04
+        },
+        {
+          "word": "four",
+          "start": 259.04,
+          "end": 259.4
+        },
+        {
+          "word": "times",
+          "start": 259.4,
+          "end": 259.74
+        },
+        {
+          "word": "fewer",
+          "start": 259.74,
+          "end": 260.06
+        },
+        {
+          "word": "writes",
+          "start": 260.06,
+          "end": 260.34
+        },
+        {
+          "word": "to",
+          "start": 260.34,
+          "end": 260.6
+        },
+        {
+          "word": "physical",
+          "start": 260.6,
+          "end": 260.9
+        },
+        {
+          "word": "memory.",
+          "start": 260.9,
+          "end": 261.3
+        }
+      ]
+    },
+    {
+      "start": 261.88,
+      "end": 263.1,
+      "text": "Comparing numbers is cheap.",
+      "words": [
+        {
+          "word": "Comparing",
+          "start": 261.88,
+          "end": 262.22
+        },
+        {
+          "word": "numbers",
+          "start": 262.22,
+          "end": 262.54
+        },
+        {
+          "word": "is",
+          "start": 262.54,
+          "end": 262.8
+        },
+        {
+          "word": "cheap.",
+          "start": 262.8,
+          "end": 263.1
+        }
+      ]
+    },
+    {
+      "start": 263.64,
+      "end": 265.66,
+      "text": "Moving physical bytes is expensive.",
+      "words": [
+        {
+          "word": "Moving",
+          "start": 263.64,
+          "end": 263.86
+        },
+        {
+          "word": "physical",
+          "start": 263.86,
+          "end": 264.34
+        },
+        {
+          "word": "bytes",
+          "start": 264.34,
+          "end": 264.6
+        },
+        {
+          "word": "is",
+          "start": 264.6,
+          "end": 265.12
+        },
+        {
+          "word": "expensive.",
+          "start": 265.12,
+          "end": 265.66
+        }
+      ]
+    },
+    {
+      "start": 266.36,
+      "end": 268.52,
+      "text": "However, QuickSort has a famous weakness.",
+      "words": [
+        {
+          "word": "However,",
+          "start": 266.36,
+          "end": 266.66
+        },
+        {
+          "word": "QuickSort",
+          "start": 267.08,
+          "end": 267.38
+        },
+        {
+          "word": "has",
+          "start": 267.38,
+          "end": 267.6
+        },
+        {
+          "word": "a",
+          "start": 267.6,
+          "end": 267.72
+        },
+        {
+          "word": "famous",
+          "start": 267.72,
+          "end": 268.1
+        },
+        {
+          "word": "weakness.",
+          "start": 268.1,
+          "end": 268.52
+        }
+      ]
+    },
+    {
+      "start": 269.06,
+      "end": 271.44,
+      "text": "If a naive implementation picks the first element",
+      "words": [
+        {
+          "word": "If",
+          "start": 269.06,
+          "end": 269.28
+        },
+        {
+          "word": "a",
+          "start": 269.28,
+          "end": 269.36
+        },
+        {
+          "word": "naive",
+          "start": 269.36,
+          "end": 269.56
+        },
+        {
+          "word": "implementation",
+          "start": 269.56,
+          "end": 270.14
+        },
+        {
+          "word": "picks",
+          "start": 270.14,
+          "end": 270.56
+        },
+        {
+          "word": "the",
+          "start": 270.56,
+          "end": 270.76
+        },
+        {
+          "word": "first",
+          "start": 270.76,
+          "end": 271.06
+        },
+        {
+          "word": "element",
+          "start": 271.06,
+          "end": 271.44
+        }
+      ]
+    },
+    {
+      "start": 271.44,
+      "end": 273.56,
+      "text": "as a pivot on an already sorted array,",
+      "words": [
+        {
+          "word": "as",
+          "start": 271.44,
+          "end": 271.66
+        },
+        {
+          "word": "a",
+          "start": 271.66,
+          "end": 271.78
+        },
+        {
+          "word": "pivot",
+          "start": 271.78,
+          "end": 272.0
+        },
+        {
+          "word": "on",
+          "start": 272.0,
+          "end": 272.24
+        },
+        {
+          "word": "an",
+          "start": 272.24,
+          "end": 272.4
+        },
+        {
+          "word": "already",
+          "start": 272.4,
+          "end": 272.82
+        },
+        {
+          "word": "sorted",
+          "start": 272.82,
+          "end": 273.24
+        },
+        {
+          "word": "array,",
+          "start": 273.24,
+          "end": 273.56
+        }
+      ]
+    },
+    {
+      "start": 274.04,
+      "end": 275.56,
+      "text": "its partitioning tree collapses.",
+      "words": [
+        {
+          "word": "its",
+          "start": 274.04,
+          "end": 274.16
+        },
+        {
+          "word": "partitioning",
+          "start": 274.16,
+          "end": 274.84
+        },
+        {
+          "word": "tree",
+          "start": 274.84,
+          "end": 274.96
+        },
+        {
+          "word": "collapses.",
+          "start": 274.96,
+          "end": 275.56
+        }
+      ]
+    },
+    {
+      "start": 276.32,
+      "end": 278.3,
+      "text": "RecursionDeft hits one million frames,",
+      "words": [
+        {
+          "word": "RecursionDeft",
+          "start": 276.32,
+          "end": 276.96
+        },
+        {
+          "word": "hits",
+          "start": 276.96,
+          "end": 277.12
+        },
+        {
+          "word": "one",
+          "start": 277.12,
+          "end": 277.46
+        },
+        {
+          "word": "million",
+          "start": 277.46,
+          "end": 277.9
+        },
+        {
+          "word": "frames,",
+          "start": 277.9,
+          "end": 278.3
+        }
+      ]
+    },
+    {
+      "start": 278.9,
+      "end": 281.5,
+      "text": "total comparison skyrocket to 500 billion",
+      "words": [
+        {
+          "word": "total",
+          "start": 278.64,
+          "end": 279.04
+        },
+        {
+          "word": "comparison",
+          "start": 279.04,
+          "end": 279.56
+        },
+        {
+          "word": "skyrocket",
+          "start": 279.56,
+          "end": 280.22
+        },
+        {
+          "word": "to",
+          "start": 280.22,
+          "end": 280.42
+        },
+        {
+          "word": "500",
+          "start": 280.42,
+          "end": 280.96
+        },
+        {
+          "word": "billion",
+          "start": 280.96,
+          "end": 281.5
+        }
+      ]
+    },
+    {
+      "start": 281.5,
+      "end": 283.86,
+      "text": "in your program crashes from stack overflow.",
+      "words": [
+        {
+          "word": "in",
+          "start": 281.5,
+          "end": 281.98
+        },
+        {
+          "word": "your",
+          "start": 281.98,
+          "end": 282.08
+        },
+        {
+          "word": "program",
+          "start": 282.08,
+          "end": 282.44
+        },
+        {
+          "word": "crashes",
+          "start": 282.44,
+          "end": 282.88
+        },
+        {
+          "word": "from",
+          "start": 282.88,
+          "end": 283.14
+        },
+        {
+          "word": "stack",
+          "start": 283.14,
+          "end": 283.44
+        },
+        {
+          "word": "overflow.",
+          "start": 283.44,
+          "end": 283.86
+        }
+      ]
+    },
+    {
+      "start": 284.42,
+      "end": 286.46,
+      "text": "That is why production language libraries",
+      "words": [
+        {
+          "word": "That",
+          "start": 284.42,
+          "end": 284.84
+        },
+        {
+          "word": "is",
+          "start": 284.84,
+          "end": 284.98
+        },
+        {
+          "word": "why",
+          "start": 284.98,
+          "end": 285.12
+        },
+        {
+          "word": "production",
+          "start": 285.12,
+          "end": 285.48
+        },
+        {
+          "word": "language",
+          "start": 285.48,
+          "end": 285.9
+        },
+        {
+          "word": "libraries",
+          "start": 285.9,
+          "end": 286.46
+        }
+      ]
+    },
+    {
+      "start": 286.46,
+      "end": 288.36,
+      "text": "rarely use textbook algorithms.",
+      "words": [
+        {
+          "word": "rarely",
+          "start": 286.46,
+          "end": 287.0
+        },
+        {
+          "word": "use",
+          "start": 287.0,
+          "end": 287.4
+        },
+        {
+          "word": "textbook",
+          "start": 287.4,
+          "end": 287.78
+        },
+        {
+          "word": "algorithms.",
+          "start": 287.78,
+          "end": 288.36
+        }
+      ]
+    },
+    {
+      "start": 288.98,
+      "end": 291.04,
+      "text": "C++ uses intro sort,",
+      "words": [
+        {
+          "word": "C++",
+          "start": 288.98,
+          "end": 289.48
+        },
+        {
+          "word": "uses",
+          "start": 289.48,
+          "end": 290.16
+        },
+        {
+          "word": "intro",
+          "start": 290.16,
+          "end": 290.68
+        },
+        {
+          "word": "sort,",
+          "start": 290.68,
+          "end": 291.04
+        }
+      ]
+    },
+    {
+      "start": 291.44,
+      "end": 294.24,
+      "text": "a hybrid that begins with QuickSort for raw speed,",
+      "words": [
+        {
+          "word": "a",
+          "start": 291.44,
+          "end": 291.64
+        },
+        {
+          "word": "hybrid",
+          "start": 291.64,
+          "end": 292.0
+        },
+        {
+          "word": "that",
+          "start": 292.0,
+          "end": 292.2
+        },
+        {
+          "word": "begins",
+          "start": 292.2,
+          "end": 292.48
+        },
+        {
+          "word": "with",
+          "start": 292.48,
+          "end": 292.72
+        },
+        {
+          "word": "QuickSort",
+          "start": 292.72,
+          "end": 293.28
+        },
+        {
+          "word": "for",
+          "start": 293.28,
+          "end": 293.52
+        },
+        {
+          "word": "raw",
+          "start": 293.52,
+          "end": 293.78
+        },
+        {
+          "word": "speed,",
+          "start": 293.78,
+          "end": 294.24
+        }
+      ]
+    },
+    {
+      "start": 294.9,
+      "end": 296.38,
+      "text": "monitors recursionDeft",
+      "words": [
+        {
+          "word": "monitors",
+          "start": 294.9,
+          "end": 295.22
+        },
+        {
+          "word": "recursionDeft",
+          "start": 295.22,
+          "end": 296.38
+        }
+      ]
+    },
+    {
+      "start": 296.38,
+      "end": 298.7,
+      "text": "and automatically switches to heapSort",
+      "words": [
+        {
+          "word": "and",
+          "start": 296.38,
+          "end": 296.8
+        },
+        {
+          "word": "automatically",
+          "start": 296.8,
+          "end": 297.3
+        },
+        {
+          "word": "switches",
+          "start": 297.3,
+          "end": 297.8
+        },
+        {
+          "word": "to",
+          "start": 297.8,
+          "end": 298.08
+        },
+        {
+          "word": "heapSort",
+          "start": 298.08,
+          "end": 298.7
+        }
+      ]
+    },
+    {
+      "start": 298.7,
+      "end": 300.7,
+      "text": "if it detects an adversarial pattern,",
+      "words": [
+        {
+          "word": "if",
+          "start": 298.7,
+          "end": 298.96
+        },
+        {
+          "word": "it",
+          "start": 298.96,
+          "end": 299.04
+        },
+        {
+          "word": "detects",
+          "start": 299.04,
+          "end": 299.42
+        },
+        {
+          "word": "an",
+          "start": 299.42,
+          "end": 299.52
+        },
+        {
+          "word": "adversarial",
+          "start": 299.52,
+          "end": 300.24
+        },
+        {
+          "word": "pattern,",
+          "start": 300.24,
+          "end": 300.7
+        }
+      ]
+    },
+    {
+      "start": 301.12,
+      "end": 303.92,
+      "text": "guaranteeing O and logN worst-case safety.",
+      "words": [
+        {
+          "word": "guaranteeing",
+          "start": 301.12,
+          "end": 301.84
+        },
+        {
+          "word": "O",
+          "start": 301.84,
+          "end": 302.04
+        },
+        {
+          "word": "and",
+          "start": 302.04,
+          "end": 302.36
+        },
+        {
+          "word": "logN",
+          "start": 302.36,
+          "end": 302.9
+        },
+        {
+          "word": "worst",
+          "start": 302.9,
+          "end": 303.26
+        },
+        {
+          "word": "-case",
+          "start": 303.26,
+          "end": 303.44
+        },
+        {
+          "word": "safety.",
+          "start": 303.44,
+          "end": 303.92
+        }
+      ]
+    },
+    {
+      "start": 304.1,
+      "end": 306.68,
+      "text": "Read the narration below with this delivery style,",
+      "words": [
+        {
+          "word": "Read",
+          "start": 304.1,
+          "end": 304.24
+        },
+        {
+          "word": "the",
+          "start": 304.24,
+          "end": 304.46
+        },
+        {
+          "word": "narration",
+          "start": 304.46,
+          "end": 304.82
+        },
+        {
+          "word": "below",
+          "start": 304.82,
+          "end": 305.26
+        },
+        {
+          "word": "with",
+          "start": 305.26,
+          "end": 305.58
+        },
+        {
+          "word": "this",
+          "start": 305.58,
+          "end": 305.8
+        },
+        {
+          "word": "delivery",
+          "start": 305.8,
+          "end": 306.12
+        },
+        {
+          "word": "style,",
+          "start": 306.12,
+          "end": 306.68
+        }
+      ]
+    },
+    {
+      "start": 306.68,
+      "end": 308.46,
+      "text": "emotion and natural pacing.",
+      "words": [
+        {
+          "word": "emotion",
+          "start": 306.68,
+          "end": 307.28
+        },
+        {
+          "word": "and",
+          "start": 307.28,
+          "end": 307.7
+        },
+        {
+          "word": "natural",
+          "start": 307.7,
+          "end": 308.08
+        },
+        {
+          "word": "pacing.",
+          "start": 308.08,
+          "end": 308.46
+        }
+      ]
+    },
+    {
+      "start": 308.88,
+      "end": 310.38,
+      "text": "Do not speak these instructions allowed,",
+      "words": [
+        {
+          "word": "Do",
+          "start": 308.88,
+          "end": 308.96
+        },
+        {
+          "word": "not",
+          "start": 308.96,
+          "end": 309.14
+        },
+        {
+          "word": "speak",
+          "start": 309.14,
+          "end": 309.36
+        },
+        {
+          "word": "these",
+          "start": 309.36,
+          "end": 309.6
+        },
+        {
+          "word": "instructions",
+          "start": 309.6,
+          "end": 310.04
+        },
+        {
+          "word": "allowed,",
+          "start": 310.04,
+          "end": 310.38
+        }
+      ]
+    },
+    {
+      "start": 310.64,
+      "end": 312.12,
+      "text": "only speak the narration text.",
+      "words": [
+        {
+          "word": "only",
+          "start": 310.64,
+          "end": 310.9
+        },
+        {
+          "word": "speak",
+          "start": 310.9,
+          "end": 311.16
+        },
+        {
+          "word": "the",
+          "start": 311.16,
+          "end": 311.32
+        },
+        {
+          "word": "narration",
+          "start": 311.32,
+          "end": 311.58
+        },
+        {
+          "word": "text.",
+          "start": 311.58,
+          "end": 312.12
+        }
+      ]
+    },
+    {
+      "start": 313.88,
+      "end": 315.98,
+      "text": "Python and Java use TimSort,",
+      "words": [
+        {
+          "word": "Python",
+          "start": 313.88,
+          "end": 314.18
+        },
+        {
+          "word": "and",
+          "start": 314.18,
+          "end": 314.5
+        },
+        {
+          "word": "Java",
+          "start": 314.5,
+          "end": 314.84
+        },
+        {
+          "word": "use",
+          "start": 314.84,
+          "end": 315.4
+        },
+        {
+          "word": "TimSort,",
+          "start": 315.4,
+          "end": 315.98
+        }
+      ]
+    },
+    {
+      "start": 316.24,
+      "end": 319.0,
+      "text": "a heavily optimized adaptive mergeSort.",
+      "words": [
+        {
+          "word": "a",
+          "start": 316.24,
+          "end": 316.58
+        },
+        {
+          "word": "heavily",
+          "start": 316.58,
+          "end": 316.96
+        },
+        {
+          "word": "optimized",
+          "start": 316.96,
+          "end": 317.62
+        },
+        {
+          "word": "adaptive",
+          "start": 317.62,
+          "end": 318.28
+        },
+        {
+          "word": "mergeSort.",
+          "start": 318.28,
+          "end": 319.0
+        }
+      ]
+    },
+    {
+      "start": 319.74,
+      "end": 322.12,
+      "text": "TimSort scans data for already sorted runs,",
+      "words": [
+        {
+          "word": "TimSort",
+          "start": 319.74,
+          "end": 320.16
+        },
+        {
+          "word": "scans",
+          "start": 320.16,
+          "end": 320.5
+        },
+        {
+          "word": "data",
+          "start": 320.5,
+          "end": 320.9
+        },
+        {
+          "word": "for",
+          "start": 320.9,
+          "end": 321.08
+        },
+        {
+          "word": "already",
+          "start": 321.08,
+          "end": 321.46
+        },
+        {
+          "word": "sorted",
+          "start": 321.46,
+          "end": 321.78
+        },
+        {
+          "word": "runs,",
+          "start": 321.78,
+          "end": 322.12
+        }
+      ]
+    },
+    {
+      "start": 322.6,
+      "end": 324.56,
+      "text": "uses insertionSort on tiny blocks",
+      "words": [
+        {
+          "word": "uses",
+          "start": 322.6,
+          "end": 322.84
+        },
+        {
+          "word": "insertionSort",
+          "start": 322.84,
+          "end": 323.76
+        },
+        {
+          "word": "on",
+          "start": 323.76,
+          "end": 323.94
+        },
+        {
+          "word": "tiny",
+          "start": 323.94,
+          "end": 324.24
+        },
+        {
+          "word": "blocks",
+          "start": 324.24,
+          "end": 324.56
+        }
+      ]
+    },
+    {
+      "start": 325.16,
+      "end": 326.38,
+      "text": "and merges them efficiently.",
+      "words": [
+        {
+          "word": "and",
+          "start": 324.98,
+          "end": 325.34
+        },
+        {
+          "word": "merges",
+          "start": 325.34,
+          "end": 325.7
+        },
+        {
+          "word": "them",
+          "start": 325.7,
+          "end": 325.86
+        },
+        {
+          "word": "efficiently.",
+          "start": 325.86,
+          "end": 326.38
+        }
+      ]
+    },
+    {
+      "start": 327.08,
+      "end": 329.04,
+      "text": "On real-world data with existing order,",
+      "words": [
+        {
+          "word": "On",
+          "start": 327.08,
+          "end": 327.28
+        },
+        {
+          "word": "real",
+          "start": 327.28,
+          "end": 327.52
+        },
+        {
+          "word": "-world",
+          "start": 327.52,
+          "end": 327.76
+        },
+        {
+          "word": "data",
+          "start": 327.76,
+          "end": 328.08
+        },
+        {
+          "word": "with",
+          "start": 328.08,
+          "end": 328.3
+        },
+        {
+          "word": "existing",
+          "start": 328.3,
+          "end": 328.66
+        },
+        {
+          "word": "order,",
+          "start": 328.66,
+          "end": 329.04
+        }
+      ]
+    },
+    {
+      "start": 329.58,
+      "end": 332.14,
+      "text": "TimSort operates in linear O and time",
+      "words": [
+        {
+          "word": "TimSort",
+          "start": 329.58,
+          "end": 329.94
+        },
+        {
+          "word": "operates",
+          "start": 329.94,
+          "end": 330.44
+        },
+        {
+          "word": "in",
+          "start": 330.44,
+          "end": 330.7
+        },
+        {
+          "word": "linear",
+          "start": 330.7,
+          "end": 331.04
+        },
+        {
+          "word": "O",
+          "start": 331.04,
+          "end": 331.4
+        },
+        {
+          "word": "and",
+          "start": 331.4,
+          "end": 331.74
+        },
+        {
+          "word": "time",
+          "start": 331.74,
+          "end": 332.14
+        }
+      ]
+    },
+    {
+      "start": 332.14,
+      "end": 333.76,
+      "text": "while guaranteeing stability.",
+      "words": [
+        {
+          "word": "while",
+          "start": 332.14,
+          "end": 332.52
+        },
+        {
+          "word": "guaranteeing",
+          "start": 332.52,
+          "end": 333.3
+        },
+        {
+          "word": "stability.",
+          "start": 333.3,
+          "end": 333.76
+        }
+      ]
+    },
+    {
+      "start": 334.94,
+      "end": 338.1,
+      "text": "Sorting one million numbers teaches us a vital lesson.",
+      "words": [
+        {
+          "word": "Sorting",
+          "start": 334.94,
+          "end": 335.68
+        },
+        {
+          "word": "one",
+          "start": 335.68,
+          "end": 335.96
+        },
+        {
+          "word": "million",
+          "start": 335.96,
+          "end": 336.28
+        },
+        {
+          "word": "numbers",
+          "start": 336.28,
+          "end": 336.66
+        },
+        {
+          "word": "teaches",
+          "start": 336.66,
+          "end": 337.12
+        },
+        {
+          "word": "us",
+          "start": 337.12,
+          "end": 337.32
+        },
+        {
+          "word": "a",
+          "start": 337.32,
+          "end": 337.44
+        },
+        {
+          "word": "vital",
+          "start": 337.44,
+          "end": 337.72
+        },
+        {
+          "word": "lesson.",
+          "start": 337.72,
+          "end": 338.1
+        }
+      ]
+    },
+    {
+      "start": 338.72,
+      "end": 342.02,
+      "text": "Computational speed is never determined by big O notation alone.",
+      "words": [
+        {
+          "word": "Computational",
+          "start": 338.72,
+          "end": 339.3
+        },
+        {
+          "word": "speed",
+          "start": 339.3,
+          "end": 339.58
+        },
+        {
+          "word": "is",
+          "start": 339.58,
+          "end": 339.78
+        },
+        {
+          "word": "never",
+          "start": 339.78,
+          "end": 340.04
+        },
+        {
+          "word": "determined",
+          "start": 340.04,
+          "end": 340.4
+        },
+        {
+          "word": "by",
+          "start": 340.4,
+          "end": 340.62
+        },
+        {
+          "word": "big",
+          "start": 340.62,
+          "end": 340.88
+        },
+        {
+          "word": "O",
+          "start": 340.88,
+          "end": 341.14
+        },
+        {
+          "word": "notation",
+          "start": 341.14,
+          "end": 341.6
+        },
+        {
+          "word": "alone.",
+          "start": 341.6,
+          "end": 342.02
+        }
+      ]
+    },
+    {
+      "start": 342.62,
+      "end": 344.68,
+      "text": "The true winner emerges at the intersection",
+      "words": [
+        {
+          "word": "The",
+          "start": 342.62,
+          "end": 342.82
+        },
+        {
+          "word": "true",
+          "start": 342.82,
+          "end": 343.12
+        },
+        {
+          "word": "winner",
+          "start": 343.12,
+          "end": 343.4
+        },
+        {
+          "word": "emerges",
+          "start": 343.4,
+          "end": 343.84
+        },
+        {
+          "word": "at",
+          "start": 343.84,
+          "end": 344.04
+        },
+        {
+          "word": "the",
+          "start": 344.04,
+          "end": 344.14
+        },
+        {
+          "word": "intersection",
+          "start": 344.14,
+          "end": 344.68
+        }
+      ]
+    },
+    {
+      "start": 344.68,
+      "end": 347.58,
+      "text": "of mathematical bounds, algorithm design",
+      "words": [
+        {
+          "word": "of",
+          "start": 344.68,
+          "end": 345.1
+        },
+        {
+          "word": "mathematical",
+          "start": 345.1,
+          "end": 345.58
+        },
+        {
+          "word": "bounds,",
+          "start": 345.58,
+          "end": 346.16
+        },
+        {
+          "word": "algorithm",
+          "start": 346.74,
+          "end": 347.08
+        },
+        {
+          "word": "design",
+          "start": 347.08,
+          "end": 347.58
+        }
+      ]
+    },
+    {
+      "start": 347.58,
+      "end": 350.46,
+      "text": "and the physical reality of computer hardware.",
+      "words": [
+        {
+          "word": "and",
+          "start": 347.58,
+          "end": 348.2
+        },
+        {
+          "word": "the",
+          "start": 348.2,
+          "end": 348.36
+        },
+        {
+          "word": "physical",
+          "start": 348.36,
+          "end": 348.8
+        },
+        {
+          "word": "reality",
+          "start": 348.8,
+          "end": 349.4
+        },
+        {
+          "word": "of",
+          "start": 349.4,
+          "end": 349.66
+        },
+        {
+          "word": "computer",
+          "start": 349.66,
+          "end": 350.06
+        },
+        {
+          "word": "hardware.",
+          "start": 350.06,
+          "end": 350.46
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+file '/__w/manim-automation-repo/manim-automation-repo/projects/sorting-algorithms-race/work/tts_chunks/tts_001.wav'
+file '/__w/manim-automation-repo/manim-automation-repo/projects/sorting-algorithms-race/work/tts_chunks/tts_002.wav'
+file '/__w/manim-automation-repo/manim-automation-repo/projects/sorting-algorithms-race/work/tts_chunks/tts_003.wav'
+file '/__w/manim-automation-repo/manim-automation-repo/projects/sorting-algorithms-race/work/tts_chunks/tts_004.wav'

@@ -1,0 +1,19 @@
+{
+  "direction": "technical_cyber_dark",
+  "background": "#0A0D14",
+  "primary_ink": "#F8FAFC",
+  "secondary_ink": "#94A3B8",
+  "grid_muted": "#1E293B",
+  "accent_primary": "#38BDF8",
+  "accent_positive": "#10B981",
+  "accent_negative": "#EF4444",
+  "accent_highlight": "#F59E0B",
+  "font_sans": "sans-serif",
+  "font_mono": "monospace",
+  "sizes": {
+    "title": 42,
+    "label": 28,
+    "annotation": 20,
+    "hero_number": 58
+  }
+}

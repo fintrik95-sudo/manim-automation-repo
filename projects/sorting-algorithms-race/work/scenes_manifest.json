@@ -1,0 +1,67 @@
+{
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "class_name": "Scene01",
+      "start_sec": 0.0,
+      "end_sec": 35.5,
+      "target_duration": 35.5
+    },
+    {
+      "scene_id": "scene_02",
+      "class_name": "Scene02",
+      "start_sec": 35.5,
+      "end_sec": 65.0,
+      "target_duration": 29.5
+    },
+    {
+      "scene_id": "scene_03",
+      "class_name": "Scene03",
+      "start_sec": 65.0,
+      "end_sec": 102.5,
+      "target_duration": 37.5
+    },
+    {
+      "scene_id": "scene_04",
+      "class_name": "Scene04",
+      "start_sec": 102.5,
+      "end_sec": 141.0,
+      "target_duration": 38.5
+    },
+    {
+      "scene_id": "scene_05",
+      "class_name": "Scene05",
+      "start_sec": 141.0,
+      "end_sec": 184.0,
+      "target_duration": 43.0
+    },
+    {
+      "scene_id": "scene_06",
+      "class_name": "Scene06",
+      "start_sec": 184.0,
+      "end_sec": 228.0,
+      "target_duration": 44.0
+    },
+    {
+      "scene_id": "scene_07",
+      "class_name": "Scene07",
+      "start_sec": 228.0,
+      "end_sec": 266.0,
+      "target_duration": 38.0
+    },
+    {
+      "scene_id": "scene_08",
+      "class_name": "Scene08",
+      "start_sec": 266.0,
+      "end_sec": 304.0,
+      "target_duration": 38.0
+    },
+    {
+      "scene_id": "scene_09",
+      "class_name": "Scene09",
+      "start_sec": 304.0,
+      "end_sec": 350.6,
+      "target_duration": 46.6
+    }
+  ]
+}

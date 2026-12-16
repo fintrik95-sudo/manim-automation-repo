@@ -10,7 +10,17 @@
   },
   "ambiguous_files": [],
   "needs_antigravity_routing": false,
-  "next_stage": "voice",
-  "pending_scenes": [],
-  "matrix_json": "[]"
+  "next_stage": "render",
+  "pending_scenes": [
+    "scene_01",
+    "scene_02",
+    "scene_03",
+    "scene_04",
+    "scene_05",
+    "scene_06",
+    "scene_07",
+    "scene_08",
+    "scene_09"
+  ],
+  "matrix_json": "[\"scene_01\", \"scene_02\", \"scene_03\", \"scene_04\", \"scene_05\", \"scene_06\", \"scene_07\", \"scene_08\", \"scene_09\"]"
 }
