@@ -139,10 +139,17 @@ def import_user_script_to_work(inputs: dict[str, list[str]], project_dir: Path) 
         if p.exists() and p.suffix.lower() == ".json":
             try:
                 parsed = json.loads(p.read_text(encoding="utf-8", errors="replace"))
-                if isinstance(parsed, dict) and "segments" in parsed:
+                if isinstance(parsed, dict) and ("segments" in parsed or "scenes" in parsed):
+                    if "segments" not in parsed and isinstance(parsed.get("scenes"), list):
+                        parsed = {"title": parsed.get("title", project_dir.name), "language": parsed.get("language", "auto"), "segments": parsed["scenes"]}
                     out_path.write_text(json.dumps(parsed, indent=2, ensure_ascii=False), encoding="utf-8")
                     if not notes_path.exists():
                         notes_path.write_text("Script JSON imported cleanly from input/script/.\n", encoding="utf-8")
+                    return True
+                if isinstance(parsed, dict) and isinstance(parsed.get("narration") or parsed.get("text"), str):
+                    raw_nar = str(parsed.get("narration") or parsed.get("text")).strip()
+                    wrapped = {"title": parsed.get("title", project_dir.name), "language": "auto", "segments": [{"id": "seg_01", "spoken": raw_nar, "voice_hint": "natural, clear pacing", "visual_note": ""}]}
+                    out_path.write_text(json.dumps(wrapped, indent=2, ensure_ascii=False), encoding="utf-8")
                     return True
                 if isinstance(parsed, list):
                     wrapped = {"language": "auto", "segments": parsed}

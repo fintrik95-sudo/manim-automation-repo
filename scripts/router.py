@@ -78,7 +78,18 @@ def scan_inputs(project_dir: Path) -> dict[str, Any]:
             elif ext in ASSET_EXTS - AUDIO_EXTS:
                 found["assets"].append(str(p))
             elif ext in TEXT_EXTS:
-                # Deterministic heuristic by content length/structure
+                low_name = p.name.lower()
+                if "script" in low_name:
+                    found["script"].append(str(p))
+                    continue
+                if "research" in low_name:
+                    found["research"].append(str(p))
+                    continue
+                if "topic" in low_name:
+                    found["topic"].append(str(p))
+                    continue
+
+                # Deterministic heuristic by content length/structure for generic filenames
                 try:
                     txt = extract_text(p)
                 except Exception:
