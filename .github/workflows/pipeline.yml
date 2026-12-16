@@ -1,4 +1,5 @@
 name: Universal Video Automation Pipeline
+run-name: "Video Pipeline: ${{ inputs.topic_name || 'run' }}"
 
 on:
   workflow_dispatch:
