@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "topic": [
+      "/__w/manim-automation-repo/manim-automation-repo/projects/sorting-algorithms-race/input/topic.txt"
+    ],
+    "research": [],
+    "script": [],
+    "voice": [],
+    "assets": []
+  },
+  "ambiguous_files": [],
+  "needs_antigravity_routing": false,
+  "next_stage": "voice",
+  "pending_scenes": [],
+  "matrix_json": "[]"
+}

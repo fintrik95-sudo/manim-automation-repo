@@ -1,0 +1,109 @@
+{
+  "title": "Sorting 1 Million Numbers: The Counterintuitive Physics of QuickSort vs Merge Sort",
+  "language": "English",
+  "summary_notes": "Explainer video script analyzing Bubble Sort, Merge Sort, and QuickSort on 1,000,000 numbers. Covers O(N^2) vs O(N log N) scaling, information-theoretic bounds, CPU cache locality, data movement costs, and hybrid algorithms like Introsort and Timsort.",
+  "segments": [
+    {
+      "id": "seg_01",
+      "spoken": "At thirty-two numbers, every sorting algorithm feels instantaneous. Bubble Sort, Merge Sort, QuickSort—blink and you miss them. But scale up to one million items, and a massive rift opens between theoretical mathematics and physical hardware.",
+      "voice_hint": "Engaging, hook-driven tone. High energy. Energetic build-up with a brief pause before 'a massive rift'.",
+      "visual_note": "Three side-by-side vertical rainbow bar charts displaying N=32 elements. All three sort in fast parallel motion to a fully ordered rainbow spectrum."
+    },
+    {
+      "id": "seg_02",
+      "spoken": "To understand why the gap explodes, we first have to look at how these algorithms move data. Bubble Sort only compares immediate neighbors. Large values zip to the right in a single pass. But small values near the back—the turtles—can only crawl left one single slot per pass. If a tiny value starts at index nine hundred ninety-nine thousand, it forces almost one million full sweeps across the entire dataset.",
+      "voice_hint": "Explanatory, intuitive tone. Emphasize 'turtles' with a touch of irony. Clear pacing.",
+      "visual_note": "Zoomed micro view (N=32) of Bubble Sort. Highlighted pair bracket moves left to right. A tall purple bar moves quickly right, while a tiny red bar creeps left one step per pass."
+    },
+    {
+      "id": "seg_03",
+      "spoken": "Merge Sort avoids this local vision entirely. It recursively splits the list down the middle until every piece has a length of one, then zippers sorted sub-arrays back together. QuickSort takes a different approach: it picks a pivot value and swaps items on the wrong side of that threshold across vast distances in single leaps.",
+      "voice_hint": "Rhythmic, comparative delivery. Clear contrast between divide-and-conquer vs pivot-based leaps.",
+      "visual_note": "Split screen. Left: Merge Sort breaking array into halves and zipping sub-rainbows upward. Right: QuickSort projecting a white horizontal dashed pivot line and swapping distant warm/cool colored bars."
+    },
+    {
+      "id": "seg_04",
+      "spoken": "When we increase our array size by ten thousand times—from one hundred items to one million—Merge Sort's total work grows by roughly thirty-three thousand times. QuickSort grows by thirty-eight thousand times. But Bubble Sort? Its work explodes by over one hundred million times.",
+      "voice_hint": "Dramatic tone shift. Precise numerical emphasis. Pause slightly after key figures for dramatic weight.",
+      "visual_note": "Manim mathematical callout displaying the N=100 to N=1,000,000 jump. Function plots for O(N^2) vs O(N log N) shoot upward, with O(N^2) blasting off the top edge."
+    },
+    {
+      "id": "seg_05",
+      "spoken": "At one million numbers, Bubble Sort must perform nearly five hundred billion comparisons. Even with an early-exit flag, random data forces it to complete ninety-nine point eight percent of all passes. In pure Python, Bubble Sort takes over ten hours. In compiled C, it still takes up to twenty-five minutes.",
+      "voice_hint": "Awe-filled, emphatic delivery. Emphasize 'five hundred billion' and 'ten hours'.",
+      "visual_note": "Graphic showing 499,999,500,000 comparisons formula alongside wall-clock timers comparing C++ vs Python execution times."
+    },
+    {
+      "id": "seg_06",
+      "spoken": "To grasp the sheer scale of five hundred billion operations: if Merge Sort's eighteen point seven million comparisons spanned ten pixels, QuickSort would take thirteen pixels—while Bubble Sort would stretch for two hundred sixty-seven thousand pixels, crossing nearly one hundred forty High Definition monitors lined up edge to edge.",
+      "voice_hint": "Astonished scale comparison. Paced acceleration, ending with strong emphasis on 'one hundred forty High Definition monitors'.",
+      "visual_note": "Camera zooms out rapidly on a horizontal scale axis. Merge Sort (10px) and QuickSort (13.3px) sit tiny on the left, while Bubble Sort's red bar rockets off screen past animated monitor outlines."
+    },
+    {
+      "id": "seg_07",
+      "spoken": "Meanwhile, Merge Sort and QuickSort finish sorting one million numbers in under a tenth of a second. But here is the central plot twist. Information theory proves that any comparison sort on one million unique items requires at least eighteen point forty-nine million comparisons to resolve all possible orderings.",
+      "voice_hint": "Intriguing, mystery-building tone. Clear academic precision on the information-theoretic limit.",
+      "visual_note": "Formula card pops up: Stirling approximation ceil(log2(N!)) approx 18,488,885 comparisons. Highlighting the theoretical minimum line."
+    },
+    {
+      "id": "seg_08",
+      "spoken": "Merge Sort executes about eighteen point seven million comparisons—sitting within two point five percent of the absolute theoretical limit. QuickSort makes roughly twenty-four point eight million comparisons—about thirty-two percent more work than Merge Sort. Yet, in real-world wall-clock speed races in memory, QuickSort almost always wins. Why does the algorithm doing far more math finish first?",
+      "voice_hint": "Curious, paradoxical question pose. Build suspense before delivering the hardware explanation.",
+      "visual_note": "Bar graph comparison: Merge Sort (18.7M) vs QuickSort (24.8M). A glowing question mark appears over QuickSort's faster wall-clock time box (50ms vs 80ms)."
+    },
+    {
+      "id": "seg_09",
+      "spoken": "The answer isn't in abstract computer science; it's inside physical silicon. Modern CPUs do not treat all memory equally. They rely on a strict memory hierarchy: Level One and Level Two caches sitting directly on the CPU core operating in one to three nanoseconds, and main system RAM sitting far away, taking up to one hundred nanoseconds per request.",
+      "voice_hint": "Authoritative, hardware-focused transition. Analytical and crisp.",
+      "visual_note": "Diagram of modern CPU chip architecture showing glowing core, L1 cache (32KB), L2 cache (256KB), L3 cache (8MB), and distant main system RAM (4MB array)."
+    },
+    {
+      "id": "seg_10",
+      "spoken": "One million thirty-two-bit integers occupy four megabytes of memory. Merge Sort cannot run in place—it requires a secondary auxiliary buffer, doubling its working set to eight megabytes. Because of this extra footprint, standard top-down merging constantly reads and writes across slower L3 cache and main RAM.",
+      "voice_hint": "Explanatory, focusing on memory footprint mechanics.",
+      "visual_note": "Animation showing Merge Sort's dual array blocks (4MB original + 4MB buffer = 8MB total) overflowing out of L2 cache into L3/RAM blocks."
+    },
+    {
+      "id": "seg_11",
+      "spoken": "QuickSort, on the other hand, operates completely in place. As it partitions the array, sub-problems break down into smaller chunks. After just five split levels, subarrays drop below two hundred fifty-six kilobytes and fit entirely inside super-fast L2 cache. A few levels later, they hit thirty-two kilobytes and live entirely inside L1 cache running at peak clock cycles.",
+      "voice_hint": "Triumphant, revealing tone. Energetic explanation of cache locality.",
+      "visual_note": "QuickSort array splitting into smaller sub-blocks that visually drop down into glowing gold L2 (256KB) and L1 (32KB) cache boxes inside the CPU core."
+    },
+    {
+      "id": "seg_12",
+      "spoken": "There is a second hardware reason: data movement. Comparing two numbers inside CPU registers takes one clock cycle. Writing data back out to memory is far more expensive. Merge Sort must write every single element into its auxiliary buffer across all twenty recursion levels—generating twenty to forty million memory writes.",
+      "voice_hint": "Analytical, emphasis on the cost of writing data versus comparing registers.",
+      "visual_note": "Side-by-side data flow diagram. Left: Merge Sort constantly copying values to and from the buffer (counter: 20M-40M writes)."
+    },
+    {
+      "id": "seg_13",
+      "spoken": "QuickSort using classic Hoare partitioning only swaps elements that are actually on the wrong side of the pivot. It averages just four point six million swaps. That is up to four times fewer writes to physical memory. Comparing numbers is cheap; moving physical bytes is expensive.",
+      "voice_hint": "Punchy delivery. Strong emphasis on key conclusion: 'Comparing numbers is cheap; moving physical bytes is expensive.'",
+      "visual_note": "Right side of diagram: Hoare QuickSort skipping correctly positioned items and performing long-range swaps (counter: ~4.6M swaps / 9.2M writes)."
+    },
+    {
+      "id": "seg_14",
+      "spoken": "However, QuickSort has a famous weakness. If a naive implementation picks the first element as a pivot on an already-sorted array, its partitioning tree collapses. Recursion depth hits one million frames, total comparisons skyrocket to five hundred billion, and your program crashes from stack overflow.",
+      "voice_hint": "Cautionary, dramatic warning tone. Emphasize 'stack overflow' and 'collapses'.",
+      "visual_note": "Unbalanced QuickSort recursion tree cascading straight down in a single line, causing an onscreen Red Warning: O(N^2) Collapse & Call Stack Overflow."
+    },
+    {
+      "id": "seg_15",
+      "spoken": "That is why production language libraries rarely use textbook algorithms. C++ uses Introsort—a hybrid that begins with QuickSort for raw speed, monitors recursion depth, and automatically switches to HeapSort if it detects an adversarial pattern, guaranteeing O(N log N) worst-case safety.",
+      "voice_hint": "Insightful, practical tone. Explaining real-world engineering solutions.",
+      "visual_note": "Flowchart showing C++ std::sort (Introsort): Starts with QuickSort -> Depth threshold monitor -> Switches to HeapSort if depth > 2*log2(N), or Insertion Sort for small subarrays."
+    },
+    {
+      "id": "seg_16",
+      "spoken": "Python and Java use Timsort—a heavily optimized adaptive Merge Sort. Timsort scans data for already-sorted runs, uses Insertion Sort on tiny blocks, and merges them efficiently. On real-world data with existing order, Timsort operates in linear O(N) time while guaranteeing stability.",
+      "voice_hint": "Warm, appreciative tone for clever algorithm design.",
+      "visual_note": "Visual depiction of Python's Timsort scanning an array, identifying pre-sorted contiguous 'runs', and zipping them smoothly."
+    },
+    {
+      "id": "seg_17",
+      "spoken": "Sorting one million numbers teaches us a vital lesson: computational speed is never determined by big-O notation alone. The true winner emerges at the intersection of mathematical bounds, algorithm design, and the physical reality of computer hardware.",
+      "voice_hint": "Inspiring, reflective concluding tone. Paced, polished finale.",
+      "visual_note": "Full screen summary graphic locking into place: Algorithmic Complexity vs Hardware Locality table, settling on a clean final title graphic."
+    }
+  ]
+}

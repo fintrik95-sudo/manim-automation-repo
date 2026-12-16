@@ -1,0 +1,3 @@
+Title: Sorting 1 Million Numbers: The Counterintuitive Physics of QuickSort vs Merge Sort
+
+Explainer video script analyzing Bubble Sort, Merge Sort, and QuickSort on 1,000,000 numbers. Covers O(N^2) vs O(N log N) scaling, information-theoretic bounds, CPU cache locality, data movement costs, and hybrid algorithms like Introsort and Timsort.

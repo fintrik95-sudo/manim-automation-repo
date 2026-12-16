@@ -1,0 +1,16 @@
+{
+  "utc_date": "2026-12-16",
+  "exhausted": [],
+  "model_counts": {
+    "gemini-4-hydrogen": 1,
+    "gemini-3.6-flash": 2
+  },
+  "key_counts": {
+    "gemini-4-hydrogen::key_0": 1,
+    "gemini-3.6-flash::key_0": 2
+  },
+  "model_status": {
+    "gemini-4-hydrogen": "ok",
+    "gemini-3.6-flash": "ok"
+  }
+}
