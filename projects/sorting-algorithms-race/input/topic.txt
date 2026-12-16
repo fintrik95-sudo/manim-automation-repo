@@ -1,0 +1,3 @@
+Sorting 1 Million Numbers — Bubble vs Merge vs QuickSort
+
+Visual Idea: Colorful bar-chart race comparing sorting speeds.
