@@ -24,7 +24,7 @@ You may optionally consult `skills/manim-studio/SKILL.md`, `visual-direction.md`
 2. **Strict No-Captions / No-Subtitles:** Never put spoken narration sentences or moving subtitles on screen.
 3. **Strict No-Devanagari On-Screen:** All on-screen labels, headings, numbers, currency symbols, and equations MUST be in clean English or universal mathematical notation.
 4. **Show > Tell:** Visuals must demonstrate the concept, comparison, flow, or proof—never merely repeat the narrator's words as bullet lists.
-5. **Parallel-Safe Scene Splitting:** Split the full video into independent scenes (`scene_01` ... `scene_N`, maximum 15 scenes/chunks for parallel matrix rendering). Every scene MUST map to an exact contiguous Whisper audio window `[start_sec, end_sec]` from `work/timing.json` with zero gaps or overlaps.
+5. **Parallel-Safe Chapter Splitting:** Split the full video into **3 to 5 cohesive chapter scenes** (`scene_01` ... `scene_N`, ~2–4 minutes each for 5–15 min videos; add more only for >18 min videos, max 15). Every scene MUST map to an exact contiguous Whisper audio window `[start_sec, end_sec]` from `work/timing.json` with zero gaps or overlaps.
 
 ## Required Outputs
 1. **`work/style_lock.json`**: Choose ONE cohesive color palette and typography scale tailored specifically to this video's topic (e.g., clean editorial finance palette for money/investing, dark technical field for math/physics/AI, or bold geometric palette for paradoxes/explainers). All parallel scenes will load this exact file so cuts stay seamless.

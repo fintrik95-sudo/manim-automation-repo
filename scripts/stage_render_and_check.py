@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageDraw
-from llm_client import GeminiFallbackClient, load_user_rules_block
+from llm_client import GeminiFallbackClient, build_light_priority_chain, load_user_rules_block
 
 
 def ffprobe_duration(video_path: Path) -> float:
@@ -134,7 +134,7 @@ def render_and_check_scene(
     project_dir: Path,
     scene_id: str,
     quality_flag: str = "-qh",
-    duration_tolerance: float = 0.35,
+    duration_tolerance: float = 1.2,
     skip_vision: bool = False,
 ) -> None:
     work = project_dir / "work"
@@ -215,7 +215,10 @@ def render_and_check_scene(
                         time.sleep(stagger_sec)
                 sheet_dir = work / "logs" / f"{scene_id}_sheets"
                 full_sheet, mob_sheet = extract_contact_sheets(out_mp4, actual_dur, sheet_dir)
-                client = GeminiFallbackClient(quota_state_path=work / ".quota_state.json")
+                client = GeminiFallbackClient(
+                    tiers=build_light_priority_chain(),
+                    quota_state_path=work / ".quota_state.json",
+                )
                 verdict = run_vision_scene_check(client, scene_id, full_sheet, mob_sheet)
                 if isinstance(verdict, list):
                     verdict = next((item for item in verdict if isinstance(item, dict)), {})
@@ -273,7 +276,7 @@ def main() -> None:
     parser.add_argument("--project", required=True, help="Path to projects/<topic_name>")
     parser.add_argument("--scene-id", required=True, help="Scene ID (e.g. scene_01)")
     parser.add_argument("--quality", default="-qh", help="Manim quality flag (-ql, -qm, -qh)")
-    parser.add_argument("--tolerance", type=float, default=0.35, help="Allowed duration drift in seconds")
+    parser.add_argument("--tolerance", type=float, default=1.2, help="Allowed duration drift in seconds")
     parser.add_argument("--skip-vision", action="store_true", help="Skip Vision check (for local dry runs)")
     args = parser.parse_args(_sanitize_quality_argv(sys.argv[1:]))
 

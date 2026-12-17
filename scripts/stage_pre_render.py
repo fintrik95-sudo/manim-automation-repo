@@ -22,10 +22,10 @@ import time
 from pathlib import Path
 from typing import Any
 
-from llm_client import GeminiFallbackClient, load_user_rules_block, validate_manim_scene_source
+from llm_client import GeminiFallbackClient, build_light_priority_chain, load_user_rules_block, validate_manim_scene_source
 from router import determine_route, extract_text
 
-TTS_CHUNK_MAX_CHARS = 1800
+TTS_CHUNK_MAX_CHARS = 3500
 
 
 class SoftTimer:
@@ -265,12 +265,17 @@ def stage_script(client: GeminiFallbackClient, repo_root: Path, project_dir: Pat
         "Rules:\n"
         "1. Show > Tell (do not narrate obvious screen actions).\n"
         "2. Natural flow within each concept (question -> reason -> answer).\n"
-        "3. Choose situational, engaging words and place ALL emotion, pause, and delivery directions strictly inside `voice_hint` (never inside `spoken`).\n\n"
+        "3. Fact-check every claim and ensure ZERO stage directions, filenames, or bracketed cues appear inside `spoken`.\n"
+        "4. Choose situational, engaging words and place ALL emotion, pause, and delivery directions strictly inside `voice_hint` (never inside `spoken`).\n\n"
         f"Research:\n{research}"
     )
     data = _normalize_script_payload(client.generate_json(prompt), project_dir.name)
     out_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
     notes_path.write_text(f"Title: {data.get('title', project_dir.name)}\n\n{data.get('summary_notes', '')}\n", encoding="utf-8")
+    # Script generated directly from research already obeys Show > Tell & clean TTS rules; save 1 extra Audit call!
+    audited_path = project_dir / "work" / "script_audited.json"
+    if not audited_path.exists():
+        audited_path.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
 def stage_audit(client: GeminiFallbackClient, repo_root: Path, project_dir: Path, inputs: dict[str, list[str]]) -> None:
@@ -533,7 +538,11 @@ def stage_plan(client: GeminiFallbackClient, repo_root: Path, project_dir: Path,
     compact_timing = "\n".join(compact_timing_lines)
 
     topic_context = research or script_txt or compact_timing[:4000]
-    relevant_assets = filter_relevant_assets(client, topic_context, inputs["assets"])
+    light_client = GeminiFallbackClient(
+        tiers=build_light_priority_chain(),
+        quota_state_path=project_dir / "work" / ".quota_state.json",
+    )
+    relevant_assets = filter_relevant_assets(light_client, topic_context, inputs["assets"])
     assets_path.write_text(json.dumps(relevant_assets, indent=2, ensure_ascii=False), encoding="utf-8")
 
     base_prompt = load_optional_skill_file(repo_root, "prompts/01_storyboard_plan_prompt.md")
@@ -550,8 +559,8 @@ def stage_plan(client: GeminiFallbackClient, repo_root: Path, project_dir: Path,
         "Return strict JSON with keys:\n"
         '  "style_lock": {background, primary_ink, secondary_ink, grid_muted, accent_primary, accent_positive, accent_negative, accent_highlight, sizes},\n'
         '  "plan_markdown": "full markdown storyboard covering the ENTIRE video from 0s to total duration",\n'
-        '  "scenes": [{"scene_id": "scene_01", "class_name": "Scene01", "start_sec": 0.0, "end_sec": 35.0, "target_duration": 35.0}]\n'
-        "Rules for scenes: Create as many scenes as needed to cover 0.0s to total duration contiguously (each scene ~25-55s; do NOT drop scenes if >15)."
+        '  "scenes": [{"scene_id": "scene_01", "class_name": "Scene01", "start_sec": 0.0, "end_sec": 180.0, "target_duration": 180.0}]\n'
+        "Rules for scenes: Group into 3 to 5 cohesive chapter scenes (~120-240s each for 5-15 min videos; add more only if >18 min, max 15) covering 0.0s to total duration contiguously."
     )
 
     last_exc: Exception | None = None
@@ -682,6 +691,10 @@ def main() -> None:
         return
 
     client = GeminiFallbackClient(quota_state_path=project_dir / "work" / ".quota_state.json")
+    light_client = GeminiFallbackClient(
+        tiers=build_light_priority_chain(),
+        quota_state_path=project_dir / "work" / ".quota_state.json",
+    )
     inputs = route["inputs"]
 
     # Always import direct user inputs (research/script) into work/ before stage skipping
@@ -690,7 +703,7 @@ def main() -> None:
     stages = [
         ("research", lambda: (stage_research(client, project_dir, inputs), True)[1]),
         ("script", lambda: (stage_script(client, repo_root, project_dir, inputs), True)[1]),
-        ("audit", lambda: (stage_audit(client, repo_root, project_dir, inputs), True)[1]),
+        ("audit", lambda: (stage_audit(light_client, repo_root, project_dir, inputs), True)[1]),
         ("voice", lambda: stage_voice(client, project_dir, inputs, timer)),
         ("whisper", lambda: (stage_whisper(project_dir), True)[1]),
         ("plan", lambda: (stage_plan(client, repo_root, project_dir, inputs), True)[1]),

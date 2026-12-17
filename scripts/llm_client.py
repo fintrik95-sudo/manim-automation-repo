@@ -42,7 +42,7 @@ class ModelTier:
 
 
 def build_priority_chain() -> list[ModelTier]:
-    """Return the locked strict top-down priority chain."""
+    """Return the locked strict top-down priority chain for heavy reasoning (Research, Plan, Codegen)."""
     chain: list[ModelTier] = [
         ModelTier("gemini-4-hydrogen", "xhigh"),
     ]
@@ -51,11 +51,23 @@ def build_priority_chain() -> list[ModelTier]:
         chain.append(ModelTier(tier_1_5, "high"))
 
     chain.extend([
+        ModelTier("antigravity-preview-09-2026", "high"),
         ModelTier("gemini-3.8-flash", "high"),
         ModelTier("gemini-3.6-flash", "high"),
-        ModelTier("gemini-3.5-flash-lite", "high"),
+        ModelTier("gemini-3.1-flash-lite", "high"),
     ])
     return chain
+
+
+def build_light_priority_chain() -> list[ModelTier]:
+    """High-RPD/RPM chain for small, vision, audit, and rescue tasks (Antigravity 100 RPD -> 3.1 Flash Lite 500 RPD)."""
+    return [
+        ModelTier("antigravity-preview-09-2026", "medium"),
+        ModelTier("gemini-3.1-flash-lite", "medium"),
+        ModelTier("gemini-3.8-flash", "medium"),
+        ModelTier("gemini-3.6-flash", "medium"),
+        ModelTier("gemini-3.5-flash-lite", "medium"),
+    ]
 
 
 def load_api_keys() -> list[str]:
@@ -465,11 +477,15 @@ class GeminiFallbackClient:
         tts_models: list[str] = []
         for candidate in (
             tts_model,
+            "gemini-3.8-flash-lite-tts",
+            "gemini-3.1-flash-tts",
             "gemini-2.5-flash-preview-tts",
-            "gemini-2.5-pro-preview-tts",
         ):
             if candidate and candidate not in tts_models:
                 tts_models.append(candidate)
+
+        # TTS models enforce 3 RPM (20s spacing) per key
+        tts_min_gap = 21.0 if self.min_request_gap_seconds > 0 else 0.0
 
         for cur_model in tts_models:
             model_unsupported = False
@@ -479,7 +495,14 @@ class GeminiFallbackClient:
                 payload = styled_payload
                 for attempt in range(2):
                     try:
-                        self._wait_for_key_slot(key_idx)
+                        prev_gap, prev_rpm = self.min_request_gap_seconds, self.max_rpm_per_key
+                        try:
+                            self.min_request_gap_seconds = max(prev_gap, tts_min_gap)
+                            self.max_rpm_per_key = min(prev_rpm, 3) if prev_rpm > 0 else 3
+                            self._wait_for_key_slot(key_idx)
+                        finally:
+                            self.min_request_gap_seconds = prev_gap
+                            self.max_rpm_per_key = prev_rpm
                         # speech_config is only supported on v1beta in Gemini API
                         client = genai.Client(
                             api_key=api_key,

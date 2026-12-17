@@ -157,7 +157,7 @@ def determine_route(project_dir: Path) -> dict[str, Any]:
                         attempts = int(json.loads(retry_file.read_text(encoding="utf-8")).get("attempts", 0))
                     except Exception:
                         attempts = 0
-                if attempts >= 3:
+                if attempts >= 2:
                     exhausted.append(sid)
                 else:
                     pending.append(sid)

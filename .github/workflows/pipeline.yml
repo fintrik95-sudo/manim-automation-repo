@@ -193,7 +193,7 @@ jobs:
     timeout-minutes: 260
     strategy:
       fail-fast: false
-      max-parallel: 15
+      max-parallel: 3
       matrix:
         scene_id: ${{ fromJson(needs.route-and-pre-render.outputs.matrix_json) }}
     container:
@@ -223,7 +223,7 @@ jobs:
             --scene-id "${{ matrix.scene_id }}" \
             --quality="${{ inputs.quality || '-qh' }}"
 
-      - name: Step 6 & 7 Failure-Only Antigravity Auto-Fix (Max 3 Retries, Max 1-min Gap)
+      - name: Step 6 & 7 Failure-Only Antigravity Auto-Fix (Max 2 Retries, Max 1-min Gap)
         if: steps.render_step.outcome == 'failure'
         run: |
           python scripts/antigravity_rescue.py \

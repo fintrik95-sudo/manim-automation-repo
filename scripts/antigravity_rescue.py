@@ -24,7 +24,7 @@ from typing import Any, Optional
 from llm_client import GeminiFallbackClient, load_user_rules_block, ModelTier, validate_manim_scene_source
 from stage_render_and_check import _sanitize_quality_argv, clear_error_log, normalize_quality_flag, render_and_check_scene
 
-MAX_RETRIES = 3
+MAX_RETRIES = 2
 
 
 def load_retry_state(state_path: Path) -> dict[str, Any]:
@@ -44,17 +44,26 @@ def save_retry_state(state_path: Path, state: dict[str, Any]) -> None:
 
 
 def choose_adaptive_tiers(error_data: dict[str, Any]) -> list[ModelTier]:
-    """Adaptive thinking depth: xhigh for deep crashes/complex errors, high for simple layout/duration fixes."""
+    """Use Antigravity (100 RPD) first for layout/duration fixes, and Gemini 4 Hydrogen -> Antigravity -> 3.1 Flash Lite for deep crashes."""
     stage = error_data.get("stage", "")
-    thinking = "high" if stage in {"ffprobe_duration_mismatch", "vision_scene_check"} else "xhigh"
-    chain = [ModelTier("gemini-4-hydrogen", thinking)]
+    if stage in {"ffprobe_duration_mismatch", "vision_scene_check"}:
+        return [
+            ModelTier("antigravity-preview-09-2026", "high"),
+            ModelTier("gemini-3.1-flash-lite", "high"),
+            ModelTier("gemini-3.8-flash", "high"),
+            ModelTier("gemini-3.6-flash", "high"),
+        ]
+    chain = [
+        ModelTier("antigravity-preview-09-2026", "xhigh"),
+        ModelTier("gemini-4-hydrogen", "xhigh"),
+    ]
     tier_1_5 = os.environ.get("GEMINI_TIER_1_5_MODEL", "").strip()
     if tier_1_5:
         chain.append(ModelTier(tier_1_5, "high"))
     chain.extend([
+        ModelTier("gemini-3.1-flash-lite", "high"),
         ModelTier("gemini-3.8-flash", "high"),
         ModelTier("gemini-3.6-flash", "high"),
-        ModelTier("gemini-3.5-flash-lite", "high"),
     ])
     return chain
 
