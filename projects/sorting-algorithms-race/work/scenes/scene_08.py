@@ -424,23 +424,24 @@ class Scene08(Scene):
         b3_line2 = Text("O(N log N) Worst-Case", font_size=22, color=STYLE["accent_positive"], weight=BOLD).next_to(
             b3_line1, DOWN, buff=0.12
         )
+        if b3_line2.width > 2.55:
+            b3_line2.scale_to_fit_width(2.55)
         box_heap = VGroup(b3_rect, b3_title, b3_line1, b3_line2)
 
-        # Trigger Arrow with label positioned cleanly in the 1.5-unit gap between b2 and b3
-        # Shift arrow start/end down to avoid hitting "O(N log N) Worst-Case" text
+        # Trigger Arrow centered between b2 and b3; label placed cleanly in open space below both boxes (y ≈ -0.60)
         arrow_trigger = Arrow(
-            b2_rect.get_right() + DOWN * 0.7,
-            b3_rect.get_left() + DOWN * 0.7,
-            buff=0.10,
+            b2_rect.get_right(),
+            b3_rect.get_left(),
+            buff=0.12,
             color=STYLE["accent_highlight"],
-            stroke_width=3.0,
+            stroke_width=3.5,
         )
         trigger_tag = Text(
             "Depth > 40",
-            font_size=22,
+            font_size=26,
             color=STYLE["accent_highlight"],
             weight=BOLD,
-        ).next_to(arrow_trigger, DOWN, buff=0.12)
+        ).move_to(arrow_trigger.get_center() + DOWN * 1.55)
 
         self.play(
             Create(arrow_trigger),
