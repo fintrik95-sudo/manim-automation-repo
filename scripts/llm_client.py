@@ -118,7 +118,7 @@ def is_transient_server_error(exc: Exception) -> bool:
     markers = (
         "503", "500", "502", "504",
         "UNAVAILABLE", "OVERLOADED", "DEADLINE_EXCEEDED", "INTERNAL ERROR", "TIMED OUT",
-        "CONNECTION", "REMOTEDISCONNECTED", "RESET", "BAD GATEWAY", "EOF",
+        "CONNECTION", "DISCONNECTED", "REMOTEDISCONNECTED", "RESET", "BAD GATEWAY", "EOF",
     )
     return any(m in msg for m in markers)
 

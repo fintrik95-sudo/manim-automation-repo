@@ -69,11 +69,17 @@ def validate_patched_code(code: str, scene_id: str, expected_class: Optional[str
 
 
 def build_rescue_client(project_dir: Path, error_data: dict[str, Any]) -> GeminiFallbackClient:
-    """Prefer dedicated ANTIGRAVITY_API_KEY if provided in GitHub Secrets, else standard GEMINI_API_KEYS."""
+    """Prefer dedicated ANTIGRAVITY_API_KEY first, with GEMINI_API_KEYS as automatic backup."""
     ag_raw = os.environ.get("ANTIGRAVITY_API_KEY", "").strip()
-    api_keys = [k.strip() for k in re.split(r"[\n,]+", ag_raw) if k.strip()] if ag_raw else None
+    gem_raw = os.environ.get("GEMINI_API_KEYS", "").strip() or os.environ.get("GEMINI_API_KEY", "").strip()
+    combined: list[str] = []
+    for raw in (ag_raw, gem_raw):
+        for k in re.split(r"[\n,]+", raw):
+            k = k.strip()
+            if k and k not in combined:
+                combined.append(k)
     return GeminiFallbackClient(
-        api_keys=api_keys,
+        api_keys=combined or None,
         tiers=choose_adaptive_tiers(error_data),
         quota_state_path=project_dir / "work" / ".quota_state.json",
     )
