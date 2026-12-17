@@ -1,0 +1,25 @@
+{
+  "attempts": 2,
+  "history": [
+    {
+      "attempt": 1,
+      "model": "gemini-3.1-flash-lite",
+      "stage": "vision_scene_check"
+    },
+    {
+      "attempt": 1,
+      "model": "gemini-3.1-flash-lite",
+      "error": "Scene Check failed for scene_08: [\"Overlapping geometry: The label 'Depth > 40' in the final two frames overlaps the orange transition arrow and partially clips into the border of the '3. HeapSort' box, causing visual clutter.\", \"Potential readability issue: Due to the high density of the diagram in the 360px mobile preview, the 'Depth > 40' label is extremely small and potentially difficult to read on smaller screens.\"]"
+    },
+    {
+      "attempt": 2,
+      "model": "gemini-3.1-flash-lite",
+      "stage": "vision_scene_check"
+    },
+    {
+      "attempt": 2,
+      "model": "gemini-3.1-flash-lite",
+      "error": "Scene Check failed for scene_08: [\"Geometric overlap at t=30.4s and t=36.1s where the 'Depth > 40' label collides with the orange border of the HeapSort box.\", \"The 'Depth > 40' label is illegible in the 360px mobile preview due to its small font size and overlap with the box boundary.\"]"
+    }
+  ]
+}

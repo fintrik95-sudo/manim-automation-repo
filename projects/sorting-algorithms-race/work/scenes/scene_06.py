@@ -35,7 +35,7 @@ class Scene06(Scene):
         # =====================================================================
         title = Text(
             "WORKING FOOTPRINT & CACHE LOCALITY",
-            font_size=24,
+            font_size=28,
             weight=BOLD,
             color=STYLE["primary_ink"],
             font="sans-serif",
@@ -56,7 +56,7 @@ class Scene06(Scene):
         # =====================================================================
         cache_title = Text(
             "HARDWARE MEMORY TIERS",
-            font_size=16,
+            font_size=22,
             weight=BOLD,
             color=STYLE["secondary_ink"],
             font="sans-serif",
@@ -74,14 +74,14 @@ class Scene06(Scene):
         ).move_to([3.4, 1.75, 0])
         l1_tag = Text(
             "L1 CACHE  •  32 KB",
-            font_size=16,
+            font_size=20,
             weight=BOLD,
             color=STYLE["accent_highlight"],
             font="sans-serif",
         ).move_to(l1_box.get_center() + UP * 0.18)
         l1_sub = Text(
             "Latency: ~1 ns (Peak Clock)",
-            font_size=13,
+            font_size=18,
             color=STYLE["secondary_ink"],
             font="sans-serif",
         ).move_to(l1_box.get_center() + DOWN * 0.18)
@@ -99,14 +99,14 @@ class Scene06(Scene):
         ).move_to([3.4, 0.70, 0])
         l2_tag = Text(
             "L2 CACHE  •  256 KB",
-            font_size=16,
+            font_size=20,
             weight=BOLD,
             color=STYLE["accent_primary"],
             font="sans-serif",
         ).move_to(l2_box.get_center() + UP * 0.18)
         l2_sub = Text(
             "Latency: ~3-4 ns",
-            font_size=13,
+            font_size=18,
             color=STYLE["secondary_ink"],
             font="sans-serif",
         ).move_to(l2_box.get_center() + DOWN * 0.18)
@@ -124,14 +124,14 @@ class Scene06(Scene):
         ).move_to([3.4, -0.35, 0])
         l3_tag = Text(
             "L3 CACHE  •  8 MB (Shared)",
-            font_size=16,
+            font_size=20,
             weight=BOLD,
             color=STYLE["secondary_ink"],
             font="sans-serif",
         ).move_to(l3_box.get_center() + UP * 0.18)
         l3_sub = Text(
             "Latency: ~15-20 ns",
-            font_size=13,
+            font_size=18,
             color=STYLE["secondary_ink"],
             font="sans-serif",
         ).move_to(l3_box.get_center() + DOWN * 0.18)
@@ -149,14 +149,14 @@ class Scene06(Scene):
         ).move_to([3.4, -1.40, 0])
         ram_tag = Text(
             "MAIN SYSTEM RAM",
-            font_size=16,
+            font_size=20,
             weight=BOLD,
             color=STYLE["accent_negative"],
             font="sans-serif",
         ).move_to(ram_box.get_center() + UP * 0.18)
         ram_subtext = Text(
             "Latency: ~100 ns (100x Slower!)",
-            font_size=13,
+            font_size=18,
             color=STYLE["accent_negative"],
             font="sans-serif",
         ).move_to(ram_box.get_center() + DOWN * 0.18)
@@ -168,7 +168,7 @@ class Scene06(Scene):
         # Left side: x = -3.4
         merge_header = Text(
             "MERGE SORT  (Out-of-Place)",
-            font_size=18,
+            font_size=22,
             weight=BOLD,
             color=STYLE["accent_positive"],
             font="sans-serif",
@@ -184,8 +184,8 @@ class Scene06(Scene):
             fill_opacity=0.7,
         ).move_to([-3.4, 1.75, 0])
         primary_text = Text(
-            "1M Integers (32-bit):  4 MB",
-            font_size=15,
+            "1M Integers (32-bit): 4 MB",
+            font_size=20,
             weight=BOLD,
             color=STYLE["primary_ink"],
             font="sans-serif",
@@ -201,8 +201,8 @@ class Scene06(Scene):
             fill_opacity=0.7,
         ).move_to([-3.4, 0.85, 0])
         aux_text = Text(
-            "+ Auxiliary Buffer:  4 MB",
-            font_size=15,
+            "+ Auxiliary Buffer: 4 MB",
+            font_size=20,
             weight=BOLD,
             color=STYLE["accent_negative"],
             font="sans-serif",
@@ -219,7 +219,7 @@ class Scene06(Scene):
         ).move_to([-3.4, -0.05, 0])
         total_text = Text(
             "TOTAL WORKING SET = 8 MB",
-            font_size=16,
+            font_size=20,
             weight=BOLD,
             color=STYLE["primary_ink"],
             font="sans-serif",
@@ -258,7 +258,7 @@ class Scene06(Scene):
         # =====================================================================
         overflow_badge = Text(
             "Exceeds L1 & L2 Caches!",
-            font_size=14,
+            font_size=20,
             weight=BOLD,
             color=STYLE["accent_negative"],
             font="sans-serif",
@@ -280,7 +280,7 @@ class Scene06(Scene):
         )
         ram_traffic_label = Text(
             "High RAM Bus Traffic",
-            font_size=13,
+            font_size=18,
             weight=BOLD,
             color=STYLE["accent_negative"],
             font="sans-serif",
@@ -297,7 +297,7 @@ class Scene06(Scene):
         ).move_to([-3.4, -1.25, 0])
         penalty_text = Text(
             "Penalty: ~100 ns Memory Latency",
-            font_size=14,
+            font_size=18,
             weight=BOLD,
             color=STYLE["accent_negative"],
             font="sans-serif",
@@ -357,7 +357,7 @@ class Scene06(Scene):
 
         quick_header = Text(
             "QUICKSORT  (In-Place Partition)",
-            font_size=18,
+            font_size=22,
             weight=BOLD,
             color=STYLE["accent_primary"],
             font="sans-serif",
@@ -365,7 +365,7 @@ class Scene06(Scene):
 
         inplace_badge = Text(
             "Zero Aux Buffer  •  Fixed 4 MB Footprint",
-            font_size=13,
+            font_size=18,
             weight=BOLD,
             color=STYLE["accent_positive"],
             font="sans-serif",
@@ -382,8 +382,8 @@ class Scene06(Scene):
             fill_opacity=0.7,
         ).move_to([-3.4, 1.35, 0])
         qs_text_init = Text(
-            "Array:  4 MB  (1M Numbers)",
-            font_size=15,
+            "Array: 4 MB (1M Numbers)",
+            font_size=20,
             weight=BOLD,
             color=STYLE["primary_ink"],
             font="sans-serif",
@@ -410,8 +410,8 @@ class Scene06(Scene):
         ).move_to([-2.15, 1.35, 0])
         qs_split_l1 = VGroup(box_l1_a, box_l1_b)
         qs_text_l1 = VGroup(
-            Text("2 MB", font_size=14, color=STYLE["primary_ink"], font="sans-serif").move_to(box_l1_a.get_center()),
-            Text("2 MB", font_size=14, color=STYLE["primary_ink"], font="sans-serif").move_to(box_l1_b.get_center()),
+            Text("2 MB", font_size=18, color=STYLE["primary_ink"], font="sans-serif").move_to(box_l1_a.get_center()),
+            Text("2 MB", font_size=18, color=STYLE["primary_ink"], font="sans-serif").move_to(box_l1_b.get_center()),
         )
 
         # Step 2: Split Level 2 (four 1MB chunks)
@@ -430,14 +430,14 @@ class Scene06(Scene):
         qs_split_l2 = VGroup(*boxes_l2)
         qs_text_l2 = VGroup(
             *[
-                Text("1 MB", font_size=13, color=STYLE["primary_ink"], font="sans-serif").move_to(b.get_center())
+                Text("1 MB", font_size=16, color=STYLE["primary_ink"], font="sans-serif").move_to(b.get_center())
                 for b in boxes_l2
             ]
         )
 
         partition_tag = Text(
             "Recursive Partitioning: Halves Each Level",
-            font_size=14,
+            font_size=22,
             color=STYLE["secondary_ink"],
             font="sans-serif",
         ).move_to([-3.4, 0.45, 0])
@@ -477,7 +477,7 @@ class Scene06(Scene):
         # =====================================================================
         level5_tag = Text(
             "Level 5: Subarray Drops Below 256 KB",
-            font_size=15,
+            font_size=22,
             weight=BOLD,
             color=STYLE["accent_primary"],
             font="sans-serif",
@@ -494,7 +494,7 @@ class Scene06(Scene):
         ).move_to([-3.4, -0.30, 0])
         l2_chunk_label = Text(
             "Subarray: 125 KB",
-            font_size=15,
+            font_size=20,
             weight=BOLD,
             color=STYLE["primary_ink"],
             font="sans-serif",
@@ -503,7 +503,7 @@ class Scene06(Scene):
 
         l2_active_sub = Text(
             "✓ FITS IN L2 CACHE  (125 KB)",
-            font_size=13,
+            font_size=18,
             weight=BOLD,
             color=STYLE["accent_highlight"],
             font="sans-serif",
@@ -511,7 +511,7 @@ class Scene06(Scene):
 
         l2_fit_callout = Text(
             "125 KB Subarray Fits Entirely in L2!",
-            font_size=14,
+            font_size=20,
             weight=BOLD,
             color=STYLE["accent_highlight"],
             font="sans-serif",
@@ -554,7 +554,7 @@ class Scene06(Scene):
         # =====================================================================
         level8_tag = Text(
             "Level 8: Subarray Hits 16 KB",
-            font_size=15,
+            font_size=22,
             weight=BOLD,
             color=YELLOW,
             font="sans-serif",
@@ -571,7 +571,7 @@ class Scene06(Scene):
         ).move_to([-3.4, -0.30, 0])
         l1_chunk_label = Text(
             "Subarray: 16 KB",
-            font_size=15,
+            font_size=20,
             weight=BOLD,
             color=YELLOW,
             font="sans-serif",
@@ -580,7 +580,7 @@ class Scene06(Scene):
 
         l1_active_sub = Text(
             "✓ 100% L1 RESIDENT (1 ns)",
-            font_size=13,
+            font_size=18,
             weight=BOLD,
             color=YELLOW,
             font="sans-serif",
@@ -588,7 +588,7 @@ class Scene06(Scene):
 
         l1_fit_callout = Text(
             "16 KB Fits 100% in 32 KB L1!",
-            font_size=14,
+            font_size=20,
             weight=BOLD,
             color=YELLOW,
             font="sans-serif",

@@ -41,9 +41,9 @@ class Scene02(Scene):
             color=STYLE["primary_ink"],
         ).to_edge(UP, buff=0.5)
 
-        # Ribbon representing 1,000,000 elements array
+        # Ribbon representing 1,000,000 elements array (sized cleanly inside safe margins)
         ribbon = Rectangle(
-            width=9.5,
+            width=8.2,
             height=0.6,
             color=STYLE["secondary_ink"],
             fill_color=STYLE["grid_muted"],
@@ -86,9 +86,6 @@ class Scene02(Scene):
             color=STYLE["secondary_ink"],
         ).next_to(ribbon, DOWN, buff=0.4)
 
-        # 1.2s - 2.0s: Annotate defect
-        self.play(FadeIn(sub_text), run_time=0.8)
-
         # Dynamic counter for sweeps required
         tracker = ValueTracker(0)
         counter_num = Integer(0, font_size=38, color=STYLE["accent_negative"])
@@ -98,11 +95,8 @@ class Scene02(Scene):
         counter_group = (
             VGroup(counter_label, counter_num)
             .arrange(RIGHT, buff=0.2)
-            .shift(DOWN * 1.5)
+            .shift(DOWN * 1.5 + LEFT * 0.4)
         )
-
-        # Dynamic update handler
-        counter_num.add_updater(lambda m: m.set_value(tracker.get_value()))
 
         # Scanning sweep indicator line
         sweep_line = Line(
@@ -112,9 +106,21 @@ class Scene02(Scene):
             stroke_width=3,
         )
 
+        # 1.2s - 2.0s: Annotate defect & fade in counter BEFORE attaching updater
+        self.play(
+            FadeIn(sub_text),
+            FadeIn(counter_group),
+            Create(sweep_line),
+            run_time=0.8,
+        )
+
+        # Attach updater after FadeIn so Transform starting_mobject never desyncs
+        counter_num.add_updater(
+            lambda m: m.set_value(int(round(tracker.get_value())))
+        )
+
         # 2.0s - 5.5s: Animate sweep line & turtle crawling left 1 slot per sweep
         self.play(
-            FadeIn(counter_group),
             tracker.animate.set_value(998747),
             sweep_line.animate.move_to(ribbon.get_right()),
             turtle.animate.shift(LEFT * 1.2),
@@ -122,6 +128,10 @@ class Scene02(Scene):
             run_time=3.5,
             rate_func=linear,
         )
+
+        # Cleanup updaters immediately after counting finishes
+        counter_num.clear_updaters()
+        counter_num.set_value(998747)
 
         # Hero callout card
         hero_card = Text(
@@ -136,9 +146,6 @@ class Scene02(Scene):
             Indicate(counter_group, color=STYLE["accent_negative"]),
             run_time=2.0,
         )
-
-        # Cleanup updaters prior to layer removal
-        counter_num.clear_updaters()
 
         # 7.5s - 9.0s: Clean screen transition
         self.play(
@@ -218,10 +225,16 @@ class Scene02(Scene):
             .shift(RIGHT * 2.2 + UP * 0.4)
         )
 
+        # Swap parent wrapper in scene so no orphaned slice mobjects remain
+        left_l0 = VGroup(*blocks_l0[:4])
+        right_l0 = VGroup(*blocks_l0[4:])
+        self.remove(blocks_l0)
+        self.add(left_l0, right_l0)
+
         # 10.0s - 11.2s: Divide L0 into L1
         self.play(
-            ReplacementTransform(blocks_l0[:4], g1_l1),
-            ReplacementTransform(blocks_l0[4:], g2_l1),
+            ReplacementTransform(left_l0, g1_l1),
+            ReplacementTransform(right_l0, g2_l1),
             run_time=1.2,
         )
 
@@ -251,12 +264,19 @@ class Scene02(Scene):
             .shift(RIGHT * 3.3 + DOWN * 0.6)
         )
 
+        g1_l1_a = VGroup(*g1_l1[:2])
+        g1_l1_b = VGroup(*g1_l1[2:])
+        g2_l1_a = VGroup(*g2_l1[:2])
+        g2_l1_b = VGroup(*g2_l1[2:])
+        self.remove(g1_l1, g2_l1)
+        self.add(g1_l1_a, g1_l1_b, g2_l1_a, g2_l1_b)
+
         # 11.2s - 12.4s: Divide L1 into L2
         self.play(
-            ReplacementTransform(g1_l1[:2], g1_l2),
-            ReplacementTransform(g1_l1[2:], g2_l2),
-            ReplacementTransform(g2_l1[:2], g3_l2),
-            ReplacementTransform(g2_l1[2:], g4_l2),
+            ReplacementTransform(g1_l1_a, g1_l2),
+            ReplacementTransform(g1_l1_b, g2_l2),
+            ReplacementTransform(g2_l1_a, g3_l2),
+            ReplacementTransform(g2_l1_b, g4_l2),
             run_time=1.2,
         )
 
@@ -267,11 +287,9 @@ class Scene02(Scene):
             color=STYLE["accent_positive"],
         ).next_to(title2, DOWN, buff=0.15)
 
-        # 12.4s - 13.6s: Morph label
-        self.play(
-            ReplacementTransform(current_sub, subtitle2_new),
-            run_time=1.2,
-        )
+        # 12.4s - 13.6s: Clean subtitle swap
+        self.play(FadeOut(current_sub), run_time=0.6)
+        self.play(FadeIn(subtitle2_new), run_time=0.6)
         current_sub = subtitle2_new
 
         # Zipper targets (Sorted sub-blocks)
@@ -309,9 +327,11 @@ class Scene02(Scene):
             .shift(RIGHT * 2.2 + UP * 0.4)
         )
 
-        # Flatten g1_l2 + g2_l2 into a single group of 4 blocks, matching q1_zipper
-        sub_level2_left = VGroup(*g1_l2, *g2_l2)
-        sub_level2_right = VGroup(*g3_l2, *g4_l2)
+        # Match each block 1-to-1 by value/color ([1,3,7,8] and [2,4,5,6])
+        sub_level2_left = VGroup(g2_l2[0], g1_l2[0], g1_l2[1], g2_l2[1])
+        sub_level2_right = VGroup(g3_l2[0], g4_l2[0], g3_l2[1], g4_l2[1])
+        self.remove(g1_l2, g2_l2, g3_l2, g4_l2)
+        self.add(sub_level2_left, sub_level2_right)
 
         # 13.6s - 15.1s: Zipper pairs into sorted quads
         self.play(
@@ -350,8 +370,19 @@ class Scene02(Scene):
             stroke_width=3,
         )
 
-        # Flatten q1_zipper + q2_zipper into a single group of 8 blocks, matching full_sorted_group
-        sorted_quads = VGroup(*q1_zipper, *q2_zipper)
+        # Match each block 1-to-1 by value/color into [1,2,3,4,5,6,7,8]
+        sorted_quads = VGroup(
+            q1_zipper[0],
+            q2_zipper[0],
+            q1_zipper[1],
+            q2_zipper[1],
+            q2_zipper[2],
+            q2_zipper[3],
+            q1_zipper[2],
+            q1_zipper[3],
+        )
+        self.remove(q1_zipper, q2_zipper)
+        self.add(sorted_quads)
 
         # 15.1s - 16.6s: Zipper quads into final fully sorted array
         self.play(
@@ -432,7 +463,7 @@ class Scene02(Scene):
         pivot_lbl = Text(
             "Pivot Threshold", font_size=22, color=STYLE["accent_highlight"]
         )
-        pivot_lbl.next_to(pivot_line, UP, buff=0.1).to_edge(RIGHT, buff=0.6)
+        pivot_lbl.next_to(pivot_line, UP, buff=0.1).to_edge(RIGHT, buff=0.65)
 
         # 21.2s - 22.7s: Draw glowing pivot threshold line across screen
         self.play(
@@ -446,9 +477,11 @@ class Scene02(Scene):
         bar7 = bars[7]
         pos0 = bar0.get_center()
         pos7 = bar7.get_center()
+        target0 = np.array([x_positions[7], -1.8 + bar_heights[0] / 2.0, 0])
+        target7 = np.array([x_positions[0], -1.8 + bar_heights[7] / 2.0, 0])
 
-        arc1 = ArcBetweenPoints(pos0, pos7, angle=-PI / 2.2)
-        arc2 = ArcBetweenPoints(pos7, pos0, angle=-PI / 2.2)
+        arc1 = ArcBetweenPoints(pos0, target0, angle=-PI / 2.2)
+        arc2 = ArcBetweenPoints(pos7, target7, angle=-PI / 2.2)
 
         leap_lbl = Text(
             "Long-Range Parabolic Leaps",
@@ -456,15 +489,17 @@ class Scene02(Scene):
             color=STYLE["accent_highlight"],
         ).next_to(title3, DOWN, buff=0.15)
 
-        # 22.7s - 25.7s: Execute wide curved swap 1 across array
+        # 22.7s - 23.5s: Swap label & highlight pair 1
+        self.play(FadeOut(current_sub3), run_time=0.4)
         self.play(
-            ReplacementTransform(current_sub3, leap_lbl),
+            FadeIn(leap_lbl),
             bar0.animate.set_color(STYLE["accent_negative"]),
             bar7.animate.set_color(STYLE["accent_positive"]),
-            run_time=0.8,
+            run_time=0.4,
         )
         current_sub3 = leap_lbl
 
+        # 23.5s - 25.7s: Execute wide curved swap 1 across array
         self.play(
             MoveAlongPath(bar0, arc1),
             MoveAlongPath(bar7, arc2),
@@ -477,17 +512,22 @@ class Scene02(Scene):
         bar5 = bars[5]
         pos2 = bar2.get_center()
         pos5 = bar5.get_center()
+        target2 = np.array([x_positions[5], -1.8 + bar_heights[2] / 2.0, 0])
+        target5 = np.array([x_positions[2], -1.8 + bar_heights[5] / 2.0, 0])
 
-        arc3 = ArcBetweenPoints(pos2, pos5, angle=-PI / 2.5)
-        arc4 = ArcBetweenPoints(pos5, pos2, angle=-PI / 2.5)
+        arc3 = ArcBetweenPoints(pos2, target2, angle=-PI / 2.5)
+        arc4 = ArcBetweenPoints(pos5, target5, angle=-PI / 2.5)
 
-        # 25.7s - 27.2s: Execute inner long-range leap 2
+        # 25.7s - 27.2s: Highlight pair 2 then execute inner long-range leap 2
         self.play(
             bar2.animate.set_color(STYLE["accent_negative"]),
             bar5.animate.set_color(STYLE["accent_positive"]),
+            run_time=0.5,
+        )
+        self.play(
             MoveAlongPath(bar2, arc3),
             MoveAlongPath(bar5, arc4),
-            run_time=1.5,
+            run_time=1.0,
             rate_func=smooth,
         )
 
@@ -500,8 +540,12 @@ class Scene02(Scene):
 
         # 27.2s - 29.5s: Hold final resolution state (Target total duration = 29.5s)
         self.play(
-            ReplacementTransform(current_sub3, final_sub),
+            FadeOut(current_sub3),
             bars.animate.set_color(STYLE["accent_primary"]),
+            run_time=0.5,
+        )
+        self.play(
+            FadeIn(final_sub),
             Indicate(pivot_line, color=STYLE["accent_highlight"]),
-            run_time=2.3,
+            run_time=1.8,
         )

@@ -4,9 +4,7 @@
   "target_duration": 38.0,
   "actual_duration": 38.0,
   "visual_defects": [
-    "Text 'Depth > 40' overlaps with the transition arrow between '2. Depth Monitor' and '3. HeapSort' at t=30.4s and t=36.1s",
-    "Number '3' in the third array square at t=1.9s is clipped by the box boundary",
-    "Annotation text ('Depth > 40', 'Recursion Depth Limit...', and bottom subarray note) is unreadable on the 360px mobile preview"
+    "Overlapping geometry: In the final keyframe (t=36.1s) and the corresponding mobile preview, the orange arrow/path labeled 'Depth > 40' overlaps and collides with the green text 'O(N log N) Worst-Case' inside the HeapSort box."
   ],
-  "last_rescue_error": "Scene Check failed for scene_08: [\"Overlapping text and colliding geometry where the orange transition arrow and labels ('Depth > 40', 'O(N log N) Worst-Case') intersect the border and text of the '3. HeapSort' box\", \"An orange bracket/line improperly overlaps and collides with the left border and text of the '1. QuickSort' box in the final states\"]"
+  "last_rescue_error": "Scene Check failed for scene_08: [\"Geometric overlap at t=30.4s and t=36.1s where the 'Depth > 40' label collides with the orange border of the HeapSort box.\", \"The 'Depth > 40' label is illegible in the 360px mobile preview due to its small font size and overlap with the box boundary.\"]"
 }

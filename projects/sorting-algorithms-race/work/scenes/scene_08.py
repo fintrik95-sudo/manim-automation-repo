@@ -285,8 +285,6 @@ class Scene08(Scene):
         self.wait(0.8)
 
         # 15. Draw Phase 1 & 2 blocks: QuickSort & Monitor (17.00 - 19.00s | 2.0s)
-        # Blocks width 2.9, height 2.2, centered at x=-4.4, x=0, x=+4.4
-        # Clean 1.5-unit gap between blocks prevents any text overlap
         b1_rect = RoundedRectangle(
             width=2.9,
             height=2.2,
@@ -429,23 +427,24 @@ class Scene08(Scene):
         box_heap = VGroup(b3_rect, b3_title, b3_line1, b3_line2)
 
         # Trigger Arrow with label positioned cleanly in the 1.5-unit gap between b2 and b3
+        # Shift arrow start/end down to avoid hitting "O(N log N) Worst-Case" text
         arrow_trigger = Arrow(
-            b2_rect.get_right(),
-            b3_rect.get_left(),
+            b2_rect.get_right() + DOWN * 0.7,
+            b3_rect.get_left() + DOWN * 0.7,
             buff=0.10,
             color=STYLE["accent_highlight"],
             stroke_width=3.0,
         )
         trigger_tag = Text(
             "Depth > 40",
-            font_size=20,
+            font_size=22,
             color=STYLE["accent_highlight"],
             weight=BOLD,
-        ).next_to(arrow_trigger, UP, buff=0.12)
+        ).next_to(arrow_trigger, DOWN, buff=0.12)
 
         self.play(
             Create(arrow_trigger),
-            FadeIn(trigger_tag, shift=UP * 0.1),
+            FadeIn(trigger_tag, shift=DOWN * 0.1),
             FadeIn(box_heap, shift=RIGHT * 0.2),
             run_time=1.5,
         )

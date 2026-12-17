@@ -1,0 +1,10 @@
+{
+  "attempts": 1,
+  "history": [
+    {
+      "attempt": 1,
+      "model": "gemini-4-hydrogen",
+      "stage": "render"
+    }
+  ]
+}
