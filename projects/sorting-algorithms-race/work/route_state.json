@@ -10,7 +10,7 @@
   },
   "ambiguous_files": [],
   "needs_antigravity_routing": false,
-  "next_stage": "failed_max_retries",
+  "next_stage": "render",
   "pending_scenes": [
     "scene_01",
     "scene_02",
@@ -19,5 +19,5 @@
     "scene_07",
     "scene_08"
   ],
-  "matrix_json": "[]"
+  "matrix_json": "[\"scene_01\", \"scene_02\", \"scene_03\", \"scene_06\", \"scene_07\", \"scene_08\"]"
 }
