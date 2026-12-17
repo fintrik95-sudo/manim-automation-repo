@@ -202,6 +202,8 @@ class QuotaTracker:
         os.replace(tmp_path, self.state_path)
 
     def is_exhausted(self, model: str, key_idx: int) -> bool:
+        if self.model_status.get(model) == "unavailable_404":
+            return True
         return self._key(model, key_idx) in self.exhausted
 
     def record_call(self, model: str, key_idx: int, status: str = "ok") -> None:
