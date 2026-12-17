@@ -385,3 +385,9 @@ jobs:
             echo "::error::Auto-resume dispatch failed (HTTP $HTTP_CODE). Make sure AUTO_RESUME_PAT secret (with Actions write permission) is set for multi-round videos."
             exit 1
           fi
+
+      - name: Fail job if scenes reached max rescue retries without MP4
+        if: steps.final_route.outputs.next_stage == 'failed_max_retries'
+        run: |
+          echo "::error::One or more scenes failed after max Antigravity rescue retries (check projects/${{ inputs.topic_name }}/work/logs/). Click Retry in Admin Panel to re-run failed scenes."
+          exit 1
