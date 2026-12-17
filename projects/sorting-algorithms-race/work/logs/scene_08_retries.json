@@ -1,0 +1,10 @@
+{
+  "attempts": 1,
+  "history": [
+    {
+      "attempt": 1,
+      "model": "gemini-3.1-flash-lite",
+      "stage": "vision_scene_check"
+    }
+  ]
+}

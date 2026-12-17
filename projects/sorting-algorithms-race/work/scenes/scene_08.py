@@ -428,7 +428,7 @@ class Scene08(Scene):
             b3_line2.scale_to_fit_width(2.55)
         box_heap = VGroup(b3_rect, b3_title, b3_line1, b3_line2)
 
-        # Trigger Arrow centered between b2 and b3; label placed cleanly in open space below both boxes (y ≈ -0.60)
+        # Trigger Arrow centered between b2 and b3; label placed cleanly below
         arrow_trigger = Arrow(
             b2_rect.get_right(),
             b3_rect.get_left(),
@@ -436,12 +436,13 @@ class Scene08(Scene):
             color=STYLE["accent_highlight"],
             stroke_width=3.5,
         )
+        # FIX: Move down to y ~ -1.05 (from 0.95) to clear threshold_card
         trigger_tag = Text(
-            "Depth > 40",
+            "Depth ≥ 40",
             font_size=26,
             color=STYLE["accent_highlight"],
             weight=BOLD,
-        ).move_to(arrow_trigger.get_center() + DOWN * 1.55)
+        ).move_to(arrow_trigger.get_center() + DOWN * 2.0)
 
         self.play(
             Create(arrow_trigger),
