@@ -311,7 +311,7 @@ class GeminiFallbackClient:
 
         client = genai.Client(
             api_key=api_key,
-            http_options=types.HttpOptions(api_version="v1beta"),
+            http_options=types.HttpOptions(api_version="v1beta", timeout=300_000),
         )
         contents: list[Any] = [prompt]
         if image_paths:
@@ -508,7 +508,7 @@ class GeminiFallbackClient:
                         # speech_config is only supported on v1beta in Gemini API
                         client = genai.Client(
                             api_key=api_key,
-                            http_options=types.HttpOptions(api_version="v1beta"),
+                            http_options=types.HttpOptions(api_version="v1beta", timeout=120_000),
                         )
                         response = client.models.generate_content(
                             model=cur_model,

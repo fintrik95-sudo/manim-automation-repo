@@ -23,9 +23,10 @@ If helpful for diagnosing ManimCE 0.22 quirks (e.g., `MovingCameraScene`, `VGrou
 
 ## Hard Rescue Rules
 1. **Surgical Fix Only:** Patch only the failing scene/script. Never break other working scenes, `work/style_lock.json`, or `work/timing.json`.
-2. **Preserve Output Contracts:** Keep strict ManimCE (`from manim import *`), No-Captions, No-Devanagari on-screen, safe margins (`frame_width - 1.2`), and 360px readable font sizes (`>= 22`).
-3. **Fix Visual Defects Properly:**
-   - *Overlap / Clipping:* Shorten labels, explicitly `FadeOut` previous layers, or fit the group inside the safe box.
+2. **Preserve Output Contracts:** Keep strict ManimCE (`from manim import *`), No-Captions, No-Devanagari on-screen, safe margins (`frame_width - 1.4`), and 360px readable font sizes (`>= 26`).
+3. **Fix Visual & Runtime Defects Properly:**
+   - *Overlap / Clipping:* Shorten labels, explicitly `FadeOut` previous layers, keep `buff >= 0.25` around arrows/borders, or `.scale_to_fit_width(...)` inside the safe box.
+   - *VGroup `zip()` Crash:* Replace mismatched `Transform` / `ReplacementTransform` with `FadeOut` + `FadeIn`.
    - *Unreadable at 360px:* Increase font size and reduce on-screen density rather than shrinking text.
    - *Duration Mismatch:* Adjust `run_time` / `self.wait()` so `ffprobe` duration matches `target_duration` within ±0.15s.
 4. **Verify Before Exiting:**

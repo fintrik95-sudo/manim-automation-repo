@@ -25,8 +25,10 @@ You may optionally inspect `skills/manim-studio/core-rules/manimce_pitfalls.md` 
 3. **Exact Audio Timing Lock:** Track cumulative animation time across every `self.play(..., run_time=...)` and `self.wait(...)`. End `construct()` so total rendered clip duration matches `target_duration` within **±0.15 seconds**. Avoid dead freezes > 2.0s.
 4. **Visual Cohesion:** Load `work/style_lock.json` (with safe fallback defaults) and set `self.camera.background_color = STYLE["background"]`.
 5. **Safe Margins & 360px Mobile Readability:**
-   - Keep all geometry, labels, and motion paths inside `config.frame_width - 1.2` × `config.frame_height - 1.0`.
-   - Minimum font size: `>= 22` for secondary annotations, `>= 30` for primary labels, `>= 42` for titles.
+   - Keep all geometry, labels, and motion paths inside `config.frame_width - 1.4` × `config.frame_height - 1.2`.
+   - Minimum font size: `>= 26` for secondary annotations, `>= 32` for primary labels, `>= 42` for titles.
+   - Always `.scale_to_fit_width(...)` text inside boxes/panels and keep `buff >= 0.25` between arrows, borders, and labels.
+   - Never use `Transform` / `ReplacementTransform` between `VGroup`s with different submobject counts (use `FadeOut` + `FadeIn` instead to avoid `ValueError: zip()`).
    - Explicitly `FadeOut` or `ReplacementTransform` old layers before placing new objects in the same region—never stack overlapping text.
    - In `ThreeDScene`, pin 2D titles/legends via `self.add_fixed_in_frame_mobjects(...)`.
    - Call `.clear_updaters()` before removing/transforming dynamic objects.
