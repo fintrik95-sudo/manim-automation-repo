@@ -32,29 +32,27 @@ class Scene04(Scene):
         # =========================================================
         # BEAT 1: Network Graph Setup (0.00s - 4.50s)
         # =========================================================
-        # Central hub coordinates
         hub_coords = [
             np.array([-0.8, 0.6, 0]),
             np.array([0.8, 0.4, 0]),
             np.array([0.0, -0.8, 0]),
         ]
 
-        # 15 outer node coordinates spread across open layout
         outer_coords = [
-            np.array([-3.5, -1.8, 0]),  # Node 0 (Outbreak origin)
+            np.array([-3.5, -1.8, 0]),  # Node 0
             np.array([-3.2, -0.4, 0]),  # Node 1
             np.array([-3.0, 1.2, 0]),   # Node 2
             np.array([-2.2, 2.1, 0]),   # Node 3
-            np.array([-1.2, 2.3, 0]),   # Node 4 (Random 1)
+            np.array([-1.2, 2.3, 0]),   # Node 4
             np.array([0.2, 2.4, 0]),    # Node 5
             np.array([1.6, 2.0, 0]),    # Node 6
             np.array([2.8, 1.6, 0]),    # Node 7
             np.array([3.4, 0.5, 0]),    # Node 8
-            np.array([3.2, -0.8, 0]),   # Node 9 (Random 2)
+            np.array([3.2, -0.8, 0]),   # Node 9
             np.array([2.5, -2.0, 0]),   # Node 10
             np.array([1.1, -2.2, 0]),   # Node 11
             np.array([-0.3, -2.3, 0]),  # Node 12
-            np.array([-1.8, -2.0, 0]),  # Node 13 (Random 3)
+            np.array([-1.8, -2.0, 0]),  # Node 13
             np.array([-2.6, -1.2, 0]),  # Node 14
         ]
 
@@ -70,16 +68,11 @@ class Scene04(Scene):
             for pos in outer_coords
         ])
 
-        # Define edge topology
         edges_list = [
-            (0, 1), (1, 2), (2, 0),  # Hub interconnects
-            # Hub 0 connections
+            (0, 1), (1, 2), (2, 0),
             (0, 3), (0, 4), (0, 5), (0, 6), (0, 17),
-            # Hub 1 connections
             (1, 7), (1, 8), (1, 9), (1, 10), (1, 11),
-            # Hub 2 connections
             (2, 12), (2, 13), (2, 14), (2, 15), (2, 16),
-            # Local cluster links
             (3, 4), (4, 17), (15, 16)
         ]
 
@@ -97,12 +90,11 @@ class Scene04(Scene):
         graph_group = VGroup(edges_group, outer_dots, hub_dots)
 
         self.play(FadeIn(graph_group), run_time=2.5)
-        self.wait(2.0)  # Beat 1 = 4.50s (Cumulative: 4.50s)
+        self.wait(2.0)
 
         # =========================================================
         # BEAT 2: Random Sample Detects Late (4.50s - 11.00s)
         # =========================================================
-        # Mark 3 outer random nodes (indices 7, 12, 16 in all_positions)
         r_indices = [7, 12, 16]
         random_rings = VGroup(*[
             Circle(radius=0.22, stroke_width=2.5, color=STYLE["accent_primary"]).move_to(all_positions[idx])
@@ -113,13 +105,12 @@ class Scene04(Scene):
 
         # Day counter indicator (bottom right corner)
         day_val = ValueTracker(0)
-        day_label = AlwaysRedraw(lambda: Text(
+        day_label = always_redraw(lambda: Text(
             f"{int(day_val.get_value())}",
             font_size=STYLE["sizes"]["hero_number"],
             color=STYLE["accent_primary"]
         ).to_corner(DR, buff=0.8))
 
-        # Outbreak wave spreading along edge paths to outer random nodes
         wave_dots = VGroup()
         wave_anims = []
         path_lines = [
@@ -144,19 +135,17 @@ class Scene04(Scene):
             run_time=4.5,
             rate_func=linear
         )
-        self.wait(1.0)  # Beat 2 = 6.50s (Cumulative: 11.00s)
+        self.wait(1.0)
 
         # =========================================================
         # BEAT 3: Friend Sample Detects 14 Days Early (11.00s - 23.80s)
         # =========================================================
-        # Reset wave and counter
         self.play(
             FadeOut(wave_dots),
             day_val.animate.set_value(0),
             run_time=0.8
         )
 
-        # Arrows pointing from outer random nodes to connected central hubs
         arrows = VGroup(
             Arrow(all_positions[7], all_positions[0], buff=0.2, color=STYLE["accent_highlight"], stroke_width=2.5, max_tip_length_to_length_ratio=0.2),
             Arrow(all_positions[12], all_positions[1], buff=0.2, color=STYLE["accent_highlight"], stroke_width=2.5, max_tip_length_to_length_ratio=0.2),
@@ -174,15 +163,14 @@ class Scene04(Scene):
             run_time=1.5
         )
 
-        # Replay wave reaching central hubs at Day 14
         wave_dots_2 = VGroup()
         wave_anims_2 = []
         path_lines_2 = [
             Line(all_positions[3], all_positions[4]),
             Line(all_positions[4], all_positions[17]),
-            Line(all_positions[17], all_positions[0]),  # Hits Hub 0
-            Line(all_positions[0], all_positions[1]),   # Hits Hub 1
-            Line(all_positions[0], all_positions[2]),   # Hits Hub 2
+            Line(all_positions[17], all_positions[0]),
+            Line(all_positions[0], all_positions[1]),
+            Line(all_positions[0], all_positions[2]),
         ]
 
         for pl in path_lines_2:
@@ -197,22 +185,23 @@ class Scene04(Scene):
             rate_func=linear
         )
 
-        # Minimalist comparison line at bottom (No box)
+        # Comparison line at bottom - Adjusted for clarity
         comp_line = Line(np.array([-2.5, -3.1, 0]), np.array([2.5, -3.1, 0]), color=STYLE["secondary_ink"], stroke_width=2)
         dot_14 = Dot(np.array([-0.8, -3.1, 0]), radius=0.12, color=STYLE["accent_highlight"])
         dot_28 = Dot(np.array([1.8, -3.1, 0]), radius=0.12, color=STYLE["accent_primary"])
-        label_14 = Text("14", font_size=STYLE["sizes"]["label"], color=STYLE["accent_highlight"]).next_to(dot_14, UP, buff=0.15)
-        label_28 = Text("28", font_size=STYLE["sizes"]["label"], color=STYLE["accent_primary"]).next_to(dot_28, UP, buff=0.15)
+        
+        # Labels separated clearly from dots
+        label_14 = Text("14", font_size=STYLE["sizes"]["label"], color=STYLE["accent_highlight"]).next_to(dot_14, DOWN, buff=0.4)
+        label_28 = Text("28", font_size=STYLE["sizes"]["label"], color=STYLE["accent_primary"]).next_to(dot_28, DOWN, buff=0.4)
 
         comp_group = VGroup(comp_line, dot_14, dot_28, label_14, label_28)
 
         self.play(FadeIn(comp_group), run_time=1.5)
-        self.wait(6.75)  # Beat 3 = 12.80s (Cumulative: 23.80s)
+        self.wait(6.75)
 
         # =========================================================
         # BEAT 4: Social Media Feed Reality Check (23.80s - 42.78s)
         # =========================================================
-        # Transition out network, day counter, and comparison indicators
         self.play(
             FadeOut(graph_group),
             FadeOut(random_rings),
@@ -224,7 +213,6 @@ class Scene04(Scene):
             run_time=1.2
         )
 
-        # Setup Feed Motif: 1 focal dot on left vs 3 active hubs on right
         focal_dot = Dot(np.array([-3.0, 0, 0]), radius=0.25, color=STYLE["accent_primary"])
 
         hubs_feed = VGroup(
@@ -246,7 +234,6 @@ class Scene04(Scene):
         feed_group = VGroup(quiet_dots, feed_lines, hubs_feed, focal_dot)
         self.play(FadeIn(feed_group), run_time=1.8)
 
-        # Helper to launch activity pulses from active hubs to focal node
         def make_pulses():
             p_group = VGroup()
             anims = []
@@ -256,25 +243,22 @@ class Scene04(Scene):
                 anims.append(p.animate.move_to(focal_dot.get_center()))
             return p_group, anims
 
-        # Pulse wave 1
         p1, a1 = make_pulses()
         self.add(p1)
         self.play(*a1, run_time=3.5, rate_func=linear)
         self.remove(p1)
 
-        # Pulse wave 2
         p2, a2 = make_pulses()
         self.add(p2)
         self.play(*a2, run_time=3.5, rate_func=linear)
         self.remove(p2)
 
-        # Pulse wave 3
         p3, a3 = make_pulses()
         self.add(p3)
         self.play(*a3, run_time=3.5, rate_func=linear)
         self.remove(p3)
 
-        self.wait(5.48)  # Beat 4 = 18.98s (Cumulative: 42.78s)
+        self.wait(5.48)
 
         # =========================================================
         # BEAT 5: Reassuring Conclusion & Fade Out (42.78s - 49.28s)
@@ -283,7 +267,6 @@ class Scene04(Scene):
         ring_radius = 2.0
         n_dots = len(all_feed_dots)
 
-        # Clear connecting lines before final convergence
         self.play(FadeOut(feed_lines), run_time=0.5)
 
         target_anims = []
@@ -294,7 +277,5 @@ class Scene04(Scene):
                 d.animate.move_to(target_pos).set_color(STYLE["accent_positive"]).set_width(0.24)
             )
 
-        # Smooth drift into calm balanced circle, holding, and fading cleanly out
         self.play(*target_anims, run_time=3.0, rate_func=smooth)
         self.play(FadeOut(all_feed_dots), run_time=3.0)
-        # Beat 5 = 0.5 + 3.0 + 3.0 = 6.50s (Cumulative: 49.28s EXACT)

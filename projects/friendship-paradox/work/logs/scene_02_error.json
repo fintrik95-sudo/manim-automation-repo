@@ -1,0 +1,12 @@
+{
+  "scene_id": "scene_02",
+  "stage": "vision_scene_check",
+  "target_duration": 53.2,
+  "actual_duration": 52.684,
+  "visual_defects": [
+    "उपयोगकर्ता के निर्देशों के अनुसार, वीडियो में 'Alice', 'Bob', 'Carol', 'Dave' जैसे अंग्रेज़ी नाम उपयोग किए गए हैं, जो हिंदी भाषा के नियम का उल्लंघन करते हैं।",
+    "वीडियो में '1', '2', '3', '4' जैसे गणितीय अंक दिख रहे हैं, जिन्हें उपयोग न करने का स्पष्ट निर्देश दिया गया था।",
+    "डिज़ाइन में अभी भी तकनीकी नाम और अंक शामिल हैं, जबकि इन्हें सरल कहानियों या बोलचाल की भाषा में बदलना आवश्यक है।"
+  ],
+  "last_rescue_error": "Scene scene_02 contains Devanagari on-screen string (violates Step 9 guardrail)."
+}

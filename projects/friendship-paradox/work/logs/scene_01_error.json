@@ -1,0 +1,11 @@
+{
+  "scene_id": "scene_01",
+  "stage": "vision_scene_check",
+  "target_duration": 112.68,
+  "actual_duration": 112.684,
+  "visual_defects": [
+    "Language violation: The scene uses English names ('Alice', 'Bob', 'Carol', 'Dave') instead of Hindi labels, violating the requirement that all content must be in Hindi.",
+    "Missing localized content: There are no Devanagari characters or Hindi captions/subtitles present on the screen as per the strict language requirements."
+  ],
+  "last_rescue_error": "Scene scene_01 contains Devanagari on-screen string (violates Step 9 guardrail)."
+}

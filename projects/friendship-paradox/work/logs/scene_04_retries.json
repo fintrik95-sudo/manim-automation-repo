@@ -1,0 +1,20 @@
+{
+  "attempts": 2,
+  "history": [
+    {
+      "attempt": 1,
+      "model": "gemini-3.1-flash-lite",
+      "stage": "render"
+    },
+    {
+      "attempt": 1,
+      "model": "gemini-3.1-flash-lite",
+      "error": "Scene Check failed for scene_04: ['Frame 3 (t=20.7s) mein numbers (28, 14) ka layout kaafi uljha hua aur cluttered hai, jo dekhne wale ko confuse kar sakta hai.', 'Numbers ki placement clean nahi hai, yeh animation ki clarity ko kam kar rahi hai aur zyada bhara-bhara lag raha hai.', '360px mobile preview mein numbers ki positioning ajeeb lag rahi hai, jisse readability mein dikkat aa rahi hai.']"
+    },
+    {
+      "attempt": 2,
+      "model": "gemini-3.1-flash-lite",
+      "stage": "render"
+    }
+  ]
+}

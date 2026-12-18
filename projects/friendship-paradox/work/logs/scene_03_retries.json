@@ -1,0 +1,20 @@
+{
+  "attempts": 2,
+  "history": [
+    {
+      "attempt": 1,
+      "model": "gemini-3.1-flash-lite",
+      "error": "Scene scene_03 contains Devanagari on-screen string (violates Step 9 guardrail)."
+    },
+    {
+      "attempt": 2,
+      "model": "gemini-3.1-flash-lite",
+      "stage": "vision_scene_check"
+    },
+    {
+      "attempt": 2,
+      "model": "gemini-3.1-flash-lite",
+      "error": "Duration mismatch on scene_03: actual=32.67s vs target=48.96s"
+    }
+  ]
+}
