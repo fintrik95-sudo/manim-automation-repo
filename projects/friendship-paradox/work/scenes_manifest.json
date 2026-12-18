@@ -1,0 +1,32 @@
+{
+  "scenes": [
+    {
+      "scene_id": "scene_01",
+      "class_name": "Scene01",
+      "start_sec": 0.0,
+      "end_sec": 112.68,
+      "target_duration": 112.68
+    },
+    {
+      "scene_id": "scene_02",
+      "class_name": "Scene02",
+      "start_sec": 112.68,
+      "end_sec": 165.88,
+      "target_duration": 53.2
+    },
+    {
+      "scene_id": "scene_03",
+      "class_name": "Scene03",
+      "start_sec": 165.88,
+      "end_sec": 214.84,
+      "target_duration": 48.96
+    },
+    {
+      "scene_id": "scene_04",
+      "class_name": "Scene04",
+      "start_sec": 214.84,
+      "end_sec": 264.12,
+      "target_duration": 49.28
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "title": "फ्रेंडशिप पैराडॉक्स: आपके दोस्तों के ज़्यादा दोस्त क्यों होते हैं?",
+  "language": "Hindi",
+  "summary_notes": "A simple and natural Hindi explainer script on the Friendship Paradox (Scott L. Feld, 1991). Explains size-biased sampling through intuitive graph visual concepts, a 4-person network, a Star network, the Class Size Paradox, bus wait time intuition, flu early-warning applications, and social media comparison trap. Adheres strictly to clean visuals without box models or heavy jargon.",
+  "segments": [
+    {
+      "id": "seg_01",
+      "spoken": "क्या कभी आपने सोशल मीडिया स्क्रॉल करते हुए या दोस्तों के बीच ऐसा महसूस किया है कि आपके आसपास के लोगों के आपसे ज़्यादा दोस्त हैं? वो आपसे ज़्यादा घूमते-फिरते हैं या ज़्यादा पॉपुलर हैं? कभी-कभी लगता है कि शायद हममें ही कोई कमी है। लेकिन सच यह है कि यह सिर्फ आपकी सोच नहीं है... इसके पीछे गणित का एक बहुत ही दिलचस्प नियम काम कर रहा है, जिसे फ्रेंडशिप पैराडॉक्स कहते हैं।",
+      "voice_hint": "Warm, relatable, conversational opening with a subtle curious pause.",
+      "visual_note": "Clean dark background (over 60% empty). A minimalist social graph appears with soft blue circular nodes and clean white connecting lines between them. No boxes, no shadows, no clutter."
+    },
+    {
+      "id": "seg_02",
+      "spoken": "इसे बिल्कुल आसान तरीके से समझने के लिए चलिए चार दोस्तों का एक छोटा सा ग्रुप देखते हैं—ऐलिस, बॉब, कैरल और डेव। अगर हम गिनें कि किसके कितने दोस्त हैं... ऐलिस के दो दोस्त हैं, बॉब के दो, कैरल के तीन, और डेव का सिर्फ एक दोस्त है।",
+      "voice_hint": "Clear, welcoming tone, introducing the characters naturally.",
+      "visual_note": "4 circular nodes appear on screen labeled in Latin text: Alice, Bob, Carol, Dave. Simple clean lines connect Alice-Bob, Alice-Carol, Bob-Carol, and Carol-Dave."
+    },
+    {
+      "id": "seg_03",
+      "spoken": "अगर हम इस पूरे ग्रुप का औसत निकालें, यानी कुल दोस्तों को लोगों की संख्या से भाग दें, तो औसतन हर इंसान के दो दोस्त निकलेंगे। अब खेल को थोड़ा सा बदलते हैं। इस बार हम हर इंसान के पास जाकर उनसे पूछेंगे, 'तुम्हारे दोस्तों के औसतन कितने दोस्त हैं?'",
+      "voice_hint": "Engaging and slightly mysterious, slowing down for the core question.",
+      "visual_note": "Clean Latin math text appears near the top: \\mu = \\frac{2 + 2 + 3 + 1}{4} = 2.0. Soft animated line indicators highlight each node's connections."
+    },
+    {
+      "id": "seg_04",
+      "spoken": "सबसे पहले डेव को देखिए, जिसका सिर्फ एक दोस्त है—कैरल। लेकिन कैरल के तीन दोस्त हैं, तो डेव के दोस्तों का औसत हुआ तीन। ऐलिस और बॉब दोनों के दो-दो दोस्त हैं, लेकिन जब वो अपने दोस्तों को देखते हैं, तो उनके दोस्तों का औसत ढाई निकलकर आता है। सिर्फ कैरल ही ऐसी है जिसके दोस्तों का औसत उसके खुद के दोस्तों से कम है।",
+      "voice_hint": "Explanatory, steady rhythm, emphasizing the surprising numbers.",
+      "visual_note": "Simple arrows point from Dave to Carol showing 3.0, and from Alice and Bob to their connections showing 2.5. Clean background with plenty of open space."
+    },
+    {
+      "id": "seg_05",
+      "spoken": "यानी चार में से तीन लोगों के लिए, उनके दोस्तों के पास उनसे ज़्यादा दोस्त हैं! और अगर हम इन सभी के दोस्तों के औसत का भी औसत निकालें, तो वह आता है लगभग 2.4... जो कि हमारे सामान्य औसत यानी 2 से बड़ा है।",
+      "voice_hint": "Revealing the core paradox with mild surprise and clarity.",
+      "visual_note": "Comparison text displays cleanly without any surrounding shapes or boxes: \\mu = 2.0 on top, \\mu_{\\text{friends}} = 2.42 below it. Clean contrast."
+    },
+    {
+      "id": "seg_06",
+      "spoken": "लेकिन ऐसा होता क्यों है? क्या यह गणित का कोई धोखा है? बिल्कुल नहीं। इसकी वजह बहुत सीधी है। जब हम हर व्यक्ति के दोस्तों की गिनती करते हैं, तो जो इंसान बहुत पॉपुलर होता है... जैसे कैरल... उसका नाम बार-बार गिनती में आता है! ऐलिस भी कैरल का नाम लेती है, बॉब भी कैरल का नाम लेता है, और डेव भी! यानी पॉपुलर लोग बार-बार गिने जाते हैं, जबकि कम दोस्तों वाले लोग गिनती में बहुत कम आते हैं।",
+      "voice_hint": "Conversational 'aha!' moment tone, building clarity.",
+      "visual_note": "The node Carol is softly highlighted. Clean line arrows from Alice, Bob, and Dave sweep inward toward Carol to show multiple counts."
+    },
+    {
+      "id": "seg_07",
+      "spoken": "इसे एक और उदाहरण से देखते हैं। मान लीजिए एक मशहूर स्टार या इन्फ्लुएंसर है और उसके आसपास चार आम लोग जुड़े हैं। यहाँ बीच वाले व्यक्ति के 4 दोस्त हैं, लेकिन बाकी चारों का सिर्फ 1-1 दोस्त है। अब उन चार लोगों से पूछिए, 'आपके दोस्त के कितने दोस्त हैं?' तो चारों का जवाब होगा—चार! यानी उन चारों को यही लगेगा कि उनका दोस्त उनसे 4 गुना ज़्यादा पॉपुलर है!",
+      "voice_hint": "Storytelling tone, expressive and energetic.",
+      "visual_note": "A 5-node star graph appears. Central node labeled Hub, 4 outer nodes labeled Leaf. Simple line connections. Math text reads: Hub Degree = 4, Leaf Degree = 1."
+    },
+    {
+      "id": "seg_08",
+      "spoken": "यह नियम सिर्फ दोस्ती तक सीमित नहीं है, यह हमारी रोज़मर्रा की ज़िंदगी में हर जगह दिखता है। कॉलेज की क्लास का उदाहरण लीजिए! मान लीजिए एक कॉलेज में सिर्फ दो क्लासरूम हैं—एक बड़ा हॉल जिसमें 90 बच्चे पढ़ते हैं, और एक छोटा कमरा जिसमें 10 बच्चे पढ़ते हैं।",
+      "voice_hint": "Smooth transition into everyday life comparison.",
+      "visual_note": "Clean split layout on screen. Left side shows a cluster of 90 dots labeled Class 1: 90 Students, Right side shows a small cluster of 10 dots labeled Class 2: 10 Students."
+    },
+    {
+      "id": "seg_09",
+      "spoken": "कॉलेज कहेगा कि हमारे यहाँ औसतन हर क्लास में 50 बच्चे हैं। लेकिन अगर आप बच्चों से जाकर पूछेंगे, तो 100 में से 90 बच्चे 90 बच्चों वाली बड़ी क्लास में बैठे हैं! इसलिए ज़्यादातर बच्चों को यही लगेगा कि क्लास बहुत भरी हुई और बड़ी है।",
+      "voice_hint": "Chuckling slightly, pointing out the funny contrast in perspective.",
+      "visual_note": "Text displays cleanly without boxes: Admin Average = 50, Student Average = 82."
+    },
+    {
+      "id": "seg_10",
+      "spoken": "यहाँ तक कि बस का इंतज़ार करते समय भी यही होता है। अगर बसें 5 मिनट और 15 मिनट के अंतर पर आती हैं, तो टाइमटेबल का औसत 10 मिनट है। लेकिन जब आप किसी भी अचानक समय पर बस स्टैंड पहुँचते हैं, तो इस बात की संभावना ज़्यादा होती है कि आप उस 15 मिनट वाले लंबे इंतज़ार के बीच में पहुँचें!",
+      "voice_hint": "Engaging, everyday conversational tone.",
+      "visual_note": "A clean timeline showing alternating short 5-minute intervals and long 15-minute intervals. A simple dot drops naturally into the longer 15-minute gap."
+    },
+    {
+      "id": "seg_11",
+      "spoken": "वैज्ञानिक इस अनोखे नियम का इस्तेमाल ज़िंदगियाँ बचाने के लिए करते हैं! जब कोई बीमारी या फ्लू फैलता है, तो रैंडम लोगों को ट्रैक करने से बीमारी का देर से पता चलता है। लेकिन अगर आप रैंडम लोगों के दोस्तों को ट्रैक करें, तो बीमारी का पता लगभग दो हफ्ते पहले ही चल जाता है! क्योंकि दोस्त ज़्यादा सोशल और कनेक्टेड होते हैं, इसलिए संक्रमण उन तक पहले पहुँचता है।",
+      "voice_hint": "Serious, fascinated, highlighting the real-world impact.",
+      "visual_note": "A simple animated network node simulation. Random sample vs Friend sample. Friend nodes turn color ~14 days earlier. Simple text label: Outbreak Early Warning: ~14 Days."
+    },
+    {
+      "id": "seg_12",
+      "spoken": "इसलिए अगली बार जब आप सोशल मीडिया पर दूसरों की चमक-दमक भरी ज़िंदगी देखें और खुद की तुलना करने लगें, तो याद रखिएगा—आपकी फ़ीड आपको समाज का असली आईना नहीं दिखा रही। आप सिर्फ गणित के एक नियम का अनुभव कर रहे हैं, जहाँ ज़्यादा एक्टिव लोग आपकी नज़रों के सामने बार-बार आते हैं। इसमें आपकी कोई कमी नहीं है, यह सिर्फ गणित का एक खूबसूरत खेल है!",
+      "voice_hint": "Empathetic, reassuring, warm closing delivery.",
+      "visual_note": "The network nodes smoothly contract back into a single clean central dot against a spacious, clean dark background, fading out elegantly."
+    }
+  ]
+}

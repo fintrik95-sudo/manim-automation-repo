@@ -1,0 +1,19 @@
+{
+  "direction": "minimal_editorial_story",
+  "background": "#0E141B",
+  "primary_ink": "#F8FAFC",
+  "secondary_ink": "#94A3B8",
+  "grid_muted": "#1E293B",
+  "accent_primary": "#38BDF8",
+  "accent_positive": "#10B981",
+  "accent_negative": "#FB7185",
+  "accent_highlight": "#FBBF24",
+  "font_sans": "sans-serif",
+  "font_mono": "monospace",
+  "sizes": {
+    "title": 44,
+    "label": 30,
+    "annotation": 26,
+    "hero_number": 56
+  }
+}

@@ -1,0 +1,4994 @@
+{
+  "language": "hi",
+  "duration": 264.12,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.96,
+      "text": "Reade the narration below with this delivery style, emotion and natural pacing.",
+      "words": [
+        {
+          "word": "Reade",
+          "start": 0.0,
+          "end": 0.28
+        },
+        {
+          "word": "the",
+          "start": 0.28,
+          "end": 0.36
+        },
+        {
+          "word": "narration",
+          "start": 0.36,
+          "end": 0.7
+        },
+        {
+          "word": "below",
+          "start": 0.7,
+          "end": 1.1
+        },
+        {
+          "word": "with",
+          "start": 1.1,
+          "end": 1.42
+        },
+        {
+          "word": "this",
+          "start": 1.42,
+          "end": 1.56
+        },
+        {
+          "word": "delivery",
+          "start": 1.56,
+          "end": 1.86
+        },
+        {
+          "word": "style,",
+          "start": 1.86,
+          "end": 2.44
+        },
+        {
+          "word": "emotion",
+          "start": 2.6,
+          "end": 2.92
+        },
+        {
+          "word": "and",
+          "start": 2.92,
+          "end": 3.2
+        },
+        {
+          "word": "natural",
+          "start": 3.2,
+          "end": 3.56
+        },
+        {
+          "word": "pacing.",
+          "start": 3.56,
+          "end": 3.96
+        }
+      ]
+    },
+    {
+      "start": 4.36,
+      "end": 7.7,
+      "text": "Do not speak these instructions aloud, only speak the narration text.",
+      "words": [
+        {
+          "word": "Do",
+          "start": 4.36,
+          "end": 4.44
+        },
+        {
+          "word": "not",
+          "start": 4.44,
+          "end": 4.62
+        },
+        {
+          "word": "speak",
+          "start": 4.62,
+          "end": 4.92
+        },
+        {
+          "word": "these",
+          "start": 4.92,
+          "end": 5.18
+        },
+        {
+          "word": "instructions",
+          "start": 5.18,
+          "end": 5.58
+        },
+        {
+          "word": "aloud,",
+          "start": 5.58,
+          "end": 5.92
+        },
+        {
+          "word": "only",
+          "start": 6.2,
+          "end": 6.46
+        },
+        {
+          "word": "speak",
+          "start": 6.46,
+          "end": 6.74
+        },
+        {
+          "word": "the",
+          "start": 6.74,
+          "end": 6.92
+        },
+        {
+          "word": "narration",
+          "start": 6.92,
+          "end": 7.16
+        },
+        {
+          "word": "text.",
+          "start": 7.16,
+          "end": 7.7
+        }
+      ]
+    },
+    {
+      "start": 8.96,
+      "end": 13.34,
+      "text": "Kha kabhi aap ne social media scroll karte hu yaa, yaa doso ki bhi chasam hai sus ki yaa hai,",
+      "words": [
+        {
+          "word": "Kha",
+          "start": 8.96,
+          "end": 9.22
+        },
+        {
+          "word": "kabhi",
+          "start": 9.22,
+          "end": 9.44
+        },
+        {
+          "word": "aap",
+          "start": 9.44,
+          "end": 9.6
+        },
+        {
+          "word": "ne",
+          "start": 9.6,
+          "end": 9.68
+        },
+        {
+          "word": "social",
+          "start": 9.68,
+          "end": 10.06
+        },
+        {
+          "word": "media",
+          "start": 10.06,
+          "end": 10.44
+        },
+        {
+          "word": "scroll",
+          "start": 10.44,
+          "end": 10.76
+        },
+        {
+          "word": "karte",
+          "start": 10.76,
+          "end": 11.1
+        },
+        {
+          "word": "hu",
+          "start": 11.1,
+          "end": 11.26
+        },
+        {
+          "word": "yaa,",
+          "start": 11.26,
+          "end": 11.8
+        },
+        {
+          "word": "yaa",
+          "start": 11.8,
+          "end": 11.8
+        },
+        {
+          "word": "doso",
+          "start": 11.8,
+          "end": 12.04
+        },
+        {
+          "word": "ki",
+          "start": 12.04,
+          "end": 12.16
+        },
+        {
+          "word": "bhi",
+          "start": 12.16,
+          "end": 12.3
+        },
+        {
+          "word": "chasam",
+          "start": 12.3,
+          "end": 12.66
+        },
+        {
+          "word": "hai",
+          "start": 12.66,
+          "end": 12.74
+        },
+        {
+          "word": "sus",
+          "start": 12.74,
+          "end": 12.9
+        },
+        {
+          "word": "ki",
+          "start": 12.9,
+          "end": 13.14
+        },
+        {
+          "word": "yaa",
+          "start": 13.14,
+          "end": 13.24
+        },
+        {
+          "word": "hai,",
+          "start": 13.24,
+          "end": 13.34
+        }
+      ]
+    },
+    {
+      "start": 13.68,
+      "end": 16.34,
+      "text": "ki aap ke aas pas ke logo ke aap se zada dos tha?",
+      "words": [
+        {
+          "word": "ki",
+          "start": 13.68,
+          "end": 13.78
+        },
+        {
+          "word": "aap",
+          "start": 13.78,
+          "end": 14.18
+        },
+        {
+          "word": "ke",
+          "start": 14.18,
+          "end": 14.24
+        },
+        {
+          "word": "aas",
+          "start": 14.24,
+          "end": 14.52
+        },
+        {
+          "word": "pas",
+          "start": 14.52,
+          "end": 14.66
+        },
+        {
+          "word": "ke",
+          "start": 14.66,
+          "end": 14.88
+        },
+        {
+          "word": "logo",
+          "start": 14.88,
+          "end": 15.14
+        },
+        {
+          "word": "ke",
+          "start": 15.14,
+          "end": 15.28
+        },
+        {
+          "word": "aap",
+          "start": 15.28,
+          "end": 15.6
+        },
+        {
+          "word": "se",
+          "start": 15.6,
+          "end": 15.72
+        },
+        {
+          "word": "zada",
+          "start": 15.72,
+          "end": 15.96
+        },
+        {
+          "word": "dos",
+          "start": 15.96,
+          "end": 16.2
+        },
+        {
+          "word": "tha?",
+          "start": 16.2,
+          "end": 16.34
+        }
+      ]
+    },
+    {
+      "start": 16.7,
+      "end": 19.2,
+      "text": "Waap se zada ghumte pirti hai, yaa zada popular hai?",
+      "words": [
+        {
+          "word": "Waap",
+          "start": 16.7,
+          "end": 17.08
+        },
+        {
+          "word": "se",
+          "start": 17.08,
+          "end": 17.16
+        },
+        {
+          "word": "zada",
+          "start": 17.16,
+          "end": 17.32
+        },
+        {
+          "word": "ghumte",
+          "start": 17.32,
+          "end": 17.72
+        },
+        {
+          "word": "pirti",
+          "start": 17.72,
+          "end": 18.02
+        },
+        {
+          "word": "hai,",
+          "start": 18.02,
+          "end": 18.12
+        },
+        {
+          "word": "yaa",
+          "start": 18.32,
+          "end": 18.48
+        },
+        {
+          "word": "zada",
+          "start": 18.48,
+          "end": 18.7
+        },
+        {
+          "word": "popular",
+          "start": 18.7,
+          "end": 19.04
+        },
+        {
+          "word": "hai?",
+          "start": 19.04,
+          "end": 19.2
+        }
+      ]
+    },
+    {
+      "start": 19.94,
+      "end": 22.1,
+      "text": "Kabhi kabhi kaa bi lakta hai ki, siyaid haam mihi koi kami hai.",
+      "words": [
+        {
+          "word": "Kabhi",
+          "start": 19.94,
+          "end": 20.12
+        },
+        {
+          "word": "kabhi",
+          "start": 20.12,
+          "end": 20.24
+        },
+        {
+          "word": "kaa",
+          "start": 20.24,
+          "end": 20.24
+        },
+        {
+          "word": "bi",
+          "start": 20.24,
+          "end": 20.26
+        },
+        {
+          "word": "lakta",
+          "start": 20.26,
+          "end": 20.48
+        },
+        {
+          "word": "hai",
+          "start": 20.48,
+          "end": 20.52
+        },
+        {
+          "word": "ki,",
+          "start": 20.52,
+          "end": 20.64
+        },
+        {
+          "word": "siyaid",
+          "start": 20.9,
+          "end": 21.12
+        },
+        {
+          "word": "haam",
+          "start": 21.12,
+          "end": 21.42
+        },
+        {
+          "word": "mihi",
+          "start": 21.42,
+          "end": 21.62
+        },
+        {
+          "word": "koi",
+          "start": 21.62,
+          "end": 21.74
+        },
+        {
+          "word": "kami",
+          "start": 21.74,
+          "end": 21.98
+        },
+        {
+          "word": "hai.",
+          "start": 21.98,
+          "end": 22.1
+        }
+      ]
+    },
+    {
+      "start": 22.82,
+      "end": 25.18,
+      "text": "Likin sach ye hai ki ye sirfaap ki sosch nahi hai.",
+      "words": [
+        {
+          "word": "Likin",
+          "start": 22.82,
+          "end": 23.04
+        },
+        {
+          "word": "sach",
+          "start": 23.04,
+          "end": 23.34
+        },
+        {
+          "word": "ye",
+          "start": 23.34,
+          "end": 23.5
+        },
+        {
+          "word": "hai",
+          "start": 23.5,
+          "end": 23.7
+        },
+        {
+          "word": "ki",
+          "start": 23.7,
+          "end": 24.0
+        },
+        {
+          "word": "ye",
+          "start": 24.0,
+          "end": 24.08
+        },
+        {
+          "word": "sirfaap",
+          "start": 24.08,
+          "end": 24.48
+        },
+        {
+          "word": "ki",
+          "start": 24.48,
+          "end": 24.54
+        },
+        {
+          "word": "sosch",
+          "start": 24.54,
+          "end": 24.9
+        },
+        {
+          "word": "nahi",
+          "start": 24.9,
+          "end": 25.08
+        },
+        {
+          "word": "hai.",
+          "start": 25.08,
+          "end": 25.18
+        }
+      ]
+    },
+    {
+      "start": 25.18,
+      "end": 28.72,
+      "text": "Ise ke pise ghanit ka ik, bhooth hi dil chas miyam kankar rahi,",
+      "words": [
+        {
+          "word": "Ise",
+          "start": 25.18,
+          "end": 25.82
+        },
+        {
+          "word": "ke",
+          "start": 25.82,
+          "end": 25.9
+        },
+        {
+          "word": "pise",
+          "start": 25.9,
+          "end": 26.14
+        },
+        {
+          "word": "ghanit",
+          "start": 26.14,
+          "end": 26.5
+        },
+        {
+          "word": "ka",
+          "start": 26.5,
+          "end": 26.62
+        },
+        {
+          "word": "ik,",
+          "start": 26.62,
+          "end": 26.74
+        },
+        {
+          "word": "bhooth",
+          "start": 26.88,
+          "end": 27.24
+        },
+        {
+          "word": "hi",
+          "start": 27.24,
+          "end": 27.36
+        },
+        {
+          "word": "dil",
+          "start": 27.36,
+          "end": 27.6
+        },
+        {
+          "word": "chas",
+          "start": 27.6,
+          "end": 27.78
+        },
+        {
+          "word": "miyam",
+          "start": 27.78,
+          "end": 28.1
+        },
+        {
+          "word": "kankar",
+          "start": 28.1,
+          "end": 28.44
+        },
+        {
+          "word": "rahi,",
+          "start": 28.44,
+          "end": 28.72
+        }
+      ]
+    },
+    {
+      "start": 28.96,
+      "end": 30.76,
+      "text": "jhe se friend ship paradox kaiti hai.",
+      "words": [
+        {
+          "word": "jhe",
+          "start": 28.96,
+          "end": 29.2
+        },
+        {
+          "word": "se",
+          "start": 29.2,
+          "end": 29.38
+        },
+        {
+          "word": "friend",
+          "start": 29.38,
+          "end": 29.68
+        },
+        {
+          "word": "ship",
+          "start": 29.68,
+          "end": 29.9
+        },
+        {
+          "word": "paradox",
+          "start": 29.9,
+          "end": 30.22
+        },
+        {
+          "word": "kaiti",
+          "start": 30.22,
+          "end": 30.68
+        },
+        {
+          "word": "hai.",
+          "start": 30.68,
+          "end": 30.76
+        }
+      ]
+    },
+    {
+      "start": 31.6,
+      "end": 33.66,
+      "text": "Ise bhi kul aasan tari ke se samajne ki liye,",
+      "words": [
+        {
+          "word": "Ise",
+          "start": 31.6,
+          "end": 31.72
+        },
+        {
+          "word": "bhi",
+          "start": 31.72,
+          "end": 31.88
+        },
+        {
+          "word": "kul",
+          "start": 31.88,
+          "end": 32.02
+        },
+        {
+          "word": "aasan",
+          "start": 32.02,
+          "end": 32.6
+        },
+        {
+          "word": "tari",
+          "start": 32.6,
+          "end": 32.76
+        },
+        {
+          "word": "ke",
+          "start": 32.76,
+          "end": 32.9
+        },
+        {
+          "word": "se",
+          "start": 32.9,
+          "end": 33.04
+        },
+        {
+          "word": "samajne",
+          "start": 33.04,
+          "end": 33.36
+        },
+        {
+          "word": "ki",
+          "start": 33.36,
+          "end": 33.44
+        },
+        {
+          "word": "liye,",
+          "start": 33.44,
+          "end": 33.66
+        }
+      ]
+    },
+    {
+      "start": 33.94,
+      "end": 36.02,
+      "text": "chali ye, char dosno ka ik, chota sa grub dekte hai.",
+      "words": [
+        {
+          "word": "chali",
+          "start": 33.94,
+          "end": 34.08
+        },
+        {
+          "word": "ye,",
+          "start": 34.08,
+          "end": 34.16
+        },
+        {
+          "word": "char",
+          "start": 34.38,
+          "end": 34.48
+        },
+        {
+          "word": "dosno",
+          "start": 34.48,
+          "end": 34.86
+        },
+        {
+          "word": "ka",
+          "start": 34.86,
+          "end": 34.98
+        },
+        {
+          "word": "ik,",
+          "start": 34.98,
+          "end": 35.1
+        },
+        {
+          "word": "chota",
+          "start": 35.2,
+          "end": 35.32
+        },
+        {
+          "word": "sa",
+          "start": 35.32,
+          "end": 35.46
+        },
+        {
+          "word": "grub",
+          "start": 35.46,
+          "end": 35.62
+        },
+        {
+          "word": "dekte",
+          "start": 35.62,
+          "end": 35.92
+        },
+        {
+          "word": "hai.",
+          "start": 35.92,
+          "end": 36.02
+        }
+      ]
+    },
+    {
+      "start": 36.48,
+      "end": 38.82,
+      "text": "Alice, Bob, Carol, or Dave.",
+      "words": [
+        {
+          "word": "Alice,",
+          "start": 36.48,
+          "end": 36.72
+        },
+        {
+          "word": "Bob,",
+          "start": 37.26,
+          "end": 37.38
+        },
+        {
+          "word": "Carol,",
+          "start": 37.94,
+          "end": 38.14
+        },
+        {
+          "word": "or",
+          "start": 38.58,
+          "end": 38.66
+        },
+        {
+          "word": "Dave.",
+          "start": 38.66,
+          "end": 38.82
+        }
+      ]
+    },
+    {
+      "start": 39.74,
+      "end": 41.5,
+      "text": "Agra am gini ki, kiske kitne dos tha?",
+      "words": [
+        {
+          "word": "Agra",
+          "start": 39.74,
+          "end": 40.02
+        },
+        {
+          "word": "am",
+          "start": 40.02,
+          "end": 40.14
+        },
+        {
+          "word": "gini",
+          "start": 40.14,
+          "end": 40.26
+        },
+        {
+          "word": "ki,",
+          "start": 40.26,
+          "end": 40.42
+        },
+        {
+          "word": "kiske",
+          "start": 40.64,
+          "end": 40.82
+        },
+        {
+          "word": "kitne",
+          "start": 40.82,
+          "end": 41.16
+        },
+        {
+          "word": "dos",
+          "start": 41.16,
+          "end": 41.32
+        },
+        {
+          "word": "tha?",
+          "start": 41.32,
+          "end": 41.5
+        }
+      ]
+    },
+    {
+      "start": 41.86,
+      "end": 42.92,
+      "text": "Alice ke do dos tha?",
+      "words": [
+        {
+          "word": "Alice",
+          "start": 41.86,
+          "end": 42.22
+        },
+        {
+          "word": "ke",
+          "start": 42.22,
+          "end": 42.4
+        },
+        {
+          "word": "do",
+          "start": 42.4,
+          "end": 42.56
+        },
+        {
+          "word": "dos",
+          "start": 42.56,
+          "end": 42.82
+        },
+        {
+          "word": "tha?",
+          "start": 42.82,
+          "end": 42.92
+        }
+      ]
+    },
+    {
+      "start": 43.22,
+      "end": 46.48,
+      "text": "Bob ke do, Carol ke tine, or Dave ka sef ek dos tha?",
+      "words": [
+        {
+          "word": "Bob",
+          "start": 43.22,
+          "end": 43.58
+        },
+        {
+          "word": "ke",
+          "start": 43.58,
+          "end": 43.78
+        },
+        {
+          "word": "do,",
+          "start": 43.78,
+          "end": 43.94
+        },
+        {
+          "word": "Carol",
+          "start": 44.42,
+          "end": 44.6
+        },
+        {
+          "word": "ke",
+          "start": 44.6,
+          "end": 44.78
+        },
+        {
+          "word": "tine,",
+          "start": 44.78,
+          "end": 44.98
+        },
+        {
+          "word": "or",
+          "start": 45.38,
+          "end": 45.44
+        },
+        {
+          "word": "Dave",
+          "start": 45.44,
+          "end": 45.62
+        },
+        {
+          "word": "ka",
+          "start": 45.62,
+          "end": 45.8
+        },
+        {
+          "word": "sef",
+          "start": 45.8,
+          "end": 46.02
+        },
+        {
+          "word": "ek",
+          "start": 46.02,
+          "end": 46.1
+        },
+        {
+          "word": "dos",
+          "start": 46.1,
+          "end": 46.28
+        },
+        {
+          "word": "tha?",
+          "start": 46.28,
+          "end": 46.48
+        }
+      ]
+    },
+    {
+      "start": 47.28,
+      "end": 49.46,
+      "text": "Ise bhi kul aasan tari ke se samajne ki liye,",
+      "words": [
+        {
+          "word": "Ise",
+          "start": 47.28,
+          "end": 47.64
+        },
+        {
+          "word": "bhi",
+          "start": 47.64,
+          "end": 47.8
+        },
+        {
+          "word": "kul",
+          "start": 47.8,
+          "end": 47.92
+        },
+        {
+          "word": "aasan",
+          "start": 47.92,
+          "end": 48.46
+        },
+        {
+          "word": "tari",
+          "start": 48.46,
+          "end": 48.62
+        },
+        {
+          "word": "ke",
+          "start": 48.62,
+          "end": 48.76
+        },
+        {
+          "word": "se",
+          "start": 48.76,
+          "end": 48.86
+        },
+        {
+          "word": "samajne",
+          "start": 48.86,
+          "end": 49.14
+        },
+        {
+          "word": "ki",
+          "start": 49.14,
+          "end": 49.3
+        },
+        {
+          "word": "liye,",
+          "start": 49.3,
+          "end": 49.46
+        }
+      ]
+    },
+    {
+      "start": 49.68,
+      "end": 51.72,
+      "text": "chali ye, char dosno ka ik, chota sa grub dekte hai.",
+      "words": [
+        {
+          "word": "chali",
+          "start": 49.68,
+          "end": 49.78
+        },
+        {
+          "word": "ye,",
+          "start": 49.78,
+          "end": 49.86
+        },
+        {
+          "word": "char",
+          "start": 50.08,
+          "end": 50.22
+        },
+        {
+          "word": "dosno",
+          "start": 50.22,
+          "end": 50.6
+        },
+        {
+          "word": "ka",
+          "start": 50.6,
+          "end": 50.72
+        },
+        {
+          "word": "ik,",
+          "start": 50.72,
+          "end": 50.8
+        },
+        {
+          "word": "chota",
+          "start": 50.9,
+          "end": 51.02
+        },
+        {
+          "word": "sa",
+          "start": 51.02,
+          "end": 51.16
+        },
+        {
+          "word": "grub",
+          "start": 51.16,
+          "end": 51.32
+        },
+        {
+          "word": "dekte",
+          "start": 51.32,
+          "end": 51.6
+        },
+        {
+          "word": "hai.",
+          "start": 51.6,
+          "end": 51.72
+        }
+      ]
+    },
+    {
+      "start": 52.08,
+      "end": 54.44,
+      "text": "Alice, Bob, Carol, or Dave.",
+      "words": [
+        {
+          "word": "Alice,",
+          "start": 52.08,
+          "end": 52.34
+        },
+        {
+          "word": "Bob,",
+          "start": 52.92,
+          "end": 53.02
+        },
+        {
+          "word": "Carol,",
+          "start": 53.6,
+          "end": 53.78
+        },
+        {
+          "word": "or",
+          "start": 54.22,
+          "end": 54.26
+        },
+        {
+          "word": "Dave.",
+          "start": 54.26,
+          "end": 54.44
+        }
+      ]
+    },
+    {
+      "start": 55.12,
+      "end": 56.74,
+      "text": "Agra am gini ki ki, kiske kitne dos tha?",
+      "words": [
+        {
+          "word": "Agra",
+          "start": 55.12,
+          "end": 55.48
+        },
+        {
+          "word": "am",
+          "start": 55.48,
+          "end": 55.6
+        },
+        {
+          "word": "gini",
+          "start": 55.6,
+          "end": 55.7
+        },
+        {
+          "word": "ki",
+          "start": 55.7,
+          "end": 55.9
+        },
+        {
+          "word": "ki,",
+          "start": 55.9,
+          "end": 55.94
+        },
+        {
+          "word": "kiske",
+          "start": 55.94,
+          "end": 56.08
+        },
+        {
+          "word": "kitne",
+          "start": 56.08,
+          "end": 56.4
+        },
+        {
+          "word": "dos",
+          "start": 56.4,
+          "end": 56.58
+        },
+        {
+          "word": "tha?",
+          "start": 56.58,
+          "end": 56.74
+        }
+      ]
+    },
+    {
+      "start": 57.02,
+      "end": 58.06,
+      "text": "Alice ke do dos tha?",
+      "words": [
+        {
+          "word": "Alice",
+          "start": 57.02,
+          "end": 57.38
+        },
+        {
+          "word": "ke",
+          "start": 57.38,
+          "end": 57.56
+        },
+        {
+          "word": "do",
+          "start": 57.56,
+          "end": 57.7
+        },
+        {
+          "word": "dos",
+          "start": 57.7,
+          "end": 57.96
+        },
+        {
+          "word": "tha?",
+          "start": 57.96,
+          "end": 58.06
+        }
+      ]
+    },
+    {
+      "start": 58.32,
+      "end": 61.42,
+      "text": "Bob ke do, Carol ke tine, or Dave ka sef ek dos tha?",
+      "words": [
+        {
+          "word": "Bob",
+          "start": 58.32,
+          "end": 58.68
+        },
+        {
+          "word": "ke",
+          "start": 58.68,
+          "end": 58.88
+        },
+        {
+          "word": "do,",
+          "start": 58.88,
+          "end": 59.02
+        },
+        {
+          "word": "Carol",
+          "start": 59.46,
+          "end": 59.64
+        },
+        {
+          "word": "ke",
+          "start": 59.64,
+          "end": 59.8
+        },
+        {
+          "word": "tine,",
+          "start": 59.8,
+          "end": 59.98
+        },
+        {
+          "word": "or",
+          "start": 60.34,
+          "end": 60.42
+        },
+        {
+          "word": "Dave",
+          "start": 60.42,
+          "end": 60.6
+        },
+        {
+          "word": "ka",
+          "start": 60.6,
+          "end": 60.78
+        },
+        {
+          "word": "sef",
+          "start": 60.78,
+          "end": 60.98
+        },
+        {
+          "word": "ek",
+          "start": 60.98,
+          "end": 61.12
+        },
+        {
+          "word": "dos",
+          "start": 61.12,
+          "end": 61.24
+        },
+        {
+          "word": "tha?",
+          "start": 61.24,
+          "end": 61.42
+        }
+      ]
+    },
+    {
+      "start": 61.68,
+      "end": 63.62,
+      "text": "Agra am agra am es pure grup ka aasan tani ka liye,",
+      "words": [
+        {
+          "word": "Agra",
+          "start": 61.68,
+          "end": 62.04
+        },
+        {
+          "word": "am",
+          "start": 62.04,
+          "end": 62.16
+        },
+        {
+          "word": "agra",
+          "start": 62.16,
+          "end": 62.16
+        },
+        {
+          "word": "am",
+          "start": 62.16,
+          "end": 62.16
+        },
+        {
+          "word": "es",
+          "start": 62.16,
+          "end": 62.26
+        },
+        {
+          "word": "pure",
+          "start": 62.26,
+          "end": 62.54
+        },
+        {
+          "word": "grup",
+          "start": 62.54,
+          "end": 62.72
+        },
+        {
+          "word": "ka",
+          "start": 62.72,
+          "end": 62.88
+        },
+        {
+          "word": "aasan",
+          "start": 62.88,
+          "end": 63.22
+        },
+        {
+          "word": "tani",
+          "start": 63.22,
+          "end": 63.38
+        },
+        {
+          "word": "ka",
+          "start": 63.38,
+          "end": 63.48
+        },
+        {
+          "word": "liye,",
+          "start": 63.48,
+          "end": 63.62
+        }
+      ]
+    },
+    {
+      "start": 63.8,
+      "end": 66.72,
+      "text": "iha ni kul dos tom ko, logou ki, sankhe se bhaag dhein,",
+      "words": [
+        {
+          "word": "iha",
+          "start": 63.8,
+          "end": 64.12
+        },
+        {
+          "word": "ni",
+          "start": 64.12,
+          "end": 64.18
+        },
+        {
+          "word": "kul",
+          "start": 64.18,
+          "end": 64.44
+        },
+        {
+          "word": "dos",
+          "start": 64.44,
+          "end": 64.68
+        },
+        {
+          "word": "tom",
+          "start": 64.68,
+          "end": 64.9
+        },
+        {
+          "word": "ko,",
+          "start": 64.9,
+          "end": 65.06
+        },
+        {
+          "word": "logou",
+          "start": 65.18,
+          "end": 65.34
+        },
+        {
+          "word": "ki,",
+          "start": 65.34,
+          "end": 65.5
+        },
+        {
+          "word": "sankhe",
+          "start": 65.66,
+          "end": 65.94
+        },
+        {
+          "word": "se",
+          "start": 65.94,
+          "end": 66.08
+        },
+        {
+          "word": "bhaag",
+          "start": 66.08,
+          "end": 66.48
+        },
+        {
+          "word": "dhein,",
+          "start": 66.48,
+          "end": 66.72
+        }
+      ]
+    },
+    {
+      "start": 67.08,
+      "end": 69.46,
+      "text": "to aasan har haa rean sani ke do dos thi nik lein ge.",
+      "words": [
+        {
+          "word": "to",
+          "start": 67.08,
+          "end": 67.16
+        },
+        {
+          "word": "aasan",
+          "start": 67.16,
+          "end": 67.56
+        },
+        {
+          "word": "har",
+          "start": 67.56,
+          "end": 67.86
+        },
+        {
+          "word": "haa",
+          "start": 67.86,
+          "end": 67.94
+        },
+        {
+          "word": "rean",
+          "start": 67.94,
+          "end": 68.1
+        },
+        {
+          "word": "sani",
+          "start": 68.1,
+          "end": 68.28
+        },
+        {
+          "word": "ke",
+          "start": 68.28,
+          "end": 68.46
+        },
+        {
+          "word": "do",
+          "start": 68.46,
+          "end": 68.72
+        },
+        {
+          "word": "dos",
+          "start": 68.72,
+          "end": 69.02
+        },
+        {
+          "word": "thi",
+          "start": 69.02,
+          "end": 69.12
+        },
+        {
+          "word": "nik",
+          "start": 69.12,
+          "end": 69.26
+        },
+        {
+          "word": "lein",
+          "start": 69.26,
+          "end": 69.34
+        },
+        {
+          "word": "ge.",
+          "start": 69.34,
+          "end": 69.46
+        }
+      ]
+    },
+    {
+      "start": 70.1,
+      "end": 71.4,
+      "text": "Abkhil ko throa sa baadal tein.",
+      "words": [
+        {
+          "word": "Abkhil",
+          "start": 70.1,
+          "end": 70.46
+        },
+        {
+          "word": "ko",
+          "start": 70.46,
+          "end": 70.58
+        },
+        {
+          "word": "throa",
+          "start": 70.58,
+          "end": 70.86
+        },
+        {
+          "word": "sa",
+          "start": 70.86,
+          "end": 70.94
+        },
+        {
+          "word": "baadal",
+          "start": 70.94,
+          "end": 71.22
+        },
+        {
+          "word": "tein.",
+          "start": 71.22,
+          "end": 71.4
+        }
+      ]
+    },
+    {
+      "start": 71.9,
+      "end": 74.24,
+      "text": "Ise bhar haa rean sani ke paas ja ka rons se puchinghe,",
+      "words": [
+        {
+          "word": "Ise",
+          "start": 71.9,
+          "end": 72.1
+        },
+        {
+          "word": "bhar",
+          "start": 72.1,
+          "end": 72.26
+        },
+        {
+          "word": "haa",
+          "start": 72.26,
+          "end": 72.46
+        },
+        {
+          "word": "rean",
+          "start": 72.46,
+          "end": 72.74
+        },
+        {
+          "word": "sani",
+          "start": 72.74,
+          "end": 72.88
+        },
+        {
+          "word": "ke",
+          "start": 72.88,
+          "end": 73.04
+        },
+        {
+          "word": "paas",
+          "start": 73.04,
+          "end": 73.22
+        },
+        {
+          "word": "ja",
+          "start": 73.22,
+          "end": 73.34
+        },
+        {
+          "word": "ka",
+          "start": 73.34,
+          "end": 73.46
+        },
+        {
+          "word": "rons",
+          "start": 73.46,
+          "end": 73.58
+        },
+        {
+          "word": "se",
+          "start": 73.58,
+          "end": 73.72
+        },
+        {
+          "word": "puchinghe,",
+          "start": 73.72,
+          "end": 74.24
+        }
+      ]
+    },
+    {
+      "start": 74.46,
+      "end": 76.74,
+      "text": "to tame haa re dostoong ke aasatan kitne dos tha?",
+      "words": [
+        {
+          "word": "to",
+          "start": 74.46,
+          "end": 74.72
+        },
+        {
+          "word": "tame",
+          "start": 74.72,
+          "end": 74.82
+        },
+        {
+          "word": "haa",
+          "start": 74.82,
+          "end": 75.0
+        },
+        {
+          "word": "re",
+          "start": 75.0,
+          "end": 75.0
+        },
+        {
+          "word": "dostoong",
+          "start": 75.0,
+          "end": 75.6
+        },
+        {
+          "word": "ke",
+          "start": 75.6,
+          "end": 75.68
+        },
+        {
+          "word": "aasatan",
+          "start": 75.68,
+          "end": 76.08
+        },
+        {
+          "word": "kitne",
+          "start": 76.08,
+          "end": 76.42
+        },
+        {
+          "word": "dos",
+          "start": 76.42,
+          "end": 76.6
+        },
+        {
+          "word": "tha?",
+          "start": 76.6,
+          "end": 76.74
+        }
+      ]
+    },
+    {
+      "start": 77.24,
+      "end": 79.94,
+      "text": "Sapse bhai le Dave ko dek hi, jiska sif ek dos tha?",
+      "words": [
+        {
+          "word": "Sapse",
+          "start": 77.24,
+          "end": 77.6
+        },
+        {
+          "word": "bhai",
+          "start": 77.6,
+          "end": 77.8
+        },
+        {
+          "word": "le",
+          "start": 77.8,
+          "end": 77.88
+        },
+        {
+          "word": "Dave",
+          "start": 77.88,
+          "end": 78.12
+        },
+        {
+          "word": "ko",
+          "start": 78.12,
+          "end": 78.32
+        },
+        {
+          "word": "dek",
+          "start": 78.32,
+          "end": 78.48
+        },
+        {
+          "word": "hi,",
+          "start": 78.48,
+          "end": 78.58
+        },
+        {
+          "word": "jiska",
+          "start": 78.7,
+          "end": 79.1
+        },
+        {
+          "word": "sif",
+          "start": 79.1,
+          "end": 79.3
+        },
+        {
+          "word": "ek",
+          "start": 79.3,
+          "end": 79.52
+        },
+        {
+          "word": "dos",
+          "start": 79.52,
+          "end": 79.74
+        },
+        {
+          "word": "tha?",
+          "start": 79.74,
+          "end": 79.94
+        }
+      ]
+    },
+    {
+      "start": 80.16,
+      "end": 80.48,
+      "text": "Carol,",
+      "words": [
+        {
+          "word": "Carol,",
+          "start": 80.16,
+          "end": 80.48
+        }
+      ]
+    },
+    {
+      "start": 80.48,
+      "end": 85.06,
+      "text": "لیکن كیرل کے تین دوست ہیں تو دیف کے دوستوں کا اوست ہوا تین",
+      "words": [
+        {
+          "word": "لیکن",
+          "start": 80.48,
+          "end": 81.28
+        },
+        {
+          "word": "كیرل",
+          "start": 81.28,
+          "end": 81.72
+        },
+        {
+          "word": "کے",
+          "start": 81.72,
+          "end": 81.86
+        },
+        {
+          "word": "تین",
+          "start": 81.86,
+          "end": 82.2
+        },
+        {
+          "word": "دوست",
+          "start": 82.2,
+          "end": 82.48
+        },
+        {
+          "word": "ہیں",
+          "start": 82.48,
+          "end": 82.6
+        },
+        {
+          "word": "تو",
+          "start": 82.6,
+          "end": 83.08
+        },
+        {
+          "word": "دیف",
+          "start": 83.08,
+          "end": 83.5
+        },
+        {
+          "word": "کے",
+          "start": 83.5,
+          "end": 83.62
+        },
+        {
+          "word": "دوستوں",
+          "start": 83.62,
+          "end": 83.98
+        },
+        {
+          "word": "کا",
+          "start": 83.98,
+          "end": 84.12
+        },
+        {
+          "word": "اوست",
+          "start": 84.12,
+          "end": 84.38
+        },
+        {
+          "word": "ہوا",
+          "start": 84.38,
+          "end": 84.62
+        },
+        {
+          "word": "تین",
+          "start": 84.62,
+          "end": 85.06
+        }
+      ]
+    },
+    {
+      "start": 85.06,
+      "end": 92.72,
+      "text": "ایلس اور باب دونوں کے دو دو دوست ہیں لیکن جب وہ اپنے دوستوں کو دیکھتے ہیں تو ان کے دوستوں کا اوست دائی نکل کراتا ہے",
+      "words": [
+        {
+          "word": "ایلس",
+          "start": 85.06,
+          "end": 86.08
+        },
+        {
+          "word": "اور",
+          "start": 86.08,
+          "end": 86.22
+        },
+        {
+          "word": "باب",
+          "start": 86.22,
+          "end": 86.46
+        },
+        {
+          "word": "دونوں",
+          "start": 86.46,
+          "end": 86.96
+        },
+        {
+          "word": "کے",
+          "start": 86.96,
+          "end": 87.08
+        },
+        {
+          "word": "دو",
+          "start": 87.08,
+          "end": 87.26
+        },
+        {
+          "word": "دو",
+          "start": 87.26,
+          "end": 87.36
+        },
+        {
+          "word": "دوست",
+          "start": 87.36,
+          "end": 87.66
+        },
+        {
+          "word": "ہیں",
+          "start": 87.66,
+          "end": 87.76
+        },
+        {
+          "word": "لیکن",
+          "start": 87.76,
+          "end": 88.34
+        },
+        {
+          "word": "جب",
+          "start": 88.34,
+          "end": 88.5
+        },
+        {
+          "word": "وہ",
+          "start": 88.5,
+          "end": 88.66
+        },
+        {
+          "word": "اپنے",
+          "start": 88.66,
+          "end": 88.88
+        },
+        {
+          "word": "دوستوں",
+          "start": 88.88,
+          "end": 89.2
+        },
+        {
+          "word": "کو",
+          "start": 89.2,
+          "end": 89.32
+        },
+        {
+          "word": "دیکھتے",
+          "start": 89.32,
+          "end": 89.68
+        },
+        {
+          "word": "ہیں",
+          "start": 89.68,
+          "end": 89.88
+        },
+        {
+          "word": "تو",
+          "start": 89.88,
+          "end": 90.14
+        },
+        {
+          "word": "ان",
+          "start": 90.14,
+          "end": 90.38
+        },
+        {
+          "word": "کے",
+          "start": 90.38,
+          "end": 90.5
+        },
+        {
+          "word": "دوستوں",
+          "start": 90.5,
+          "end": 90.98
+        },
+        {
+          "word": "کا",
+          "start": 90.98,
+          "end": 91.1
+        },
+        {
+          "word": "اوست",
+          "start": 91.1,
+          "end": 91.38
+        },
+        {
+          "word": "دائی",
+          "start": 91.38,
+          "end": 91.92
+        },
+        {
+          "word": "نکل",
+          "start": 91.92,
+          "end": 92.16
+        },
+        {
+          "word": "کراتا",
+          "start": 92.16,
+          "end": 92.52
+        },
+        {
+          "word": "ہے",
+          "start": 92.52,
+          "end": 92.72
+        }
+      ]
+    },
+    {
+      "start": 92.72,
+      "end": 97.4,
+      "text": "صرف كیرلی ایسی ہے جس کے دوستوں کا اوست اُس کے خود کے دوستوں سے کم ہے",
+      "words": [
+        {
+          "word": "صرف",
+          "start": 92.72,
+          "end": 93.38
+        },
+        {
+          "word": "كیرلی",
+          "start": 93.38,
+          "end": 93.84
+        },
+        {
+          "word": "ایسی",
+          "start": 93.84,
+          "end": 94.16
+        },
+        {
+          "word": "ہے",
+          "start": 94.16,
+          "end": 94.26
+        },
+        {
+          "word": "جس",
+          "start": 94.26,
+          "end": 94.6
+        },
+        {
+          "word": "کے",
+          "start": 94.6,
+          "end": 94.7
+        },
+        {
+          "word": "دوستوں",
+          "start": 94.7,
+          "end": 95.14
+        },
+        {
+          "word": "کا",
+          "start": 95.14,
+          "end": 95.26
+        },
+        {
+          "word": "اوست",
+          "start": 95.26,
+          "end": 95.56
+        },
+        {
+          "word": "اُس",
+          "start": 95.56,
+          "end": 95.94
+        },
+        {
+          "word": "کے",
+          "start": 95.94,
+          "end": 96.02
+        },
+        {
+          "word": "خود",
+          "start": 96.02,
+          "end": 96.28
+        },
+        {
+          "word": "کے",
+          "start": 96.28,
+          "end": 96.4
+        },
+        {
+          "word": "دوستوں",
+          "start": 96.4,
+          "end": 96.76
+        },
+        {
+          "word": "سے",
+          "start": 96.76,
+          "end": 96.9
+        },
+        {
+          "word": "کم",
+          "start": 96.9,
+          "end": 97.22
+        },
+        {
+          "word": "ہے",
+          "start": 97.22,
+          "end": 97.4
+        }
+      ]
+    },
+    {
+      "start": 97.4,
+      "end": 102.58,
+      "text": "یعنی چار میں سے تین لوگوں کے لیے ان کے دوستوں کے پاس اُن سے زیادہ دوست ہیں",
+      "words": [
+        {
+          "word": "یعنی",
+          "start": 97.4,
+          "end": 98.32
+        },
+        {
+          "word": "چار",
+          "start": 98.32,
+          "end": 98.64
+        },
+        {
+          "word": "میں",
+          "start": 98.64,
+          "end": 98.76
+        },
+        {
+          "word": "سے",
+          "start": 98.76,
+          "end": 98.88
+        },
+        {
+          "word": "تین",
+          "start": 98.88,
+          "end": 99.2
+        },
+        {
+          "word": "لوگوں",
+          "start": 99.2,
+          "end": 99.48
+        },
+        {
+          "word": "کے",
+          "start": 99.48,
+          "end": 99.62
+        },
+        {
+          "word": "لیے",
+          "start": 99.62,
+          "end": 99.92
+        },
+        {
+          "word": "ان",
+          "start": 99.92,
+          "end": 100.26
+        },
+        {
+          "word": "کے",
+          "start": 100.26,
+          "end": 100.44
+        },
+        {
+          "word": "دوستوں",
+          "start": 100.44,
+          "end": 100.92
+        },
+        {
+          "word": "کے",
+          "start": 100.92,
+          "end": 101.02
+        },
+        {
+          "word": "پاس",
+          "start": 101.02,
+          "end": 101.2
+        },
+        {
+          "word": "اُن",
+          "start": 101.2,
+          "end": 101.4
+        },
+        {
+          "word": "سے",
+          "start": 101.4,
+          "end": 101.62
+        },
+        {
+          "word": "زیادہ",
+          "start": 101.62,
+          "end": 102.14
+        },
+        {
+          "word": "دوست",
+          "start": 102.14,
+          "end": 102.42
+        },
+        {
+          "word": "ہیں",
+          "start": 102.42,
+          "end": 102.58
+        }
+      ]
+    },
+    {
+      "start": 102.58,
+      "end": 109.08,
+      "text": "اور اگر میں سبھی کے دوستوں کے اوست کا بھی اوست نکلیں تو وہ آتا ہے لگبک دو دشملف چار",
+      "words": [
+        {
+          "word": "اور",
+          "start": 102.58,
+          "end": 103.16
+        },
+        {
+          "word": "اگر",
+          "start": 103.16,
+          "end": 103.32
+        },
+        {
+          "word": "میں",
+          "start": 103.32,
+          "end": 103.46
+        },
+        {
+          "word": "سبھی",
+          "start": 103.46,
+          "end": 103.9
+        },
+        {
+          "word": "کے",
+          "start": 103.9,
+          "end": 104.06
+        },
+        {
+          "word": "دوستوں",
+          "start": 104.06,
+          "end": 104.46
+        },
+        {
+          "word": "کے",
+          "start": 104.46,
+          "end": 104.6
+        },
+        {
+          "word": "اوست",
+          "start": 104.6,
+          "end": 105.02
+        },
+        {
+          "word": "کا",
+          "start": 105.02,
+          "end": 105.26
+        },
+        {
+          "word": "بھی",
+          "start": 105.26,
+          "end": 105.44
+        },
+        {
+          "word": "اوست",
+          "start": 105.44,
+          "end": 105.76
+        },
+        {
+          "word": "نکلیں",
+          "start": 105.76,
+          "end": 106.24
+        },
+        {
+          "word": "تو",
+          "start": 106.24,
+          "end": 106.72
+        },
+        {
+          "word": "وہ",
+          "start": 106.72,
+          "end": 106.96
+        },
+        {
+          "word": "آتا",
+          "start": 106.96,
+          "end": 107.36
+        },
+        {
+          "word": "ہے",
+          "start": 107.36,
+          "end": 107.48
+        },
+        {
+          "word": "لگبک",
+          "start": 107.48,
+          "end": 107.86
+        },
+        {
+          "word": "دو",
+          "start": 107.86,
+          "end": 108.12
+        },
+        {
+          "word": "دشملف",
+          "start": 108.12,
+          "end": 108.64
+        },
+        {
+          "word": "چار",
+          "start": 108.64,
+          "end": 109.08
+        }
+      ]
+    },
+    {
+      "start": 109.08,
+      "end": 112.68,
+      "text": "جو کی ہمارے سامانی اوست یعنی دو سے بڑا ہے",
+      "words": [
+        {
+          "word": "جو",
+          "start": 109.08,
+          "end": 109.7
+        },
+        {
+          "word": "کی",
+          "start": 109.7,
+          "end": 109.82
+        },
+        {
+          "word": "ہمارے",
+          "start": 109.82,
+          "end": 110.1
+        },
+        {
+          "word": "سامانی",
+          "start": 110.1,
+          "end": 110.7
+        },
+        {
+          "word": "اوست",
+          "start": 110.7,
+          "end": 111.04
+        },
+        {
+          "word": "یعنی",
+          "start": 111.04,
+          "end": 111.56
+        },
+        {
+          "word": "دو",
+          "start": 111.56,
+          "end": 111.9
+        },
+        {
+          "word": "سے",
+          "start": 111.9,
+          "end": 112.3
+        },
+        {
+          "word": "بڑا",
+          "start": 112.3,
+          "end": 112.5
+        },
+        {
+          "word": "ہے",
+          "start": 112.5,
+          "end": 112.68
+        }
+      ]
+    },
+    {
+      "start": 112.68,
+      "end": 114.38,
+      "text": "لیکن ایسا ہوتا کیو ہے؟",
+      "words": [
+        {
+          "word": "لیکن",
+          "start": 112.68,
+          "end": 113.44
+        },
+        {
+          "word": "ایسا",
+          "start": 113.44,
+          "end": 113.68
+        },
+        {
+          "word": "ہوتا",
+          "start": 113.68,
+          "end": 114.0
+        },
+        {
+          "word": "کیو",
+          "start": 114.0,
+          "end": 114.22
+        },
+        {
+          "word": "ہے؟",
+          "start": 114.22,
+          "end": 114.54
+        }
+      ]
+    },
+    {
+      "start": 114.98,
+      "end": 116.38,
+      "text": "کیا یہ گنیت کا کوئی دھوکا ہے؟",
+      "words": [
+        {
+          "word": "کیا",
+          "start": 114.98,
+          "end": 115.12
+        },
+        {
+          "word": "یہ",
+          "start": 115.12,
+          "end": 115.26
+        },
+        {
+          "word": "گنیت",
+          "start": 115.26,
+          "end": 115.6
+        },
+        {
+          "word": "کا",
+          "start": 115.6,
+          "end": 115.7
+        },
+        {
+          "word": "کوئی",
+          "start": 115.7,
+          "end": 115.9
+        },
+        {
+          "word": "دھوکا",
+          "start": 115.9,
+          "end": 116.24
+        },
+        {
+          "word": "ہے؟",
+          "start": 116.24,
+          "end": 116.56
+        }
+      ]
+    },
+    {
+      "start": 117.4,
+      "end": 117.9,
+      "text": "بلکل نہیں",
+      "words": [
+        {
+          "word": "بلکل",
+          "start": 117.4,
+          "end": 117.74
+        },
+        {
+          "word": "نہیں",
+          "start": 117.74,
+          "end": 117.9
+        }
+      ]
+    },
+    {
+      "start": 117.9,
+      "end": 120.12,
+      "text": "اس کی وجہ بہت سی دھی ہے",
+      "words": [
+        {
+          "word": "اس",
+          "start": 117.9,
+          "end": 118.76
+        },
+        {
+          "word": "کی",
+          "start": 118.76,
+          "end": 118.86
+        },
+        {
+          "word": "وجہ",
+          "start": 118.86,
+          "end": 119.16
+        },
+        {
+          "word": "بہت",
+          "start": 119.16,
+          "end": 119.54
+        },
+        {
+          "word": "سی",
+          "start": 119.54,
+          "end": 119.8
+        },
+        {
+          "word": "دھی",
+          "start": 119.8,
+          "end": 119.98
+        },
+        {
+          "word": "ہے",
+          "start": 119.98,
+          "end": 120.12
+        }
+      ]
+    },
+    {
+      "start": 120.12,
+      "end": 123.14,
+      "text": "جب ہم ہر ویکتی کے دوستوں کی گنتی کرتے ہیں",
+      "words": [
+        {
+          "word": "جب",
+          "start": 120.12,
+          "end": 120.96
+        },
+        {
+          "word": "ہم",
+          "start": 120.96,
+          "end": 121.14
+        },
+        {
+          "word": "ہر",
+          "start": 121.14,
+          "end": 121.32
+        },
+        {
+          "word": "ویکتی",
+          "start": 121.32,
+          "end": 121.66
+        },
+        {
+          "word": "کے",
+          "start": 121.66,
+          "end": 121.78
+        },
+        {
+          "word": "دوستوں",
+          "start": 121.78,
+          "end": 122.18
+        },
+        {
+          "word": "کی",
+          "start": 122.18,
+          "end": 122.28
+        },
+        {
+          "word": "گنتی",
+          "start": 122.28,
+          "end": 122.58
+        },
+        {
+          "word": "کرتے",
+          "start": 122.58,
+          "end": 122.9
+        },
+        {
+          "word": "ہیں",
+          "start": 122.9,
+          "end": 123.14
+        }
+      ]
+    },
+    {
+      "start": 123.14,
+      "end": 125.4,
+      "text": "تو جو انسان بہت پوپیلر ہوتا ہے",
+      "words": [
+        {
+          "word": "تو",
+          "start": 123.14,
+          "end": 123.56
+        },
+        {
+          "word": "جو",
+          "start": 123.56,
+          "end": 123.8
+        },
+        {
+          "word": "انسان",
+          "start": 123.8,
+          "end": 124.24
+        },
+        {
+          "word": "بہت",
+          "start": 124.24,
+          "end": 124.58
+        },
+        {
+          "word": "پوپیلر",
+          "start": 124.58,
+          "end": 124.96
+        },
+        {
+          "word": "ہوتا",
+          "start": 124.96,
+          "end": 125.26
+        },
+        {
+          "word": "ہے",
+          "start": 125.26,
+          "end": 125.4
+        }
+      ]
+    },
+    {
+      "start": 125.4,
+      "end": 126.64,
+      "text": "جیسے كیرل",
+      "words": [
+        {
+          "word": "جیسے",
+          "start": 125.4,
+          "end": 126.28
+        },
+        {
+          "word": "كیرل",
+          "start": 126.28,
+          "end": 126.64
+        }
+      ]
+    },
+    {
+      "start": 126.64,
+      "end": 129.64,
+      "text": "اس کا نام بار بار گنتی میں آتا ہے",
+      "words": [
+        {
+          "word": "اس",
+          "start": 126.64,
+          "end": 127.34
+        },
+        {
+          "word": "کا",
+          "start": 127.34,
+          "end": 127.5
+        },
+        {
+          "word": "نام",
+          "start": 127.5,
+          "end": 127.74
+        },
+        {
+          "word": "بار",
+          "start": 127.74,
+          "end": 128.24
+        },
+        {
+          "word": "بار",
+          "start": 128.24,
+          "end": 128.72
+        },
+        {
+          "word": "گنتی",
+          "start": 128.72,
+          "end": 129.1
+        },
+        {
+          "word": "میں",
+          "start": 129.1,
+          "end": 129.2
+        },
+        {
+          "word": "آتا",
+          "start": 129.2,
+          "end": 129.46
+        },
+        {
+          "word": "ہے",
+          "start": 129.46,
+          "end": 129.64
+        }
+      ]
+    },
+    {
+      "start": 129.64,
+      "end": 131.58,
+      "text": "آلس بھی كیرل کا نام لیتی ہے",
+      "words": [
+        {
+          "word": "آلس",
+          "start": 129.64,
+          "end": 130.48
+        },
+        {
+          "word": "بھی",
+          "start": 130.48,
+          "end": 130.64
+        },
+        {
+          "word": "كیرل",
+          "start": 130.64,
+          "end": 130.9
+        },
+        {
+          "word": "کا",
+          "start": 130.9,
+          "end": 131.0
+        },
+        {
+          "word": "نام",
+          "start": 131.0,
+          "end": 131.14
+        },
+        {
+          "word": "لیتی",
+          "start": 131.14,
+          "end": 131.44
+        },
+        {
+          "word": "ہے",
+          "start": 131.44,
+          "end": 131.58
+        }
+      ]
+    },
+    {
+      "start": 131.58,
+      "end": 133.38,
+      "text": "بب بھی كیرل کا نام لیتا ہے",
+      "words": [
+        {
+          "word": "بب",
+          "start": 131.58,
+          "end": 132.08
+        },
+        {
+          "word": "بھی",
+          "start": 132.08,
+          "end": 132.34
+        },
+        {
+          "word": "كیرل",
+          "start": 132.34,
+          "end": 132.66
+        },
+        {
+          "word": "کا",
+          "start": 132.66,
+          "end": 132.78
+        },
+        {
+          "word": "نام",
+          "start": 132.78,
+          "end": 132.92
+        },
+        {
+          "word": "لیتا",
+          "start": 132.92,
+          "end": 133.26
+        },
+        {
+          "word": "ہے",
+          "start": 133.26,
+          "end": 133.38
+        }
+      ]
+    },
+    {
+      "start": 133.38,
+      "end": 134.34,
+      "text": "اور دیف بھی",
+      "words": [
+        {
+          "word": "اور",
+          "start": 133.38,
+          "end": 133.7
+        },
+        {
+          "word": "دیف",
+          "start": 133.7,
+          "end": 134.14
+        },
+        {
+          "word": "بھی",
+          "start": 134.14,
+          "end": 134.34
+        }
+      ]
+    },
+    {
+      "start": 134.34,
+      "end": 135.18,
+      "text": "یعنی",
+      "words": [
+        {
+          "word": "یعنی",
+          "start": 134.34,
+          "end": 135.18
+        }
+      ]
+    },
+    {
+      "start": 135.18,
+      "end": 137.48,
+      "text": "پوپیلر لوگ بار بار گنتی جاتے ہیں",
+      "words": [
+        {
+          "word": "پوپیلر",
+          "start": 135.18,
+          "end": 135.92
+        },
+        {
+          "word": "لوگ",
+          "start": 135.92,
+          "end": 136.22
+        },
+        {
+          "word": "بار",
+          "start": 136.22,
+          "end": 136.5
+        },
+        {
+          "word": "بار",
+          "start": 136.5,
+          "end": 136.74
+        },
+        {
+          "word": "گنتی",
+          "start": 136.74,
+          "end": 137.04
+        },
+        {
+          "word": "جاتے",
+          "start": 137.04,
+          "end": 137.3
+        },
+        {
+          "word": "ہیں",
+          "start": 137.3,
+          "end": 137.48
+        }
+      ]
+    },
+    {
+      "start": 137.48,
+      "end": 140.56,
+      "text": "جب کی کم دوستوں والے لوگ گنتی میں بہت کم آتے ہیں",
+      "words": [
+        {
+          "word": "جب",
+          "start": 137.48,
+          "end": 137.98
+        },
+        {
+          "word": "کی",
+          "start": 137.98,
+          "end": 138.1
+        },
+        {
+          "word": "کم",
+          "start": 138.1,
+          "end": 138.38
+        },
+        {
+          "word": "دوستوں",
+          "start": 138.38,
+          "end": 138.76
+        },
+        {
+          "word": "والے",
+          "start": 138.76,
+          "end": 138.92
+        },
+        {
+          "word": "لوگ",
+          "start": 138.92,
+          "end": 139.16
+        },
+        {
+          "word": "گنتی",
+          "start": 139.16,
+          "end": 139.48
+        },
+        {
+          "word": "میں",
+          "start": 139.48,
+          "end": 139.58
+        },
+        {
+          "word": "بہت",
+          "start": 139.58,
+          "end": 140.02
+        },
+        {
+          "word": "کم",
+          "start": 140.02,
+          "end": 140.18
+        },
+        {
+          "word": "آتے",
+          "start": 140.18,
+          "end": 140.42
+        },
+        {
+          "word": "ہیں",
+          "start": 140.42,
+          "end": 140.56
+        }
+      ]
+    },
+    {
+      "start": 140.56,
+      "end": 142.64,
+      "text": "اسے ایک اور اُدارن سے دیکھتے ہیں",
+      "words": [
+        {
+          "word": "اسے",
+          "start": 140.56,
+          "end": 141.52
+        },
+        {
+          "word": "ایک",
+          "start": 141.52,
+          "end": 141.64
+        },
+        {
+          "word": "اور",
+          "start": 141.64,
+          "end": 141.76
+        },
+        {
+          "word": "اُدارن",
+          "start": 141.76,
+          "end": 142.04
+        },
+        {
+          "word": "سے",
+          "start": 142.04,
+          "end": 142.12
+        },
+        {
+          "word": "دیکھتے",
+          "start": 142.12,
+          "end": 142.44
+        },
+        {
+          "word": "ہیں",
+          "start": 142.44,
+          "end": 142.64
+        }
+      ]
+    },
+    {
+      "start": 142.64,
+      "end": 145.82,
+      "text": "مان لی جیے ایک مشور شٹار یا انفلوینسر ہے",
+      "words": [
+        {
+          "word": "مان",
+          "start": 142.64,
+          "end": 143.32
+        },
+        {
+          "word": "لی",
+          "start": 143.32,
+          "end": 143.5
+        },
+        {
+          "word": "جیے",
+          "start": 143.5,
+          "end": 143.66
+        },
+        {
+          "word": "ایک",
+          "start": 143.66,
+          "end": 143.92
+        },
+        {
+          "word": "مشور",
+          "start": 143.92,
+          "end": 144.26
+        },
+        {
+          "word": "شٹار",
+          "start": 144.26,
+          "end": 144.64
+        },
+        {
+          "word": "یا",
+          "start": 144.64,
+          "end": 145.02
+        },
+        {
+          "word": "انفلوینسر",
+          "start": 145.02,
+          "end": 145.68
+        },
+        {
+          "word": "ہے",
+          "start": 145.68,
+          "end": 145.82
+        }
+      ]
+    },
+    {
+      "start": 145.82,
+      "end": 148.44,
+      "text": "اور اس کے آس پاس چار آم لوگ جڑے ہیں",
+      "words": [
+        {
+          "word": "اور",
+          "start": 145.82,
+          "end": 146.26
+        },
+        {
+          "word": "اس",
+          "start": 146.26,
+          "end": 146.38
+        },
+        {
+          "word": "کے",
+          "start": 146.38,
+          "end": 146.5
+        },
+        {
+          "word": "آس",
+          "start": 146.5,
+          "end": 146.72
+        },
+        {
+          "word": "پاس",
+          "start": 146.72,
+          "end": 146.92
+        },
+        {
+          "word": "چار",
+          "start": 146.92,
+          "end": 147.36
+        },
+        {
+          "word": "آم",
+          "start": 147.36,
+          "end": 147.78
+        },
+        {
+          "word": "لوگ",
+          "start": 147.78,
+          "end": 148.0
+        },
+        {
+          "word": "جڑے",
+          "start": 148.0,
+          "end": 148.22
+        },
+        {
+          "word": "ہیں",
+          "start": 148.22,
+          "end": 148.44
+        }
+      ]
+    },
+    {
+      "start": 148.44,
+      "end": 151.24,
+      "text": "یہاں بیچ والے ویکتی کے چار دوست ہیں",
+      "words": [
+        {
+          "word": "یہاں",
+          "start": 148.44,
+          "end": 149.36
+        },
+        {
+          "word": "بیچ",
+          "start": 149.36,
+          "end": 149.62
+        },
+        {
+          "word": "والے",
+          "start": 149.62,
+          "end": 149.86
+        },
+        {
+          "word": "ویکتی",
+          "start": 149.86,
+          "end": 150.22
+        },
+        {
+          "word": "کے",
+          "start": 150.22,
+          "end": 150.38
+        },
+        {
+          "word": "چار",
+          "start": 150.38,
+          "end": 150.78
+        },
+        {
+          "word": "دوست",
+          "start": 150.78,
+          "end": 151.1
+        },
+        {
+          "word": "ہیں",
+          "start": 151.1,
+          "end": 151.24
+        }
+      ]
+    },
+    {
+      "start": 151.24,
+      "end": 154.0,
+      "text": "لیکن باکی چاروں کا صرف ایک ایک دوست ہیں",
+      "words": [
+        {
+          "word": "لیکن",
+          "start": 151.24,
+          "end": 151.82
+        },
+        {
+          "word": "باکی",
+          "start": 151.82,
+          "end": 152.24
+        },
+        {
+          "word": "چاروں",
+          "start": 152.24,
+          "end": 152.62
+        },
+        {
+          "word": "کا",
+          "start": 152.62,
+          "end": 152.74
+        },
+        {
+          "word": "صرف",
+          "start": 152.74,
+          "end": 153.02
+        },
+        {
+          "word": "ایک",
+          "start": 153.02,
+          "end": 153.42
+        },
+        {
+          "word": "ایک",
+          "start": 153.42,
+          "end": 153.56
+        },
+        {
+          "word": "دوست",
+          "start": 153.56,
+          "end": 153.84
+        },
+        {
+          "word": "ہیں",
+          "start": 153.84,
+          "end": 154.0
+        }
+      ]
+    },
+    {
+      "start": 154.6,
+      "end": 155.8,
+      "text": "ابن چار لوگوں سے پوچھئے",
+      "words": [
+        {
+          "word": "ابن",
+          "start": 154.54,
+          "end": 154.82
+        },
+        {
+          "word": "چار",
+          "start": 154.82,
+          "end": 155.04
+        },
+        {
+          "word": "لوگوں",
+          "start": 155.04,
+          "end": 155.3
+        },
+        {
+          "word": "سے",
+          "start": 155.3,
+          "end": 155.4
+        },
+        {
+          "word": "پوچھئے",
+          "start": 155.4,
+          "end": 155.8
+        }
+      ]
+    },
+    {
+      "start": 155.8,
+      "end": 158.1,
+      "text": "آپ کے دوست کے کتنے دوست ہیں",
+      "words": [
+        {
+          "word": "آپ",
+          "start": 155.8,
+          "end": 156.32
+        },
+        {
+          "word": "کے",
+          "start": 156.32,
+          "end": 156.52
+        },
+        {
+          "word": "دوست",
+          "start": 156.52,
+          "end": 156.92
+        },
+        {
+          "word": "کے",
+          "start": 156.92,
+          "end": 157.06
+        },
+        {
+          "word": "کتنے",
+          "start": 157.06,
+          "end": 157.62
+        },
+        {
+          "word": "دوست",
+          "start": 157.62,
+          "end": 157.92
+        },
+        {
+          "word": "ہیں",
+          "start": 157.92,
+          "end": 158.1
+        }
+      ]
+    },
+    {
+      "start": 158.1,
+      "end": 159.72,
+      "text": "تو چاروں کا جواب ہوگا",
+      "words": [
+        {
+          "word": "تو",
+          "start": 158.1,
+          "end": 158.7
+        },
+        {
+          "word": "چاروں",
+          "start": 158.7,
+          "end": 159.1
+        },
+        {
+          "word": "کا",
+          "start": 159.1,
+          "end": 159.22
+        },
+        {
+          "word": "جواب",
+          "start": 159.22,
+          "end": 159.48
+        },
+        {
+          "word": "ہوگا",
+          "start": 159.48,
+          "end": 159.72
+        }
+      ]
+    },
+    {
+      "start": 159.72,
+      "end": 160.4,
+      "text": "چار",
+      "words": [
+        {
+          "word": "چار",
+          "start": 159.72,
+          "end": 160.4
+        }
+      ]
+    },
+    {
+      "start": 161.1,
+      "end": 162.56,
+      "text": "یعنی ان چاروں کو یہی لگیگا",
+      "words": [
+        {
+          "word": "یعنی",
+          "start": 161.06,
+          "end": 161.34
+        },
+        {
+          "word": "ان",
+          "start": 161.34,
+          "end": 161.46
+        },
+        {
+          "word": "چاروں",
+          "start": 161.46,
+          "end": 161.74
+        },
+        {
+          "word": "کو",
+          "start": 161.74,
+          "end": 161.88
+        },
+        {
+          "word": "یہی",
+          "start": 161.88,
+          "end": 162.16
+        },
+        {
+          "word": "لگیگا",
+          "start": 162.16,
+          "end": 162.56
+        }
+      ]
+    },
+    {
+      "start": 162.56,
+      "end": 165.88,
+      "text": "کہ ان کا دوست اُن سے چار گھنا زیادہ پوپیلر ہیں",
+      "words": [
+        {
+          "word": "کہ",
+          "start": 162.56,
+          "end": 162.9
+        },
+        {
+          "word": "ان",
+          "start": 162.9,
+          "end": 163.14
+        },
+        {
+          "word": "کا",
+          "start": 163.14,
+          "end": 163.3
+        },
+        {
+          "word": "دوست",
+          "start": 163.3,
+          "end": 163.7
+        },
+        {
+          "word": "اُن",
+          "start": 163.7,
+          "end": 163.86
+        },
+        {
+          "word": "سے",
+          "start": 163.86,
+          "end": 164.04
+        },
+        {
+          "word": "چار",
+          "start": 164.04,
+          "end": 164.56
+        },
+        {
+          "word": "گھنا",
+          "start": 164.56,
+          "end": 164.84
+        },
+        {
+          "word": "زیادہ",
+          "start": 164.84,
+          "end": 165.34
+        },
+        {
+          "word": "پوپیلر",
+          "start": 165.34,
+          "end": 165.72
+        },
+        {
+          "word": "ہیں",
+          "start": 165.72,
+          "end": 165.88
+        }
+      ]
+    },
+    {
+      "start": 165.88,
+      "end": 168.42,
+      "text": "یہ نیم سے دوستی تک سیمت نہیں ہے",
+      "words": [
+        {
+          "word": "یہ",
+          "start": 165.88,
+          "end": 166.52
+        },
+        {
+          "word": "نیم",
+          "start": 166.52,
+          "end": 166.84
+        },
+        {
+          "word": "سے",
+          "start": 166.84,
+          "end": 167.0
+        },
+        {
+          "word": "دوستی",
+          "start": 167.0,
+          "end": 167.52
+        },
+        {
+          "word": "تک",
+          "start": 167.52,
+          "end": 167.66
+        },
+        {
+          "word": "سیمت",
+          "start": 167.66,
+          "end": 167.94
+        },
+        {
+          "word": "نہیں",
+          "start": 167.94,
+          "end": 168.1
+        },
+        {
+          "word": "ہے",
+          "start": 168.1,
+          "end": 168.42
+        }
+      ]
+    },
+    {
+      "start": 168.42,
+      "end": 171.74,
+      "text": "یعنی روز مرہ کی زندگی میں ہر جگھا دیکھتا ہے",
+      "words": [
+        {
+          "word": "یعنی",
+          "start": 168.42,
+          "end": 169.02
+        },
+        {
+          "word": "روز",
+          "start": 169.02,
+          "end": 169.44
+        },
+        {
+          "word": "مرہ",
+          "start": 169.44,
+          "end": 169.66
+        },
+        {
+          "word": "کی",
+          "start": 169.66,
+          "end": 169.8
+        },
+        {
+          "word": "زندگی",
+          "start": 169.8,
+          "end": 170.22
+        },
+        {
+          "word": "میں",
+          "start": 170.22,
+          "end": 170.38
+        },
+        {
+          "word": "ہر",
+          "start": 170.38,
+          "end": 170.82
+        },
+        {
+          "word": "جگھا",
+          "start": 170.82,
+          "end": 171.22
+        },
+        {
+          "word": "دیکھتا",
+          "start": 171.22,
+          "end": 171.52
+        },
+        {
+          "word": "ہے",
+          "start": 171.52,
+          "end": 171.74
+        }
+      ]
+    },
+    {
+      "start": 171.74,
+      "end": 173.58,
+      "text": "کولیچ کی کلاس کا اُدھرن لیجے",
+      "words": [
+        {
+          "word": "کولیچ",
+          "start": 171.74,
+          "end": 172.56
+        },
+        {
+          "word": "کی",
+          "start": 172.56,
+          "end": 172.66
+        },
+        {
+          "word": "کلاس",
+          "start": 172.66,
+          "end": 172.94
+        },
+        {
+          "word": "کا",
+          "start": 172.94,
+          "end": 173.04
+        },
+        {
+          "word": "اُدھرن",
+          "start": 173.04,
+          "end": 173.28
+        },
+        {
+          "word": "لیجے",
+          "start": 173.28,
+          "end": 173.58
+        }
+      ]
+    },
+    {
+      "start": 173.58,
+      "end": 176.38,
+      "text": "مان لی جے ایک کولیچ میں صرف دو کلاسروں میں",
+      "words": [
+        {
+          "word": "مان",
+          "start": 173.58,
+          "end": 174.26
+        },
+        {
+          "word": "لی",
+          "start": 174.26,
+          "end": 174.4
+        },
+        {
+          "word": "جے",
+          "start": 174.4,
+          "end": 174.56
+        },
+        {
+          "word": "ایک",
+          "start": 174.56,
+          "end": 174.76
+        },
+        {
+          "word": "کولیچ",
+          "start": 174.76,
+          "end": 175.14
+        },
+        {
+          "word": "میں",
+          "start": 175.14,
+          "end": 175.24
+        },
+        {
+          "word": "صرف",
+          "start": 175.24,
+          "end": 175.56
+        },
+        {
+          "word": "دو",
+          "start": 175.56,
+          "end": 175.86
+        },
+        {
+          "word": "کلاسروں",
+          "start": 175.86,
+          "end": 176.26
+        },
+        {
+          "word": "میں",
+          "start": 176.26,
+          "end": 176.38
+        }
+      ]
+    },
+    {
+      "start": 176.9,
+      "end": 179.34,
+      "text": "ایک بڑا حول جس میں نببے پچے پڑتے ہیں",
+      "words": [
+        {
+          "word": "ایک",
+          "start": 176.78,
+          "end": 177.06
+        },
+        {
+          "word": "بڑا",
+          "start": 177.06,
+          "end": 177.28
+        },
+        {
+          "word": "حول",
+          "start": 177.28,
+          "end": 177.56
+        },
+        {
+          "word": "جس",
+          "start": 177.56,
+          "end": 178.04
+        },
+        {
+          "word": "میں",
+          "start": 178.04,
+          "end": 178.18
+        },
+        {
+          "word": "نببے",
+          "start": 178.18,
+          "end": 178.52
+        },
+        {
+          "word": "پچے",
+          "start": 178.52,
+          "end": 178.76
+        },
+        {
+          "word": "پڑتے",
+          "start": 178.76,
+          "end": 179.06
+        },
+        {
+          "word": "ہیں",
+          "start": 179.06,
+          "end": 179.34
+        }
+      ]
+    },
+    {
+      "start": 179.34,
+      "end": 181.74,
+      "text": "اور ایک چھوٹا کمرہ جس میں دوست بچے پڑتے ہیں",
+      "words": [
+        {
+          "word": "اور",
+          "start": 179.34,
+          "end": 179.58
+        },
+        {
+          "word": "ایک",
+          "start": 179.58,
+          "end": 179.7
+        },
+        {
+          "word": "چھوٹا",
+          "start": 179.7,
+          "end": 179.96
+        },
+        {
+          "word": "کمرہ",
+          "start": 179.96,
+          "end": 180.3
+        },
+        {
+          "word": "جس",
+          "start": 180.3,
+          "end": 180.66
+        },
+        {
+          "word": "میں",
+          "start": 180.66,
+          "end": 180.78
+        },
+        {
+          "word": "دوست",
+          "start": 180.78,
+          "end": 181.08
+        },
+        {
+          "word": "بچے",
+          "start": 181.08,
+          "end": 181.34
+        },
+        {
+          "word": "پڑتے",
+          "start": 181.34,
+          "end": 181.62
+        },
+        {
+          "word": "ہیں",
+          "start": 181.62,
+          "end": 181.74
+        }
+      ]
+    },
+    {
+      "start": 181.74,
+      "end": 183.68,
+      "text": "کولیچ کہیں گا کہ ہمارے یہاں",
+      "words": [
+        {
+          "word": "کولیچ",
+          "start": 181.74,
+          "end": 182.74
+        },
+        {
+          "word": "کہیں",
+          "start": 182.74,
+          "end": 182.92
+        },
+        {
+          "word": "گا",
+          "start": 182.92,
+          "end": 183.0
+        },
+        {
+          "word": "کہ",
+          "start": 183.0,
+          "end": 183.1
+        },
+        {
+          "word": "ہمارے",
+          "start": 183.1,
+          "end": 183.46
+        },
+        {
+          "word": "یہاں",
+          "start": 183.46,
+          "end": 183.68
+        }
+      ]
+    },
+    {
+      "start": 183.68,
+      "end": 185.92,
+      "text": "اوستن ہر کلاس میں پچاس بچے",
+      "words": [
+        {
+          "word": "اوستن",
+          "start": 183.68,
+          "end": 184.34
+        },
+        {
+          "word": "ہر",
+          "start": 184.34,
+          "end": 184.88
+        },
+        {
+          "word": "کلاس",
+          "start": 184.88,
+          "end": 185.16
+        },
+        {
+          "word": "میں",
+          "start": 185.16,
+          "end": 185.26
+        },
+        {
+          "word": "پچاس",
+          "start": 185.26,
+          "end": 185.58
+        },
+        {
+          "word": "بچے",
+          "start": 185.58,
+          "end": 185.92
+        }
+      ]
+    },
+    {
+      "start": 185.92,
+      "end": 188.1,
+      "text": "لیکن اگر آپ بچو سے جاکے پوچھیں گے",
+      "words": [
+        {
+          "word": "لیکن",
+          "start": 185.92,
+          "end": 186.6
+        },
+        {
+          "word": "اگر",
+          "start": 186.6,
+          "end": 186.8
+        },
+        {
+          "word": "آپ",
+          "start": 186.8,
+          "end": 186.94
+        },
+        {
+          "word": "بچو",
+          "start": 186.94,
+          "end": 187.24
+        },
+        {
+          "word": "سے",
+          "start": 187.24,
+          "end": 187.4
+        },
+        {
+          "word": "جاکے",
+          "start": 187.4,
+          "end": 187.66
+        },
+        {
+          "word": "پوچھیں",
+          "start": 187.66,
+          "end": 187.94
+        },
+        {
+          "word": "گے",
+          "start": 187.94,
+          "end": 188.1
+        }
+      ]
+    },
+    {
+      "start": 188.1,
+      "end": 190.14,
+      "text": "تو سومے سے نببے بچے",
+      "words": [
+        {
+          "word": "تو",
+          "start": 188.1,
+          "end": 188.5
+        },
+        {
+          "word": "سومے",
+          "start": 188.5,
+          "end": 189.1
+        },
+        {
+          "word": "سے",
+          "start": 189.1,
+          "end": 189.28
+        },
+        {
+          "word": "نببے",
+          "start": 189.28,
+          "end": 189.78
+        },
+        {
+          "word": "بچے",
+          "start": 189.78,
+          "end": 190.14
+        }
+      ]
+    },
+    {
+      "start": 190.14,
+      "end": 192.46,
+      "text": "نببچوں والی بڑی کلاس میں بیٹھ ہیں",
+      "words": [
+        {
+          "word": "نببچوں",
+          "start": 190.14,
+          "end": 191.04
+        },
+        {
+          "word": "والی",
+          "start": 191.04,
+          "end": 191.3
+        },
+        {
+          "word": "بڑی",
+          "start": 191.3,
+          "end": 191.66
+        },
+        {
+          "word": "کلاس",
+          "start": 191.66,
+          "end": 191.96
+        },
+        {
+          "word": "میں",
+          "start": 191.96,
+          "end": 192.08
+        },
+        {
+          "word": "بیٹھ",
+          "start": 192.08,
+          "end": 192.3
+        },
+        {
+          "word": "ہیں",
+          "start": 192.3,
+          "end": 192.46
+        }
+      ]
+    },
+    {
+      "start": 192.46,
+      "end": 194.7,
+      "text": "ایسلی از زنددر بچوں کو یہی لگیگا",
+      "words": [
+        {
+          "word": "ایسلی",
+          "start": 192.46,
+          "end": 193.26
+        },
+        {
+          "word": "از",
+          "start": 193.26,
+          "end": 193.44
+        },
+        {
+          "word": "زنددر",
+          "start": 193.44,
+          "end": 193.76
+        },
+        {
+          "word": "بچوں",
+          "start": 193.76,
+          "end": 194.06
+        },
+        {
+          "word": "کو",
+          "start": 194.06,
+          "end": 194.14
+        },
+        {
+          "word": "یہی",
+          "start": 194.14,
+          "end": 194.34
+        },
+        {
+          "word": "لگیگا",
+          "start": 194.34,
+          "end": 194.7
+        }
+      ]
+    },
+    {
+      "start": 194.7,
+      "end": 197.04,
+      "text": "کی کلاس بہت بھری ہوئی اور بڑی ہے",
+      "words": [
+        {
+          "word": "کی",
+          "start": 194.7,
+          "end": 195.06
+        },
+        {
+          "word": "کلاس",
+          "start": 195.06,
+          "end": 195.44
+        },
+        {
+          "word": "بہت",
+          "start": 195.44,
+          "end": 195.9
+        },
+        {
+          "word": "بھری",
+          "start": 195.9,
+          "end": 196.12
+        },
+        {
+          "word": "ہوئی",
+          "start": 196.12,
+          "end": 196.36
+        },
+        {
+          "word": "اور",
+          "start": 196.36,
+          "end": 196.58
+        },
+        {
+          "word": "بڑی",
+          "start": 196.58,
+          "end": 196.88
+        },
+        {
+          "word": "ہے",
+          "start": 196.88,
+          "end": 197.04
+        }
+      ]
+    },
+    {
+      "start": 197.64,
+      "end": 200.3,
+      "text": "یہاں تک کی بس کا انتظار کرتے سمیں بھی یہی ہوتا ہے",
+      "words": [
+        {
+          "word": "یہاں",
+          "start": 197.64,
+          "end": 197.98
+        },
+        {
+          "word": "تک",
+          "start": 197.98,
+          "end": 198.18
+        },
+        {
+          "word": "کی",
+          "start": 198.18,
+          "end": 198.24
+        },
+        {
+          "word": "بس",
+          "start": 198.24,
+          "end": 198.48
+        },
+        {
+          "word": "کا",
+          "start": 198.48,
+          "end": 198.6
+        },
+        {
+          "word": "انتظار",
+          "start": 198.6,
+          "end": 199.1
+        },
+        {
+          "word": "کرتے",
+          "start": 199.1,
+          "end": 199.44
+        },
+        {
+          "word": "سمیں",
+          "start": 199.44,
+          "end": 199.62
+        },
+        {
+          "word": "بھی",
+          "start": 199.62,
+          "end": 199.76
+        },
+        {
+          "word": "یہی",
+          "start": 199.76,
+          "end": 199.92
+        },
+        {
+          "word": "ہوتا",
+          "start": 199.92,
+          "end": 200.14
+        },
+        {
+          "word": "ہے",
+          "start": 200.14,
+          "end": 200.3
+        }
+      ]
+    },
+    {
+      "start": 200.3,
+      "end": 203.74,
+      "text": "اگر بسے 5 minutes اور 15 minutes کے انتر پر آتی ہیں",
+      "words": [
+        {
+          "word": "اگر",
+          "start": 200.3,
+          "end": 200.78
+        },
+        {
+          "word": "بسے",
+          "start": 200.78,
+          "end": 201.12
+        },
+        {
+          "word": "5",
+          "start": 201.12,
+          "end": 201.6
+        },
+        {
+          "word": "minutes",
+          "start": 201.6,
+          "end": 201.86
+        },
+        {
+          "word": "اور",
+          "start": 201.86,
+          "end": 202.24
+        },
+        {
+          "word": "15",
+          "start": 202.24,
+          "end": 202.54
+        },
+        {
+          "word": "minutes",
+          "start": 202.54,
+          "end": 202.88
+        },
+        {
+          "word": "کے",
+          "start": 202.88,
+          "end": 203.04
+        },
+        {
+          "word": "انتر",
+          "start": 203.04,
+          "end": 203.2
+        },
+        {
+          "word": "پر",
+          "start": 203.2,
+          "end": 203.3
+        },
+        {
+          "word": "آتی",
+          "start": 203.3,
+          "end": 203.56
+        },
+        {
+          "word": "ہیں",
+          "start": 203.56,
+          "end": 203.74
+        }
+      ]
+    },
+    {
+      "start": 203.74,
+      "end": 205.68,
+      "text": "تو time table کا اوست 10 minutes",
+      "words": [
+        {
+          "word": "تو",
+          "start": 203.74,
+          "end": 204.08
+        },
+        {
+          "word": "time",
+          "start": 204.08,
+          "end": 204.4
+        },
+        {
+          "word": "table",
+          "start": 204.4,
+          "end": 204.7
+        },
+        {
+          "word": "کا",
+          "start": 204.7,
+          "end": 204.88
+        },
+        {
+          "word": "اوست",
+          "start": 204.88,
+          "end": 205.12
+        },
+        {
+          "word": "10",
+          "start": 205.12,
+          "end": 205.44
+        },
+        {
+          "word": "minutes",
+          "start": 205.44,
+          "end": 205.68
+        }
+      ]
+    },
+    {
+      "start": 205.68,
+      "end": 209.4,
+      "text": "لیکن جب آپ کسی بھی اچانق سمیں پر بسٹان پوچھتے ہیں",
+      "words": [
+        {
+          "word": "لیکن",
+          "start": 205.68,
+          "end": 206.5
+        },
+        {
+          "word": "جب",
+          "start": 206.5,
+          "end": 206.68
+        },
+        {
+          "word": "آپ",
+          "start": 206.68,
+          "end": 206.86
+        },
+        {
+          "word": "کسی",
+          "start": 206.86,
+          "end": 207.36
+        },
+        {
+          "word": "بھی",
+          "start": 207.36,
+          "end": 207.52
+        },
+        {
+          "word": "اچانق",
+          "start": 207.52,
+          "end": 208.1
+        },
+        {
+          "word": "سمیں",
+          "start": 208.1,
+          "end": 208.4
+        },
+        {
+          "word": "پر",
+          "start": 208.4,
+          "end": 208.52
+        },
+        {
+          "word": "بسٹان",
+          "start": 208.52,
+          "end": 208.88
+        },
+        {
+          "word": "پوچھتے",
+          "start": 208.88,
+          "end": 209.28
+        },
+        {
+          "word": "ہیں",
+          "start": 209.28,
+          "end": 209.4
+        }
+      ]
+    },
+    {
+      "start": 209.4,
+      "end": 211.6,
+      "text": "تو اس بات کی سمبھا بنا زیادہ ہوتی ہے",
+      "words": [
+        {
+          "word": "تو",
+          "start": 209.4,
+          "end": 209.78
+        },
+        {
+          "word": "اس",
+          "start": 209.78,
+          "end": 210.06
+        },
+        {
+          "word": "بات",
+          "start": 210.06,
+          "end": 210.26
+        },
+        {
+          "word": "کی",
+          "start": 210.26,
+          "end": 210.38
+        },
+        {
+          "word": "سمبھا",
+          "start": 210.38,
+          "end": 210.66
+        },
+        {
+          "word": "بنا",
+          "start": 210.66,
+          "end": 210.82
+        },
+        {
+          "word": "زیادہ",
+          "start": 210.82,
+          "end": 211.18
+        },
+        {
+          "word": "ہوتی",
+          "start": 211.18,
+          "end": 211.46
+        },
+        {
+          "word": "ہے",
+          "start": 211.46,
+          "end": 211.6
+        }
+      ]
+    },
+    {
+      "start": 211.6,
+      "end": 214.84,
+      "text": "کی آپ اس 15 minutes والے لمبے انتظار کے بیچھے پوچھیں",
+      "words": [
+        {
+          "word": "کی",
+          "start": 211.6,
+          "end": 211.9
+        },
+        {
+          "word": "آپ",
+          "start": 211.9,
+          "end": 212.04
+        },
+        {
+          "word": "اس",
+          "start": 212.04,
+          "end": 212.22
+        },
+        {
+          "word": "15",
+          "start": 212.22,
+          "end": 212.58
+        },
+        {
+          "word": "minutes",
+          "start": 212.58,
+          "end": 213.02
+        },
+        {
+          "word": "والے",
+          "start": 213.02,
+          "end": 213.28
+        },
+        {
+          "word": "لمبے",
+          "start": 213.28,
+          "end": 213.72
+        },
+        {
+          "word": "انتظار",
+          "start": 213.72,
+          "end": 214.06
+        },
+        {
+          "word": "کے",
+          "start": 214.06,
+          "end": 214.22
+        },
+        {
+          "word": "بیچھے",
+          "start": 214.22,
+          "end": 214.52
+        },
+        {
+          "word": "پوچھیں",
+          "start": 214.52,
+          "end": 214.84
+        }
+      ]
+    },
+    {
+      "start": 214.84,
+      "end": 217.6,
+      "text": "ویگیاں نک اس انوکھیں نیم کا استعمال",
+      "words": [
+        {
+          "word": "ویگیاں",
+          "start": 214.84,
+          "end": 215.84
+        },
+        {
+          "word": "نک",
+          "start": 215.84,
+          "end": 215.98
+        },
+        {
+          "word": "اس",
+          "start": 215.98,
+          "end": 216.22
+        },
+        {
+          "word": "انوکھیں",
+          "start": 216.22,
+          "end": 216.76
+        },
+        {
+          "word": "نیم",
+          "start": 216.76,
+          "end": 217.0
+        },
+        {
+          "word": "کا",
+          "start": 217.0,
+          "end": 217.16
+        },
+        {
+          "word": "استعمال",
+          "start": 217.16,
+          "end": 217.6
+        }
+      ]
+    },
+    {
+      "start": 217.6,
+      "end": 219.34,
+      "text": "زندگییاں بچانے کے لئے کرتے ہیں",
+      "words": [
+        {
+          "word": "زندگییاں",
+          "start": 217.6,
+          "end": 218.24
+        },
+        {
+          "word": "بچانے",
+          "start": 218.24,
+          "end": 218.58
+        },
+        {
+          "word": "کے",
+          "start": 218.58,
+          "end": 218.7
+        },
+        {
+          "word": "لئے",
+          "start": 218.7,
+          "end": 218.82
+        },
+        {
+          "word": "کرتے",
+          "start": 218.82,
+          "end": 219.18
+        },
+        {
+          "word": "ہیں",
+          "start": 219.18,
+          "end": 219.34
+        }
+      ]
+    },
+    {
+      "start": 219.34,
+      "end": 222.0,
+      "text": "جب کوئی بیماری یہ فلو بھیلتا ہے",
+      "words": [
+        {
+          "word": "جب",
+          "start": 219.34,
+          "end": 220.14
+        },
+        {
+          "word": "کوئی",
+          "start": 220.14,
+          "end": 220.3
+        },
+        {
+          "word": "بیماری",
+          "start": 220.3,
+          "end": 220.84
+        },
+        {
+          "word": "یہ",
+          "start": 220.84,
+          "end": 221.02
+        },
+        {
+          "word": "فلو",
+          "start": 221.02,
+          "end": 221.34
+        },
+        {
+          "word": "بھیلتا",
+          "start": 221.34,
+          "end": 221.8
+        },
+        {
+          "word": "ہے",
+          "start": 221.8,
+          "end": 222.0
+        }
+      ]
+    },
+    {
+      "start": 222.0,
+      "end": 225.8,
+      "text": "تو راندم لوگوں کو ٹریک کرنے سے بیماری کا دیر سے پتا چلتا ہے",
+      "words": [
+        {
+          "word": "تو",
+          "start": 222.0,
+          "end": 222.4
+        },
+        {
+          "word": "راندم",
+          "start": 222.4,
+          "end": 222.82
+        },
+        {
+          "word": "لوگوں",
+          "start": 222.82,
+          "end": 223.12
+        },
+        {
+          "word": "کو",
+          "start": 223.12,
+          "end": 223.28
+        },
+        {
+          "word": "ٹریک",
+          "start": 223.28,
+          "end": 223.6
+        },
+        {
+          "word": "کرنے",
+          "start": 223.6,
+          "end": 223.9
+        },
+        {
+          "word": "سے",
+          "start": 223.9,
+          "end": 224.08
+        },
+        {
+          "word": "بیماری",
+          "start": 224.08,
+          "end": 224.56
+        },
+        {
+          "word": "کا",
+          "start": 224.56,
+          "end": 224.7
+        },
+        {
+          "word": "دیر",
+          "start": 224.7,
+          "end": 225.0
+        },
+        {
+          "word": "سے",
+          "start": 225.0,
+          "end": 225.12
+        },
+        {
+          "word": "پتا",
+          "start": 225.12,
+          "end": 225.36
+        },
+        {
+          "word": "چلتا",
+          "start": 225.36,
+          "end": 225.64
+        },
+        {
+          "word": "ہے",
+          "start": 225.64,
+          "end": 225.8
+        }
+      ]
+    },
+    {
+      "start": 226.4,
+      "end": 229.36,
+      "text": "لیکن اگر آپ راندم لوگوں کے دوستوں کو ٹریک کرنے",
+      "words": [
+        {
+          "word": "لیکن",
+          "start": 226.36,
+          "end": 226.66
+        },
+        {
+          "word": "اگر",
+          "start": 226.66,
+          "end": 227.1
+        },
+        {
+          "word": "آپ",
+          "start": 227.1,
+          "end": 227.34
+        },
+        {
+          "word": "راندم",
+          "start": 227.34,
+          "end": 227.72
+        },
+        {
+          "word": "لوگوں",
+          "start": 227.72,
+          "end": 228.06
+        },
+        {
+          "word": "کے",
+          "start": 228.06,
+          "end": 228.2
+        },
+        {
+          "word": "دوستوں",
+          "start": 228.2,
+          "end": 228.66
+        },
+        {
+          "word": "کو",
+          "start": 228.66,
+          "end": 228.78
+        },
+        {
+          "word": "ٹریک",
+          "start": 228.78,
+          "end": 229.0
+        },
+        {
+          "word": "کرنے",
+          "start": 229.0,
+          "end": 229.36
+        }
+      ]
+    },
+    {
+      "start": 229.36,
+      "end": 232.82,
+      "text": "تو بیماری کا پتا لگ بگ دو ہفتے پہلے ہی چلتا ہے",
+      "words": [
+        {
+          "word": "تو",
+          "start": 229.36,
+          "end": 229.7
+        },
+        {
+          "word": "بیماری",
+          "start": 229.7,
+          "end": 230.2
+        },
+        {
+          "word": "کا",
+          "start": 230.2,
+          "end": 230.36
+        },
+        {
+          "word": "پتا",
+          "start": 230.36,
+          "end": 230.6
+        },
+        {
+          "word": "لگ",
+          "start": 230.6,
+          "end": 230.76
+        },
+        {
+          "word": "بگ",
+          "start": 230.76,
+          "end": 230.94
+        },
+        {
+          "word": "دو",
+          "start": 230.94,
+          "end": 231.32
+        },
+        {
+          "word": "ہفتے",
+          "start": 231.32,
+          "end": 231.72
+        },
+        {
+          "word": "پہلے",
+          "start": 231.72,
+          "end": 232.08
+        },
+        {
+          "word": "ہی",
+          "start": 232.08,
+          "end": 232.18
+        },
+        {
+          "word": "چلتا",
+          "start": 232.18,
+          "end": 232.52
+        },
+        {
+          "word": "ہے",
+          "start": 232.52,
+          "end": 232.82
+        }
+      ]
+    },
+    {
+      "start": 232.82,
+      "end": 236.0,
+      "text": "کیونکی دوست زیادہ سوشل اور کنیکٹٹٹ ہوتے ہیں",
+      "words": [
+        {
+          "word": "کیونکی",
+          "start": 232.82,
+          "end": 233.7
+        },
+        {
+          "word": "دوست",
+          "start": 233.7,
+          "end": 234.04
+        },
+        {
+          "word": "زیادہ",
+          "start": 234.04,
+          "end": 234.38
+        },
+        {
+          "word": "سوشل",
+          "start": 234.38,
+          "end": 234.9
+        },
+        {
+          "word": "اور",
+          "start": 234.9,
+          "end": 235.08
+        },
+        {
+          "word": "کنیکٹٹٹ",
+          "start": 235.08,
+          "end": 235.54
+        },
+        {
+          "word": "ہوتے",
+          "start": 235.54,
+          "end": 235.82
+        },
+        {
+          "word": "ہیں",
+          "start": 235.82,
+          "end": 236.0
+        }
+      ]
+    },
+    {
+      "start": 236.0,
+      "end": 238.62,
+      "text": "اس لیے سنکرمان انتک پہلے پہلے پہنچتا ہے",
+      "words": [
+        {
+          "word": "اس",
+          "start": 236.0,
+          "end": 236.44
+        },
+        {
+          "word": "لیے",
+          "start": 236.44,
+          "end": 236.64
+        },
+        {
+          "word": "سنکرمان",
+          "start": 236.64,
+          "end": 237.16
+        },
+        {
+          "word": "انتک",
+          "start": 237.16,
+          "end": 237.64
+        },
+        {
+          "word": "پہلے",
+          "start": 237.64,
+          "end": 238.14
+        },
+        {
+          "word": "پہلے",
+          "start": 238.14,
+          "end": 238.18
+        },
+        {
+          "word": "پہنچتا",
+          "start": 238.18,
+          "end": 238.5
+        },
+        {
+          "word": "ہے",
+          "start": 238.5,
+          "end": 238.62
+        }
+      ]
+    },
+    {
+      "start": 238.62,
+      "end": 243.6,
+      "text": "اس لیے اگلی بار جب آپ سوشل میڈیاں پر دوستروں کی چمک دھمک بھری زندگی دیکھیں",
+      "words": [
+        {
+          "word": "اس",
+          "start": 238.62,
+          "end": 238.9
+        },
+        {
+          "word": "لیے",
+          "start": 238.9,
+          "end": 239.16
+        },
+        {
+          "word": "اگلی",
+          "start": 239.16,
+          "end": 239.54
+        },
+        {
+          "word": "بار",
+          "start": 239.54,
+          "end": 239.72
+        },
+        {
+          "word": "جب",
+          "start": 239.72,
+          "end": 240.32
+        },
+        {
+          "word": "آپ",
+          "start": 240.32,
+          "end": 240.44
+        },
+        {
+          "word": "سوشل",
+          "start": 240.44,
+          "end": 240.82
+        },
+        {
+          "word": "میڈیاں",
+          "start": 240.82,
+          "end": 241.28
+        },
+        {
+          "word": "پر",
+          "start": 241.28,
+          "end": 241.36
+        },
+        {
+          "word": "دوستروں",
+          "start": 241.36,
+          "end": 241.76
+        },
+        {
+          "word": "کی",
+          "start": 241.76,
+          "end": 241.88
+        },
+        {
+          "word": "چمک",
+          "start": 241.88,
+          "end": 242.24
+        },
+        {
+          "word": "دھمک",
+          "start": 242.24,
+          "end": 242.52
+        },
+        {
+          "word": "بھری",
+          "start": 242.52,
+          "end": 242.78
+        },
+        {
+          "word": "زندگی",
+          "start": 242.78,
+          "end": 243.16
+        },
+        {
+          "word": "دیکھیں",
+          "start": 243.16,
+          "end": 243.6
+        }
+      ]
+    },
+    {
+      "start": 243.6,
+      "end": 245.82,
+      "text": "اور خود کے طول نہ کرنے لگیں",
+      "words": [
+        {
+          "word": "اور",
+          "start": 243.6,
+          "end": 244.48
+        },
+        {
+          "word": "خود",
+          "start": 244.48,
+          "end": 244.74
+        },
+        {
+          "word": "کے",
+          "start": 244.74,
+          "end": 244.86
+        },
+        {
+          "word": "طول",
+          "start": 244.86,
+          "end": 245.1
+        },
+        {
+          "word": "نہ",
+          "start": 245.1,
+          "end": 245.2
+        },
+        {
+          "word": "کرنے",
+          "start": 245.2,
+          "end": 245.46
+        },
+        {
+          "word": "لگیں",
+          "start": 245.46,
+          "end": 245.82
+        }
+      ]
+    },
+    {
+      "start": 245.82,
+      "end": 247.42,
+      "text": "تو یاد رکیے گا",
+      "words": [
+        {
+          "word": "تو",
+          "start": 245.82,
+          "end": 246.64
+        },
+        {
+          "word": "یاد",
+          "start": 246.64,
+          "end": 246.92
+        },
+        {
+          "word": "رکیے",
+          "start": 246.92,
+          "end": 247.22
+        },
+        {
+          "word": "گا",
+          "start": 247.22,
+          "end": 247.42
+        }
+      ]
+    },
+    {
+      "start": 247.42,
+      "end": 251.42,
+      "text": "آپ کی فید آپ کو سماج کا اسلی آینہ نہیں دکھا رہی",
+      "words": [
+        {
+          "word": "آپ",
+          "start": 247.42,
+          "end": 248.46
+        },
+        {
+          "word": "کی",
+          "start": 248.46,
+          "end": 248.66
+        },
+        {
+          "word": "فید",
+          "start": 248.66,
+          "end": 249.02
+        },
+        {
+          "word": "آپ",
+          "start": 249.02,
+          "end": 249.18
+        },
+        {
+          "word": "کو",
+          "start": 249.18,
+          "end": 249.36
+        },
+        {
+          "word": "سماج",
+          "start": 249.36,
+          "end": 249.72
+        },
+        {
+          "word": "کا",
+          "start": 249.72,
+          "end": 249.94
+        },
+        {
+          "word": "اسلی",
+          "start": 249.94,
+          "end": 250.46
+        },
+        {
+          "word": "آینہ",
+          "start": 250.46,
+          "end": 250.74
+        },
+        {
+          "word": "نہیں",
+          "start": 250.74,
+          "end": 250.9
+        },
+        {
+          "word": "دکھا",
+          "start": 250.9,
+          "end": 251.24
+        },
+        {
+          "word": "رہی",
+          "start": 251.24,
+          "end": 251.42
+        }
+      ]
+    },
+    {
+      "start": 255.8,
+      "end": 258.74,
+      "text": "زیادہ ایک ٹیو لوگ آپ کی نزرو کے سامنے بار بار آتے ہیں",
+      "words": [
+        {
+          "word": "زیادہ",
+          "start": 255.8,
+          "end": 256.12
+        },
+        {
+          "word": "ایک",
+          "start": 256.12,
+          "end": 256.36
+        },
+        {
+          "word": "ٹیو",
+          "start": 256.36,
+          "end": 256.54
+        },
+        {
+          "word": "لوگ",
+          "start": 256.54,
+          "end": 256.74
+        },
+        {
+          "word": "آپ",
+          "start": 256.74,
+          "end": 256.86
+        },
+        {
+          "word": "کی",
+          "start": 256.86,
+          "end": 256.98
+        },
+        {
+          "word": "نزرو",
+          "start": 256.98,
+          "end": 257.28
+        },
+        {
+          "word": "کے",
+          "start": 257.28,
+          "end": 257.44
+        },
+        {
+          "word": "سامنے",
+          "start": 257.44,
+          "end": 257.82
+        },
+        {
+          "word": "بار",
+          "start": 257.82,
+          "end": 258.12
+        },
+        {
+          "word": "بار",
+          "start": 258.12,
+          "end": 258.28
+        },
+        {
+          "word": "آتے",
+          "start": 258.28,
+          "end": 258.54
+        },
+        {
+          "word": "ہیں",
+          "start": 258.54,
+          "end": 258.74
+        }
+      ]
+    },
+    {
+      "start": 259.28,
+      "end": 261.12,
+      "text": "اس میں آپ کی کوئی کمی نہیں ہے",
+      "words": [
+        {
+          "word": "اس",
+          "start": 259.28,
+          "end": 259.72
+        },
+        {
+          "word": "میں",
+          "start": 259.72,
+          "end": 259.9
+        },
+        {
+          "word": "آپ",
+          "start": 259.9,
+          "end": 260.12
+        },
+        {
+          "word": "کی",
+          "start": 260.12,
+          "end": 260.26
+        },
+        {
+          "word": "کوئی",
+          "start": 260.26,
+          "end": 260.48
+        },
+        {
+          "word": "کمی",
+          "start": 260.48,
+          "end": 260.7
+        },
+        {
+          "word": "نہیں",
+          "start": 260.7,
+          "end": 260.84
+        },
+        {
+          "word": "ہے",
+          "start": 260.84,
+          "end": 261.12
+        }
+      ]
+    },
+    {
+      "start": 261.58,
+      "end": 264.1,
+      "text": "یہ صرف گنٹ کا ایک خوب سورت کھیل ہے",
+      "words": [
+        {
+          "word": "یہ",
+          "start": 261.58,
+          "end": 262.02
+        },
+        {
+          "word": "صرف",
+          "start": 262.02,
+          "end": 262.38
+        },
+        {
+          "word": "گنٹ",
+          "start": 262.38,
+          "end": 262.72
+        },
+        {
+          "word": "کا",
+          "start": 262.72,
+          "end": 262.88
+        },
+        {
+          "word": "ایک",
+          "start": 262.88,
+          "end": 263.04
+        },
+        {
+          "word": "خوب",
+          "start": 263.04,
+          "end": 263.3
+        },
+        {
+          "word": "سورت",
+          "start": 263.3,
+          "end": 263.68
+        },
+        {
+          "word": "کھیل",
+          "start": 263.68,
+          "end": 264.0
+        },
+        {
+          "word": "ہے",
+          "start": 264.0,
+          "end": 264.1
+        }
+      ]
+    }
+  ]
+}

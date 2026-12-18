@@ -1,0 +1,21 @@
+{
+  "inputs": {
+    "topic": [
+      "/__w/manim-automation-repo/manim-automation-repo/projects/friendship-paradox/input/topic.txt"
+    ],
+    "research": [],
+    "script": [],
+    "voice": [],
+    "assets": []
+  },
+  "ambiguous_files": [],
+  "needs_antigravity_routing": false,
+  "next_stage": "render",
+  "pending_scenes": [
+    "scene_01",
+    "scene_02",
+    "scene_03",
+    "scene_04"
+  ],
+  "matrix_json": "[\"scene_01\", \"scene_02\", \"scene_03\", \"scene_04\"]"
+}

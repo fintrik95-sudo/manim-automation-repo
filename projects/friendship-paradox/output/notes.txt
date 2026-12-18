@@ -1,0 +1,9 @@
+Title: फ्रेंडशिप पैराडॉक्स: आपके दोस्तों के ज़्यादा दोस्त क्यों होते हैं?
+
+A simple and natural Hindi explainer script on the Friendship Paradox (Scott L. Feld, 1991). Explains size-biased sampling through intuitive graph visual concepts, a 4-person network, a Star network, the Class Size Paradox, bus wait time intuition, flu early-warning applications, and social media comparison trap. Adheres strictly to clean visuals without box models or heavy jargon.
+
+Daily API Usage Meter (2026-12-18 UTC):
+  - gemini-3.6-flash: 3 requests sent (status: ok)
+  - gemini-3.8-flash: 1 requests sent (status: ok)
+  - gemini-3.8-flash-tts: 2 requests sent (status: ok)
+  - gemini-4-hydrogen: 3 requests sent (status: ok)

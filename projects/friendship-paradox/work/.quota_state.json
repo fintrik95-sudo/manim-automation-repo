@@ -1,0 +1,22 @@
+{
+  "utc_date": "2026-12-18",
+  "exhausted": [],
+  "model_counts": {
+    "gemini-4-hydrogen": 3,
+    "gemini-3.6-flash": 3,
+    "gemini-3.8-flash-tts": 2,
+    "gemini-3.8-flash": 1
+  },
+  "key_counts": {
+    "gemini-4-hydrogen::key_0": 3,
+    "gemini-3.6-flash::key_0": 3,
+    "gemini-3.8-flash-tts::key_0": 2,
+    "gemini-3.8-flash::key_0": 1
+  },
+  "model_status": {
+    "gemini-4-hydrogen": "ok",
+    "gemini-3.6-flash": "ok",
+    "gemini-3.8-flash-tts": "ok",
+    "gemini-3.8-flash": "ok"
+  }
+}
