@@ -1,0 +1,3 @@
+Friendship Paradox — Why your friends have more friends than you
+
+Visual Idea: Social network dots and connection lines computing averages.
