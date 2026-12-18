@@ -93,14 +93,14 @@ def load_optional_reference_bundle(repo_root: Path, topic_context: str) -> str:
 
 
 def detect_language_hint(text: str) -> str:
-    """Detect whether the user's input is Hindi/Devanagari, Hinglish, or English."""
+    """Detect whether the user's input is Hindi/Devanagari, Hinglish, or English (deferring to MY_MANDATORY_RULES.md if specified)."""
     if re.search(r"[\u0900-\u097F]", text):
-        return "Hindi/Hinglish (spoken narration in natural Hindi/Hinglish; on-screen Manim text strictly English/Latin/math only)"
+        return "Hindi/Hinglish (follow MY_MANDATORY_RULES.md for on-screen and spoken language)"
     hinglish_markers = ("kaise", "kyun", "kya", "samajh", "paisa", "hota hai", "nahi", "lekin", "matlab")
     low = text.lower()
     if sum(1 for m in hinglish_markers if m in low) >= 2:
-        return "Hinglish (spoken narration in natural conversational Hinglish; on-screen Manim text strictly English/Latin/math only)"
-    return "Match the exact language of the user's input (on-screen Manim text strictly English/Latin/math only)"
+        return "Hinglish (follow MY_MANDATORY_RULES.md for on-screen and spoken language)"
+    return "Follow MY_MANDATORY_RULES.md language preference (or match user input if unspecified)"
 
 
 def filter_relevant_assets(client: GeminiFallbackClient, topic_summary: str, asset_paths: list[str]) -> list[str]:

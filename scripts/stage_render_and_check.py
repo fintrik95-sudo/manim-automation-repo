@@ -104,13 +104,13 @@ def run_vision_scene_check(
         f"Inspect these two contact sheets for Manim scene `{scene_id}`:\n"
         "Image 1: 3x2 full-resolution keyframes across the clip.\n"
         "Image 2: 360px mobile-screen preview strip.\n\n"
+        f"{load_user_rules_block()}"
         "Check strictly for:\n"
         "1. Overlapping text or colliding geometry\n"
         "2. Labels or graphics clipped outside the frame edge\n"
         "3. Completely blank/black frames (except brief intentional start/end)\n"
         "4. Unreadable/tiny labels on the 360px mobile preview\n"
-        f"{load_user_rules_block()}"
-        "5. Any captions/subtitles or Devanagari characters on screen\n\n"
+        "5. Any severe violation of the USER MANDATORY RULES above (User Mandatory Rules always take priority over default skills).\n\n"
         'Return strict JSON: {"passed": true/false, "defects": ["specific defect 1", ...]}'
     )
     return client.generate_json(prompt, image_paths=[full_sheet, mobile_sheet])

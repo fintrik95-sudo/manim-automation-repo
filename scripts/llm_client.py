@@ -586,7 +586,7 @@ class GeminiFallbackClient:
 
 
 def validate_manim_scene_source(code: str, scene_id: str, expected_class: Optional[str] = None) -> None:
-    """Validate ManimCE 0.22 AST, block ManimGL APIs, block Devanagari strings, and verify class name."""
+    """Validate ManimCE 0.22 AST, block ManimGL APIs, and verify required class name."""
     import ast
 
     tree = ast.parse(code)
@@ -601,10 +601,6 @@ def validate_manim_scene_source(code: str, scene_id: str, expected_class: Option
         classes = {node.name for node in ast.walk(tree) if isinstance(node, ast.ClassDef)}
         if expected_class not in classes:
             raise ValueError(f"Scene {scene_id} is missing required class `{expected_class}` (found: {sorted(classes)}).")
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Constant) and isinstance(node.value, str):
-            if re.search(r"[\u0900-\u097F]", node.value):
-                raise ValueError(f"Scene {scene_id} contains Devanagari on-screen string (violates Step 9 guardrail).")
 
 
 def _parse_active_rule_lines(path: Path) -> list[str]:

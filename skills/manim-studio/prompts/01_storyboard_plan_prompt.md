@@ -22,7 +22,7 @@ You may optionally consult `skills/manim-studio/SKILL.md`, `visual-direction.md`
 ## Hard Non-Negotiable Contracts
 1. **Engine:** Manim Community Edition (`from manim import *`) only. Never plan ManimGL-only features.
 2. **Strict No-Captions / No-Subtitles:** Never put spoken narration sentences or moving subtitles on screen.
-3. **Strict No-Devanagari On-Screen:** All on-screen labels, headings, numbers, currency symbols, and equations MUST be in clean English or universal mathematical notation.
+3. **Language Priority:** Always obey `MY_MANDATORY_RULES.md` first (if it specifies Hindi/Devanagari on-screen, use clean Hindi; otherwise use clean English or universal labels).
 4. **Show > Tell:** Visuals must demonstrate the concept, comparison, flow, or proof—never merely repeat the narrator's words as bullet lists.
 5. **Parallel-Safe Chapter Splitting:** Split the full video into **3 to 5 cohesive chapter scenes** (`scene_01` ... `scene_N`, ~2–4 minutes each for 5–15 min videos; add more only for >18 min videos, max 15). Every scene MUST map to an exact contiguous Whisper audio window `[start_sec, end_sec]` from `work/timing.json` with zero gaps or overlaps.
 

@@ -21,7 +21,7 @@ You may optionally inspect `skills/manim-studio/core-rules/manimce_pitfalls.md` 
 
 ## Hard Non-Negotiable Contracts
 1. **Strict ManimCE 0.22:** Always use `from manim import *`. Never use ManimGL APIs (`manimlib`, `InteractiveScene`, `ShowCreation`, `self.camera.frame` inside a non-`MovingCameraScene`).
-2. **No Captions & No Devanagari:** Zero subtitles, zero narration sentences on screen, zero Devanagari characters anywhere in `Text`/`MarkupText`/`MathTex`. Short 1–4 word English/Universal labels and equations only.
+2. **Language & Labels Priority:** Always obey `MY_MANDATORY_RULES.md` first (if it requires Hindi on-screen, use `Text("...", font="Lohit Devanagari")` cleanly; never use `MathTex` for Devanagari strings). Keep labels concise (1–4 words) and avoid moving subtitles.
 3. **Exact Audio Timing Lock:** Track cumulative animation time across every `self.play(..., run_time=...)` and `self.wait(...)`. End `construct()` so total rendered clip duration matches `target_duration` within **±0.15 seconds**. Avoid dead freezes > 2.0s.
 4. **Visual Cohesion:** Load `work/style_lock.json` (with safe fallback defaults) and set `self.camera.background_color = STYLE["background"]`.
 5. **Safe Margins & 360px Mobile Readability:**

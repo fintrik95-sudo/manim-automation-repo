@@ -19,6 +19,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libssl-dev \
     fonts-dejavu-core \
     fonts-liberation \
+    fonts-lohit-deva \
     texlive-latex-base \
     texlive-latex-recommended \
     texlive-latex-extra \
