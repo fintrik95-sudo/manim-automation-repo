@@ -83,7 +83,7 @@ class Scene01(Scene):
 
     @staticmethod
     def make_label(text, color=PRIMARY_INK, font_size=SIZE_LABEL, z_index=3):
-        lbl = Text(str(text), font=FONT_SANS, font_size=font_size, color=color)
+        lbl = Text(str(text), font="Lohit Devanagari", font_size=font_size, color=color)
         lbl.set_z_index(z_index)
         return lbl
 
@@ -113,7 +113,7 @@ class Scene01(Scene):
         self.elapsed = 0.0
 
         # =====================================================================
-        # BEAT 1: Ambient Opening (0.00s -> 8.96s)
+        # BEAT 1: Ambient Opening
         # =====================================================================
         p0 = np.array([-2.2, 0.3, 0.0])
         p1 = np.array([-0.8, 1.2, 0.0])
@@ -135,7 +135,7 @@ class Scene01(Scene):
         init_pairs = [(l01, d0, d1), (l12, d1, d2), (l23, d2, d3), (l24, d2, d4)]
         init_lines = [l01, l12, l23, l24]
 
-        self.wait_t(0.50)
+        self.wait_t(0.40)
         self.play_t(
             LaggedStart(*[FadeIn(d, scale=0.6) for d in init_dots], lag_ratio=0.15),
             run_time=1.50,
@@ -186,7 +186,7 @@ class Scene01(Scene):
         )
 
         # =====================================================================
-        # BEAT 2: Social Media Comparison Hook (8.96s -> 19.20s)
+        # BEAT 2: Social Media Comparison Hook
         # =====================================================================
         focal_edges = [
             Line(hook_focal_pos, hub_positions[0], color=SECONDARY_INK, stroke_width=2.5).set_z_index(0),
@@ -209,7 +209,6 @@ class Scene01(Scene):
             run_time=1.64,
         )
 
-        # Peripheral branches from the 3 busy GOLD neighbors
         branch_specs = [
             (hub_positions[0], [(60, 1.6), (32, 2.2), (10, 2.6), (-12, 2.1)]),
             (hub_positions[1], [(24, 3.1), (8, 3.6), (-8, 3.6), (-24, 3.1)]),
@@ -229,9 +228,8 @@ class Scene01(Scene):
             LaggedStart(*[FadeIn(dot, scale=0.5) for dot in outer_dots], lag_ratio=0.06),
             run_time=2.48,
         )
-        self.wait_t(0.60)
+        self.wait_t(0.40)
 
-        # Wave 1 of outward pulses
         pulses_w1 = [self.make_dot(l.get_start(), 0.065, GOLD, z_index=4) for l in outer_lines]
         self.add(*pulses_w1)
         self.play_t(
@@ -240,7 +238,6 @@ class Scene01(Scene):
         )
         self.play_t(*[FadeOut(p) for p in pulses_w1], run_time=0.32)
 
-        # Wave 2 of outward pulses
         pulses_w2 = [self.make_dot(l.get_start(), 0.065, GOLD, z_index=4) for l in outer_lines]
         self.add(*pulses_w2)
         self.play_t(
@@ -256,9 +253,9 @@ class Scene01(Scene):
         self.play_t(*[FadeOut(r) for r in hub_rings], run_time=0.60)
 
         # =====================================================================
-        # BEAT 3: Self-Doubt -> Hidden Mathematical Rule (19.20s -> 31.60s)
+        # BEAT 3: Self-Doubt -> Hidden Mathematical Rule
         # =====================================================================
-        self.wait_t(0.50)
+        self.wait_t(0.30)
         self.play_t(
             *[FadeOut(dot) for dot in outer_dots],
             *[FadeOut(l) for l in outer_lines],
@@ -271,9 +268,8 @@ class Scene01(Scene):
             d3.animate.set_fill(opacity=0.45),
             run_time=1.20,
         )
-        self.wait_t(0.60)
+        self.wait_t(0.40)
 
-        # Restore confidence -> shared hidden pattern
         sym_positions = [
             np.array([0.0, 1.8, 0.0]),
             np.array([1.8, 0.0, 0.0]),
@@ -311,22 +307,21 @@ class Scene01(Scene):
         accent_ring = self.make_ring(sym_dots[0].get_center(), 0.30, GOLD, stroke_width=4)
         self.play_t(Create(accent_ring), run_time=0.80)
         self.play_t(FadeOut(math_net), FadeOut(accent_ring), run_time=1.20)
-        self.wait_t(0.80)
+        self.wait_t(0.40)
 
         # =====================================================================
-        # BEAT 4: 4 Friends Pass 1 — Meet Characters & Draw Connections (31.60s -> 47.28s)
+        # BEAT 4: 4 Friends Pass 1 — Meet Characters & Draw Connections
         # =====================================================================
-        # Centered coordinates for Pass 1 (shifted LEFT * 1.5 in Pass 2)
         shift_offset = np.array([1.5, 0.0, 0.0])
-        alice_p1 = np.array([-3.8, 1.45, 0.0]) + shift_offset   # (-2.3, 1.45)
-        bob_p1 = np.array([-3.8, -1.45, 0.0]) + shift_offset    # (-2.3, -1.45)
-        carol_p1 = np.array([-1.6, 0.0, 0.0]) + shift_offset    # (-0.1, 0.0)
-        dave_p1 = np.array([0.5, 0.0, 0.0]) + shift_offset      # (+2.0, 0.0)
+        alice_p1 = np.array([-3.8, 1.45, 0.0]) + shift_offset
+        bob_p1 = np.array([-3.8, -1.45, 0.0]) + shift_offset
+        carol_p1 = np.array([-1.6, 0.0, 0.0]) + shift_offset
+        dave_p1 = np.array([0.5, 0.0, 0.0]) + shift_offset
 
         node_radius = 0.38
         ring_radius = 0.47
 
-        self.wait_t(0.80)
+        self.wait_t(0.40)
         anchor_rings = [
             self.make_ring(p, node_radius, SECONDARY_INK, stroke_width=2.5, z_index=1)
             for p in [alice_p1, bob_p1, carol_p1, dave_p1]
@@ -352,12 +347,12 @@ class Scene01(Scene):
             *[FadeOut(r) for r in anchor_rings],
             run_time=1.80,
         )
-        self.wait_t(0.60)
+        self.wait_t(0.40)
 
-        lbl_alice = self.make_label("Alice", PRIMARY_INK, SIZE_LABEL).next_to(alice_c, LEFT, buff=0.38)
-        lbl_bob = self.make_label("Bob", PRIMARY_INK, SIZE_LABEL).next_to(bob_c, LEFT, buff=0.38)
-        lbl_carol = self.make_label("Carol", PRIMARY_INK, SIZE_LABEL).next_to(carol_c, DOWN, buff=0.38)
-        lbl_dave = self.make_label("Dave", PRIMARY_INK, SIZE_LABEL).next_to(dave_c, DOWN, buff=0.38)
+        lbl_alice = self.make_label("आलिया", PRIMARY_INK, SIZE_LABEL).next_to(alice_c, LEFT, buff=0.38)
+        lbl_bob = self.make_label("बॉबी", PRIMARY_INK, SIZE_LABEL).next_to(bob_c, LEFT, buff=0.38)
+        lbl_carol = self.make_label("करन", PRIMARY_INK, SIZE_LABEL).next_to(carol_c, DOWN, buff=0.38)
+        lbl_dave = self.make_label("देव", PRIMARY_INK, SIZE_LABEL).next_to(dave_c, DOWN, buff=0.38)
 
         self.play_t(FadeIn(lbl_alice, shift=RIGHT * 0.12), alice_c.animate.scale(1.10), run_time=0.45)
         self.play_t(alice_c.animate.scale(1 / 1.10), run_time=0.30)
@@ -381,9 +376,8 @@ class Scene01(Scene):
             LaggedStart(*[Create(e) for e in all_edges], lag_ratio=0.22),
             run_time=1.80,
         )
-        self.wait_t(0.60)
+        self.wait_t(0.40)
 
-        # Highlight incident edges as each count is spoken in Pass 1
         self.play_t(
             e_ab.animate.set_stroke(BLUE, width=6),
             e_ac.animate.set_stroke(BLUE, width=6),
@@ -427,10 +421,10 @@ class Scene01(Scene):
             e_cd.animate.set_stroke(SECONDARY_INK, width=3),
             run_time=0.68,
         )
-        self.wait_t(0.60)
+        self.wait_t(0.40)
 
         # =====================================================================
-        # BEAT 5: 4 Friends Pass 2 — Shift Left, Trace & Stamp Numbers (47.28s -> 61.68s)
+        # BEAT 5: 4 Friends Pass 2 — Shift Left, Trace & Stamp Numbers
         # =====================================================================
         friends_net = VGroup(
             alice_c, bob_c, carol_c, dave_c,
@@ -447,9 +441,8 @@ class Scene01(Scene):
             *[e.animate.set_stroke(SECONDARY_INK, width=3) for e in all_edges],
             run_time=0.70,
         )
-        self.wait_t(0.62)
+        self.wait_t(0.40)
 
-        # Trace outer ring on each friend as repeated
         for c_node, c_col in [(alice_c, BLUE), (bob_c, BLUE), (carol_c, GOLD), (dave_c, BLUE)]:
             tr = self.make_ring(c_node.get_center(), ring_radius, c_col, stroke_width=4, z_index=1)
             self.play_t(Create(tr), run_time=0.40)
@@ -469,13 +462,12 @@ class Scene01(Scene):
             dave_c.animate.scale(1 / 1.12),
             run_time=0.65,
         )
-        self.wait_t(0.50)
+        self.wait_t(0.30)
 
-        # Stamp crisp dark numbers inside circles
-        num_alice = self.make_label("2", BG_COLOR, SIZE_LABEL, z_index=3).move_to(alice_c.get_center())
-        num_bob = self.make_label("2", BG_COLOR, SIZE_LABEL, z_index=3).move_to(bob_c.get_center())
-        num_carol = self.make_label("3", BG_COLOR, SIZE_LABEL, z_index=3).move_to(carol_c.get_center())
-        num_dave = self.make_label("1", BG_COLOR, SIZE_LABEL, z_index=3).move_to(dave_c.get_center())
+        num_alice = self.make_label("दो", BG_COLOR, SIZE_LABEL, z_index=3).move_to(alice_c.get_center())
+        num_bob = self.make_label("दो", BG_COLOR, SIZE_LABEL, z_index=3).move_to(bob_c.get_center())
+        num_carol = self.make_label("तीन", BG_COLOR, SIZE_LABEL, z_index=3).move_to(carol_c.get_center())
+        num_dave = self.make_label("एक", BG_COLOR, SIZE_LABEL, z_index=3).move_to(dave_c.get_center())
 
         self.play_t(
             e_ab.animate.set_stroke(BLUE, width=5.5),
@@ -526,40 +518,16 @@ class Scene01(Scene):
         )
 
         # =====================================================================
-        # BEAT 6: Overall Average = 2 (61.68s -> 70.10s)
+        # BEAT 6: Overall Average = 2
         # =====================================================================
-        # Scale geometry on right: val in [1.0, 3.5] -> x = 2.0 + (val - 1.0) * 1.4
-        def scale_x(val):
-            return np.array([2.0 + (val - 1.0) * 1.4, 0.0, 0.0])
+        pos_2 = np.array([3.4, 0.0, 0.0])
 
-        axis_line = Line(np.array([1.85, 0.0, 0.0]), np.array([5.65, 0.0, 0.0]), color=SECONDARY_INK, stroke_width=2.5).set_z_index(0)
-        tick_1 = Line(scale_x(1.0) + DOWN * 0.12, scale_x(1.0) + UP * 0.12, color=SECONDARY_INK, stroke_width=2).set_z_index(0)
-        tick_2 = Line(scale_x(2.0) + DOWN * 0.12, scale_x(2.0) + UP * 0.12, color=SECONDARY_INK, stroke_width=2).set_z_index(0)
-        tick_3 = Line(scale_x(3.0) + DOWN * 0.12, scale_x(3.0) + UP * 0.12, color=SECONDARY_INK, stroke_width=2).set_z_index(0)
-
-        t_lbl_1 = self.make_label("1", SECONDARY_INK, SIZE_ANNOTATION, z_index=3).move_to(scale_x(1.0) + DOWN * 0.38)
-        t_lbl_2 = self.make_label("2", SECONDARY_INK, SIZE_ANNOTATION, z_index=3).move_to(scale_x(2.0) + UP * 0.38)
-        t_lbl_3 = self.make_label("3", SECONDARY_INK, SIZE_ANNOTATION, z_index=3).move_to(scale_x(3.0) + DOWN * 0.38)
-
-        self.play_t(
-            Create(axis_line),
-            Create(tick_1),
-            Create(tick_2),
-            Create(tick_3),
-            FadeIn(t_lbl_1),
-            FadeIn(t_lbl_2),
-            FadeIn(t_lbl_3),
-            run_time=1.60,
-        )
-        self.wait_t(0.50)
-
-        copy_a = self.make_label("2", BLUE, SIZE_LABEL, z_index=3).move_to(alice_c.get_center()).set_opacity(0.75)
-        copy_b = self.make_label("2", BLUE, SIZE_LABEL, z_index=3).move_to(bob_c.get_center()).set_opacity(0.75)
-        copy_c = self.make_label("3", GOLD, SIZE_LABEL, z_index=3).move_to(carol_c.get_center()).set_opacity(0.75)
-        copy_d = self.make_label("1", BLUE, SIZE_LABEL, z_index=3).move_to(dave_c.get_center()).set_opacity(0.75)
+        copy_a = self.make_label("दो", BLUE, SIZE_LABEL, z_index=3).move_to(alice_c.get_center()).set_opacity(0.75)
+        copy_b = self.make_label("दो", BLUE, SIZE_LABEL, z_index=3).move_to(bob_c.get_center()).set_opacity(0.75)
+        copy_c = self.make_label("तीन", GOLD, SIZE_LABEL, z_index=3).move_to(carol_c.get_center()).set_opacity(0.75)
+        copy_d = self.make_label("एक", BLUE, SIZE_LABEL, z_index=3).move_to(dave_c.get_center()).set_opacity(0.75)
         self.add(copy_a, copy_b, copy_c, copy_d)
 
-        pos_2 = scale_x(2.0)
         self.play_t(
             copy_a.animate.move_to(pos_2).scale(0.55),
             copy_b.animate.move_to(pos_2).scale(0.55),
@@ -579,7 +547,7 @@ class Scene01(Scene):
         )
 
         avg_stem = Line(pos_2 + DOWN * 0.14, pos_2 + DOWN * 0.68, color=BLUE, stroke_width=3).set_z_index(1)
-        avg_hero = self.make_label("2", BLUE, SIZE_HERO, z_index=3).move_to(pos_2 + DOWN * 1.08)
+        avg_hero = self.make_label("दो", BLUE, SIZE_HERO, z_index=3).move_to(pos_2 + DOWN * 1.08)
 
         self.play_t(
             Create(avg_stem),
@@ -596,16 +564,16 @@ class Scene01(Scene):
             avg_hero.animate.scale(1 / 1.10),
             run_time=0.50,
         )
-        self.wait_t(1.02)
+        self.wait_t(0.50)
 
         # =====================================================================
-        # BEAT 7: Changing the Game — Ask About Friends (70.10s -> 77.24s)
+        # BEAT 7: Changing the Game — Ask About Friends
         # =====================================================================
         self.play_t(
             *[e.animate.set_stroke(opacity=0.35) for e in all_edges],
             run_time=1.00,
         )
-        self.wait_t(0.70)
+        self.wait_t(0.40)
 
         visit_ring = self.make_ring(alice_c.get_center(), ring_radius, PRIMARY_INK, stroke_width=3, z_index=4)
         self.play_t(Create(visit_ring), run_time=0.40)
@@ -613,7 +581,7 @@ class Scene01(Scene):
         self.play_t(visit_ring.animate.move_to(carol_c.get_center()), run_time=0.50)
         self.play_t(visit_ring.animate.move_to(dave_c.get_center()), run_time=0.50)
         self.play_t(FadeOut(visit_ring), run_time=0.40)
-        self.wait_t(0.30)
+        self.wait_t(0.20)
 
         self.play_t(
             *[e.animate.set_stroke(opacity=0.70) for e in all_edges],
@@ -623,10 +591,10 @@ class Scene01(Scene):
             *[e.animate.set_stroke(opacity=0.35) for e in all_edges],
             run_time=0.80,
         )
-        self.wait_t(1.24)
+        self.wait_t(0.60)
 
         # =====================================================================
-        # BEAT 8: Dave Sees 3 (77.24s -> 85.06s)
+        # BEAT 8: Dave Sees 3
         # =====================================================================
         alice_p = alice_c.get_center()
         bob_p = bob_c.get_center()
@@ -637,7 +605,7 @@ class Scene01(Scene):
         self.play_t(Create(dave_ring), run_time=0.80)
         self.play_t(dave_c.animate.scale(1.10), num_dave.animate.scale(1.10), run_time=0.50)
         self.play_t(dave_c.animate.scale(1 / 1.10), num_dave.animate.scale(1 / 1.10), run_time=0.50)
-        self.wait_t(1.06)
+        self.wait_t(0.60)
 
         arr_dc = self.make_offset_arrow(dave_p, carol_p, CORAL, trim=0.50, perp_offset=-0.18)
         self.play_t(GrowArrow(arr_dc), run_time=0.85)
@@ -656,8 +624,8 @@ class Scene01(Scene):
             run_time=0.80,
         )
 
-        dave_exp = self.make_label("3", CORAL, SIZE_LABEL + 2, z_index=3).move_to(carol_p)
-        dave_exp_target = self.make_label("3", CORAL, SIZE_LABEL + 2, z_index=3).next_to(dave_c, UP, buff=0.38)
+        dave_exp = self.make_label("तीन", CORAL, SIZE_LABEL + 2, z_index=3).move_to(carol_p)
+        dave_exp_target = self.make_label("तीन", CORAL, SIZE_LABEL + 2, z_index=3).next_to(dave_c, UP, buff=0.38)
         self.play_t(
             FadeIn(dave_exp, scale=0.6),
             run_time=0.40,
@@ -666,10 +634,10 @@ class Scene01(Scene):
             dave_exp.animate.move_to(dave_exp_target.get_center()),
             run_time=1.00,
         )
-        self.wait_t(1.06)
+        self.wait_t(0.60)
 
         # =====================================================================
-        # BEAT 9: Alice & Bob See 2.5 (85.06s -> 92.72s)
+        # BEAT 9: Alice & Bob See 2.5
         # =====================================================================
         alice_ring = self.make_ring(alice_p, ring_radius, CORAL, stroke_width=4.5, z_index=1)
         bob_ring = self.make_ring(bob_p, ring_radius, CORAL, stroke_width=4.5, z_index=1)
@@ -687,32 +655,30 @@ class Scene01(Scene):
             run_time=0.52,
         )
 
-        # Alice points to Bob and Carol (offset inside graph away from left labels)
         arr_ab = self.make_offset_arrow(alice_p, bob_p, CORAL, trim=0.50, perp_offset=0.18)
         arr_ac = self.make_offset_arrow(alice_p, carol_p, CORAL, trim=0.50, perp_offset=0.18)
-        alice_exp = self.make_label("2.5", CORAL, SIZE_LABEL + 2, z_index=3).next_to(alice_c, UP, buff=0.38)
+        alice_exp = self.make_label("ढाई", CORAL, SIZE_LABEL + 2, z_index=3).next_to(alice_c, UP, buff=0.38)
 
         self.play_t(GrowArrow(arr_ab), GrowArrow(arr_ac), run_time=0.90)
         self.play_t(FadeIn(alice_exp, shift=UP * 0.14), run_time=0.80)
         self.play_t(FadeOut(arr_ab), FadeOut(arr_ac), run_time=0.40)
-        self.wait_t(0.60)
+        self.wait_t(0.30)
 
-        # Bob points to Alice and Carol
         arr_ba = self.make_offset_arrow(bob_p, alice_p, CORAL, trim=0.50, perp_offset=-0.18)
         arr_bc = self.make_offset_arrow(bob_p, carol_p, CORAL, trim=0.50, perp_offset=-0.18)
-        bob_exp = self.make_label("2.5", CORAL, SIZE_LABEL + 2, z_index=3).next_to(bob_c, DOWN, buff=0.38)
+        bob_exp = self.make_label("ढाई", CORAL, SIZE_LABEL + 2, z_index=3).next_to(bob_c, DOWN, buff=0.38)
 
         self.play_t(GrowArrow(arr_ba), GrowArrow(arr_bc), run_time=0.85)
         self.play_t(FadeIn(bob_exp, shift=DOWN * 0.14), run_time=0.85)
         self.play_t(FadeOut(arr_ba), FadeOut(arr_bc), run_time=0.40)
-        self.wait_t(0.42)
+        self.wait_t(0.20)
 
         # =====================================================================
-        # BEAT 10: Carol Sees Less — 1.7 (92.72s -> 97.40s)
+        # BEAT 10: Carol Sees Less — 1.7
         # =====================================================================
         carol_ring = self.make_ring(carol_p, ring_radius, EMERALD, stroke_width=4.5, z_index=1)
         self.play_t(Create(carol_ring), run_time=0.78)
-        self.wait_t(0.50)
+        self.wait_t(0.30)
 
         arr_ca = self.make_offset_arrow(carol_p, alice_p, EMERALD, trim=0.50, perp_offset=-0.18)
         arr_cb = self.make_offset_arrow(carol_p, bob_p, EMERALD, trim=0.50, perp_offset=0.18)
@@ -724,14 +690,14 @@ class Scene01(Scene):
             GrowArrow(arr_cd),
             run_time=0.90,
         )
-        self.wait_t(0.70)
+        self.wait_t(0.40)
 
-        carol_exp = self.make_label("1.7", EMERALD, SIZE_LABEL + 2, z_index=3).next_to(carol_c, UP, buff=0.38)
+        carol_exp = self.make_label("एक दशमलव सात", EMERALD, SIZE_LABEL + 2, z_index=3).next_to(carol_c, UP, buff=0.38)
         self.play_t(FadeIn(carol_exp, shift=UP * 0.14), run_time=0.90)
-        self.wait_t(0.90)
+        self.wait_t(0.50)
 
         # =====================================================================
-        # BEAT 11: 3 Out of 4 Paradox Highlight (97.40s -> 102.58s)
+        # BEAT 11: 3 Out of 4 Paradox Highlight
         # =====================================================================
         self.play_t(
             FadeOut(arr_ca),
@@ -759,7 +725,7 @@ class Scene01(Scene):
             dave_exp.animate.scale(1 / 1.12),
             run_time=0.90,
         )
-        self.wait_t(0.50)
+        self.wait_t(0.30)
 
         self.play_t(
             alice_ring.animate.scale(1.12),
@@ -773,12 +739,12 @@ class Scene01(Scene):
             dave_ring.animate.scale(1 / 1.12),
             run_time=0.70,
         )
-        self.wait_t(0.48)
+        self.wait_t(0.20)
 
         # =====================================================================
-        # BEAT 12: Friends' Average = 2.4 > 2 (102.58s -> 112.68s)
+        # BEAT 12: Friends' Average = 2.4 > 2
         # =====================================================================
-        pos_24 = scale_x(2.4)
+        pos_24 = np.array([3.96, 0.0, 0.0])
         self.play_t(
             dave_exp.animate.move_to(pos_24).scale(0.55).set_color(GOLD),
             alice_exp.animate.move_to(pos_24).scale(0.55).set_color(GOLD),
@@ -798,7 +764,7 @@ class Scene01(Scene):
         )
 
         exp_stem = Line(pos_24 + UP * 0.14, pos_24 + UP * 0.68, color=GOLD, stroke_width=3).set_z_index(1)
-        exp_hero = self.make_label("2.4", GOLD, SIZE_HERO, z_index=3).move_to(pos_24 + UP * 1.08)
+        exp_hero = self.make_label("दो दशमलव चार", GOLD, SIZE_HERO, z_index=3).move_to(pos_24 + UP * 1.08)
 
         self.play_t(
             Create(exp_stem),
@@ -808,7 +774,7 @@ class Scene01(Scene):
 
         gap_bar = Line(pos_2, pos_24, color=CORAL, stroke_width=6).set_z_index(1)
         self.play_t(Create(gap_bar), run_time=0.80)
-        self.wait_t(0.62)
+        self.wait_t(0.30)
 
         self.play_t(
             avg_dot.animate.scale(1.16),
@@ -824,7 +790,7 @@ class Scene01(Scene):
             exp_hero.animate.scale(1 / 1.08),
             run_time=0.80,
         )
-        self.wait_t(1.40)
+        self.wait_t(0.50)
 
         self.play_t(
             alice_ring.animate.scale(1.10),

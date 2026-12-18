@@ -1,12 +1,9 @@
 {
   "scene_id": "scene_03",
-  "stage": "vision_scene_check",
+  "stage": "ffprobe_duration_mismatch",
   "target_duration": 48.96,
-  "actual_duration": 48.867,
-  "visual_defects": [
-    "Lack of Hindi context: The scene contains no text labels or descriptions in Hindi, violating the requirement to explain concepts in the local language.",
-    "Excessive use of mathematical digits: The scene relies heavily on numbers (90, 10, 50, 82, 5, 15) without providing the necessary day-to-day examples or story-based context requested in the mandatory rules.",
-    "Empty start frame: The frame at t=2.4s is excessively empty, which might feel disconnected from the storytelling requirement."
-  ],
-  "last_rescue_error": "Duration mismatch on scene_03: actual=32.67s vs target=48.96s"
+  "actual_duration": 32.534,
+  "drift_seconds": 16.426,
+  "traceback": "Duration mismatch: actual=32.53s vs target=48.96s (tolerance ±1.2s).",
+  "last_rescue_error": "Duration mismatch on scene_03: actual=69.20s vs target=48.96s"
 }

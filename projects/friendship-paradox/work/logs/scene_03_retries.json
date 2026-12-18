@@ -1,0 +1,25 @@
+{
+  "attempts": 2,
+  "history": [
+    {
+      "attempt": 1,
+      "model": "gemini-3.1-flash-lite",
+      "stage": "ffprobe_duration_mismatch"
+    },
+    {
+      "attempt": 1,
+      "model": "gemini-3.1-flash-lite",
+      "error": "Duration mismatch on scene_03: actual=51.67s vs target=48.96s"
+    },
+    {
+      "attempt": 2,
+      "model": "gemini-3.1-flash-lite",
+      "stage": "ffprobe_duration_mismatch"
+    },
+    {
+      "attempt": 2,
+      "model": "gemini-3.1-flash-lite",
+      "error": "Duration mismatch on scene_03: actual=69.20s vs target=48.96s"
+    }
+  ]
+}

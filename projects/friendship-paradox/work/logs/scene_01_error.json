@@ -4,8 +4,9 @@
   "target_duration": 112.68,
   "actual_duration": 112.684,
   "visual_defects": [
-    "Language violation: The scene uses English names ('Alice', 'Bob', 'Carol', 'Dave') instead of Hindi labels, violating the requirement that all content must be in Hindi.",
-    "Missing localized content: There are no Devanagari characters or Hindi captions/subtitles present on the screen as per the strict language requirements."
+    "नियम का उल्लंघन: 'Alice', 'Bob', 'Carol', और 'Dave' जैसे अंग्रेजी नामों का उपयोग किया गया है, जो हिंदी भाषा के नियम के खिलाफ है।",
+    "नियम का उल्लंघन: '1', '2', '3', '2.4', '2.5' जैसे गणितीय अंकों और संख्या रेखा का बहुत अधिक उपयोग किया गया है, जबकि स्पष्ट निर्देश था कि भारी गणितीय शब्दों और अंकों का उपयोग न करें।",
+    "डिज़ाइन नियम: हालाँकि दृश्य साफ़ है, लेकिन टेक्स्ट लेबल पूरी तरह से अंग्रेजी में हैं, जिन्हें हिंदी में परिवर्तित किया जाना अनिवार्य है।"
   ],
-  "last_rescue_error": "Scene scene_01 contains Devanagari on-screen string (violates Step 9 guardrail)."
+  "last_rescue_error": "Duration mismatch on scene_01: actual=114.20s vs target=112.68s"
 }
